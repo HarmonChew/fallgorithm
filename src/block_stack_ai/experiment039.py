@@ -26,11 +26,16 @@
   (``experiment020._identity``), ``initial_state_hash``, ``final_state_hash``, ``score``,
   ``lines``, ``level`` (the level the game ended at), ``stopping_reason``, ``bands``
   (points scored at levels 18 / 19-28 / 29-38 / 39+, by the level at the piece's spawn,
-  018's bands), ``wall_seconds``, ``decision_seconds``, ``agent``, ``tap_hz``,
-  ``library`` and ``versions`` (as the gate records them), ``seeds_file`` and its sha256.
-  No inputs are stored (to keep the file small); the state hashes let a later replay be
-  checked. Re-running skips seeds already in ``--out``; a file from another agent or
-  library stops the run. One progress line per 25 finished games.
+  018's bands), ``clears`` (line clears by type: single / double / triple / tetris) and
+  ``band_clears`` (the same by band), both from the episode's own replay statistics and
+  checked to sum to ``lines``, ``tap_check`` (the format's tap spacing, checked on every
+  game of both agents: a game that fails it stops the run), ``wall_seconds``,
+  ``decision_seconds``, ``agent``, ``tap_hz``, ``library`` and ``versions`` (as the gate
+  records them), ``seeds_file`` and its sha256. No inputs are stored (to keep the file
+  small); the state hashes let a later replay be checked. ``play`` refuses a dirty tree.
+  Re-running skips seeds already in ``--out``; a file from another agent, seeds file
+  (sha256), fallgorithm commit, library or engine stops the run. One progress line per 25
+  finished games.
 * ``table``: from ``play``'s records (any number of files, grouped by agent): games, mean,
   sd (ddof 1), se, percentiles 1/5/10/50/90/99 (numpy linear, as ``reference/derive.py``),
   mean lines, reach 130/230/330 (lines >= t), mean points by band, mean wall seconds; then
@@ -46,9 +51,11 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import gzip
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from multiprocessing import Pool
@@ -57,8 +64,9 @@ from typing import Any
 
 import numpy as np
 
-from . import experiment020 as e20, experiment023 as e23, experiment025 as e25
-from . import experiment029 as e29, experiment031eval as e31eval, experiment035 as e35
+from . import experiment015 as e15, experiment020 as e20, experiment023 as e23
+from . import experiment025 as e25, experiment029 as e29, experiment031eval as e31eval
+from . import experiment033 as e33, experiment035 as e35
 from . import experiment036 as e36, experiment036eval as e36eval, register, runner
 
 OUT = runner.PROJECT_ROOT / "experiments" / "039-comparison-betatetris"
@@ -66,7 +74,11 @@ COUNTS = OUT / "free_states.json"
 WIRING = OUT / "wiring_check.json"
 TIMING = OUT / "timing.json"
 HZ = {"v36": 20, "v39r": 30}
+TAP_INTERVAL = {"v36": 3, "v39r": 2}  # frames between two presses of a kind: 60 / HZ
 BANDS = ("18", "19-28", "29-38", "39+")
+CLEARS = {"single": 1, "double": 2, "triple": 3, "tetris": 4}  # the clear types, by lines
+ENGINE_CLEARS = {"single": "single", "double": "double", "triple": "triple",
+                 "tetris": "four_line"}  # register.game_stats' names
 PERCENTILES = (1, 5, 10, 50, 90, 99)
 REACH = (130, 230, 330)
 PROGRESS_EVERY = 25
@@ -128,8 +140,21 @@ def _stored(agent: str) -> list[dict[str, Any]]:
     return record["episodes"]
 
 
+def tap_check(agent: str, inputs: bytes) -> dict[str, Any]:
+    """The agent's own format's tap spacing on a game's inputs (``experiment033.
+    check_tap_spacing``, the check the gate's v36 games pass through): raises if two presses
+    of a kind are closer than ``TAP_INTERVAL[agent]`` frames; else the passed check."""
+    interval = TAP_INTERVAL[agent]
+    if interval * HZ[agent] != 60:
+        raise ValueError(f"{agent}: {HZ[agent]} Hz is not a tap interval of {interval} frames")
+    presses = e33.check_tap_spacing(inputs, interval)
+    return {"tap_hz": HZ[agent], "interval_frames": interval, "presses": presses,
+            "passed": True}
+
+
 def _job(job: tuple[str, int]) -> dict[str, Any]:
-    """One checked game of a record agent on its own format, with its wall time."""
+    """One checked game of a record agent on its own format, with its wall time and its
+    tap-spacing check (a game that fails it raises)."""
     agent, seed = job
     tick = time.perf_counter()
     if agent == "v36":
@@ -137,7 +162,12 @@ def _job(job: tuple[str, int]) -> dict[str, Any]:
         episode = e36._probe_job((seed, found["early"], found["mid"], "v36"))
     else:
         episode = e31eval.play_game((e31eval.chosen()["weights"], seed))
-    return episode | {"wall_seconds": time.perf_counter() - tick}
+    try:
+        check = tap_check(agent, base64.b64decode(episode["inputs"]))
+    except ValueError as problem:
+        raise ValueError(f"{agent} seed {seed}: the tap spacing of its format fails: "
+                         f"{problem}") from problem
+    return episode | {"wall_seconds": time.perf_counter() - tick, "tap_check": check}
 
 
 def _replay(agent: str, games: int, jobs: int) -> dict[str, Any]:
@@ -200,18 +230,43 @@ def read_seeds(path: Path) -> list[int]:
     return found
 
 
+def band_clears(stats: dict[str, Any]) -> dict[str, dict[str, int]]:
+    """Line clears by type in each band, from the episode's own replay statistics
+    (``register.game_stats``' ``by_level``: a clear is counted at the level before it, which
+    is the level at its piece's spawn, so the bands are 018's as ``bands`` is). No replay."""
+    out = {b: dict.fromkeys(CLEARS, 0) for b in BANDS}
+    for level, row in stats["by_level"].items():
+        band = out[e15._band(int(level))]
+        for clear, name in ENGINE_CLEARS.items():
+            band[clear] += row[name]
+    return out
+
+
 def game_record(episode: dict[str, Any], start_state: str, ids: dict[str, Any]) -> dict[str, Any]:
     """One ``play`` record from a checked game (``_job``'s episode)."""
     result = episode["result"]
     bands = episode["stats"]["bands"]
     if sum(bands[b] for b in BANDS) != result["score"]:
         raise ValueError(f"seed {episode['seed']}: the bands do not sum to the score")
+    by_band = band_clears(episode["stats"])
+    clears = {c: sum(by_band[b][c] for b in BANDS) for c in CLEARS}
+    totals = {c: sum(r[ENGINE_CLEARS[c]] for r in episode["stats"]["by_level"].values())
+              for c in CLEARS}
+    if clears != totals:
+        raise ValueError(f"seed {episode['seed']}: the band clears do not sum to the totals "
+                         "by type")
+    if sum(CLEARS[c] * n for c, n in clears.items()) != result["lines"]:
+        raise ValueError(f"seed {episode['seed']}: the clears do not sum to the lines")
+    check = episode.get("tap_check")
+    if not check or not check["passed"] or check["tap_hz"] != ids.get("tap_hz", check["tap_hz"]):
+        raise ValueError(f"seed {episode['seed']}: no passed tap-spacing check of its format")
     return {"seed": episode["seed"], "start_state": start_state,
             "initial_state_hash": episode["initial_state_hash"],
             "final_state_hash": result["final_state_hash"],
             "score": result["score"], "lines": result["lines"], "level": result["level"],
             "stopping_reason": result["stopping_reason"],
             "bands": {b: bands[b] for b in BANDS},
+            "clears": clears, "band_clears": by_band, "tap_check": check,
             "wall_seconds": round(episode["wall_seconds"], 1),
             "decision_seconds": result["decision_seconds"]} | ids
 
@@ -226,6 +281,32 @@ def read_records(path: Path) -> list[dict[str, Any]]:
             except json.JSONDecodeError:
                 continue
     return records
+
+
+def require_clean(versions: dict[str, Any]) -> None:
+    """``play`` starts only from a committed tree: no uncommitted or untracked change
+    (``git status --porcelain``), and the versions it records say ``dirty`` false."""
+    found = subprocess.run(["git", "status", "--porcelain"], cwd=runner.PROJECT_ROOT,
+                           capture_output=True, text=True, check=True).stdout
+    if found.strip() or versions["fallgorithm"]["dirty"] is not False:
+        raise ValueError("the fallgorithm tree is dirty (uncommitted changes): commit before "
+                         "playing, so every game names the code that played it")
+
+
+def require_resumable(done: list[dict[str, Any]], ids: dict[str, Any], out: Path) -> None:
+    """A resumed run continues only the same run: every existing record of the same agent,
+    seeds file (by sha256), fallgorithm commit, library and engine."""
+    keys = {"agent": lambda r: r["agent"],
+            "seeds file sha256": lambda r: r.get("seeds_file_sha256"),
+            "fallgorithm commit": lambda r: r["versions"]["fallgorithm"]["commit"],
+            "library": lambda r: r["library"],
+            "engine": lambda r: r["versions"]["engine"]}
+    for record in done:
+        differ = [name for name, key in keys.items() if key(record) != key(ids)]
+        if differ:
+            raise ValueError(f"{out} holds a game (seed {record.get('seed')}) of another "
+                             f"{', '.join(differ)}: it cannot be resumed by this run; move it "
+                             "away or play to another --out")
 
 
 def _play_job(job: tuple[str, int, str]) -> tuple[dict[str, Any], str]:
@@ -247,11 +328,9 @@ def play(agent: str, seeds_file: Path, out: Path, jobs: int, limit: int | None =
            "versions": runner._record_versions(),
            "seeds_file": str(seeds_file),
            "seeds_file_sha256": hashlib.sha256(seeds_file.read_bytes()).hexdigest()}
+    require_clean(ids["versions"])
     done = read_records(out)
-    for record in done:
-        if (record["agent"], record["library"], record["versions"]["engine"]) != \
-                (agent, ids["library"], ids["versions"]["engine"]):
-            raise ValueError(f"{out} holds games of another agent, library or engine")
+    require_resumable(done, ids, out)
     have = {r["seed"] for r in done}
     todo = [(agent, seed, states[seed]) for seed in seeds if seed not in have]
     print(f"play {agent}: {len(have)} games already in {out}, {len(todo)} to play",
