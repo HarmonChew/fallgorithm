@@ -27,8 +27,8 @@
  "games": 28,
  "matched_games": 28,
  "matched": true,
- "jobs": 20,
- "wall_seconds": 92.2,
+ "jobs": 28,
+ "wall_seconds": 74.7,
  "per_game": [
   {
    "seed": 61737,
@@ -37,7 +37,7 @@
    "stored_score": 2596660,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 50.9
+   "game_seconds": 71.6
   },
   {
    "seed": 24534,
@@ -46,7 +46,7 @@
    "stored_score": 2413860,
    "lines": 429,
    "stored_lines": 429,
-   "game_seconds": 50.8
+   "game_seconds": 72.0
   },
   {
    "seed": 27806,
@@ -55,7 +55,7 @@
    "stored_score": 2526220,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 52.5
+   "game_seconds": 71.6
   },
   {
    "seed": 55213,
@@ -64,7 +64,7 @@
    "stored_score": 2834560,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 48.5
+   "game_seconds": 72.9
   },
   {
    "seed": 2912,
@@ -73,7 +73,7 @@
    "stored_score": 2135020,
    "lines": 337,
    "stored_lines": 337,
-   "game_seconds": 45.8
+   "game_seconds": 55.0
   },
   {
    "seed": 21349,
@@ -82,7 +82,7 @@
    "stored_score": 2679220,
    "lines": 428,
    "stored_lines": 428,
-   "game_seconds": 56.6
+   "game_seconds": 72.4
   },
   {
    "seed": 29349,
@@ -91,7 +91,7 @@
    "stored_score": 2900700,
    "lines": 432,
    "stored_lines": 432,
-   "game_seconds": 52.6
+   "game_seconds": 72.4
   },
   {
    "seed": 38448,
@@ -100,7 +100,7 @@
    "stored_score": 2458440,
    "lines": 422,
    "stored_lines": 422,
-   "game_seconds": 53.2
+   "game_seconds": 71.1
   },
   {
    "seed": 17212,
@@ -109,7 +109,7 @@
    "stored_score": 2494320,
    "lines": 432,
    "stored_lines": 432,
-   "game_seconds": 51.6
+   "game_seconds": 70.8
   },
   {
    "seed": 56873,
@@ -118,7 +118,7 @@
    "stored_score": 2351380,
    "lines": 429,
    "stored_lines": 429,
-   "game_seconds": 48.8
+   "game_seconds": 69.0
   },
   {
    "seed": 6468,
@@ -127,7 +127,7 @@
    "stored_score": 2726500,
    "lines": 429,
    "stored_lines": 429,
-   "game_seconds": 51.0
+   "game_seconds": 71.8
   },
   {
    "seed": 41269,
@@ -136,7 +136,7 @@
    "stored_score": 2614800,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 55.4
+   "game_seconds": 70.8
   },
   {
    "seed": 64579,
@@ -145,7 +145,7 @@
    "stored_score": 2639000,
    "lines": 431,
    "stored_lines": 431,
-   "game_seconds": 56.2
+   "game_seconds": 73.7
   },
   {
    "seed": 18639,
@@ -154,7 +154,7 @@
    "stored_score": 2696320,
    "lines": 428,
    "stored_lines": 428,
-   "game_seconds": 55.7
+   "game_seconds": 73.0
   },
   {
    "seed": 14991,
@@ -163,7 +163,7 @@
    "stored_score": 2604560,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 57.2
+   "game_seconds": 69.1
   },
   {
    "seed": 65207,
@@ -172,7 +172,7 @@
    "stored_score": 2297280,
    "lines": 429,
    "stored_lines": 429,
-   "game_seconds": 53.5
+   "game_seconds": 69.8
   },
   {
    "seed": 15772,
@@ -181,7 +181,7 @@
    "stored_score": 1869540,
    "lines": 336,
    "stored_lines": 336,
-   "game_seconds": 42.1
+   "game_seconds": 57.3
   },
   {
    "seed": 4983,
@@ -190,7 +190,7 @@
    "stored_score": 2479600,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 52.0
+   "game_seconds": 72.2
   },
   {
    "seed": 54274,
@@ -199,7 +199,7 @@
    "stored_score": 1901820,
    "lines": 338,
    "stored_lines": 338,
-   "game_seconds": 47.4
+   "game_seconds": 58.7
   },
   {
    "seed": 16318,
@@ -208,7 +208,7 @@
    "stored_score": 1915920,
    "lines": 331,
    "stored_lines": 331,
-   "game_seconds": 49.0
+   "game_seconds": 57.2
   },
   {
    "seed": 30036,
@@ -217,7 +217,7 @@
    "stored_score": 2502520,
    "lines": 411,
    "stored_lines": 411,
-   "game_seconds": 39.5
+   "game_seconds": 71.2
   },
   {
    "seed": 18968,
@@ -226,7 +226,7 @@
    "stored_score": 2490620,
    "lines": 430,
    "stored_lines": 430,
-   "game_seconds": 40.6
+   "game_seconds": 74.6
   },
   {
    "seed": 53684,
@@ -235,7 +235,7 @@
    "stored_score": 2523600,
    "lines": 433,
    "stored_lines": 433,
-   "game_seconds": 44.0
+   "game_seconds": 73.3
   },
   {
    "seed": 27087,
@@ -244,7 +244,7 @@
    "stored_score": 2382280,
    "lines": 405,
    "stored_lines": 405,
-   "game_seconds": 37.4
+   "game_seconds": 69.5
   },
   {
    "seed": 6013,
@@ -253,7 +253,7 @@
    "stored_score": 2469000,
    "lines": 417,
    "stored_lines": 417,
-   "game_seconds": 38.2
+   "game_seconds": 71.3
   },
   {
    "seed": 8702,
@@ -262,7 +262,7 @@
    "stored_score": 2609240,
    "lines": 430,
    "stored_lines": 430,
-   "game_seconds": 43.2
+   "game_seconds": 74.5
   },
   {
    "seed": 54503,
@@ -271,7 +271,7 @@
    "stored_score": 2579420,
    "lines": 430,
    "stored_lines": 430,
-   "game_seconds": 39.3
+   "game_seconds": 73.9
   },
   {
    "seed": 10636,
@@ -280,7 +280,7 @@
    "stored_score": 2611680,
    "lines": 420,
    "stored_lines": 420,
-   "game_seconds": 38.1
+   "game_seconds": 72.0
   }
  ],
  "library": {
@@ -295,7 +295,7 @@
    "kind": "committed"
   },
   "fallgorithm": {
-   "commit": "4f1e2637ed0fe86e9c90e02a13940ba04ee8eed1",
+   "commit": "badd189717c760056d723626184ac6eed409e6d7",
    "dirty": false,
    "kind": "committed"
   }
