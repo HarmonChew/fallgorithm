@@ -275,3 +275,66 @@ scratch directory, not committed.
 Unit suite before this commit (2026-11-19, CPU, PLAN.md section 2's two commands): 656
 passed, 1 skipped (current engine, including the 5 new `tests/test_experiment039.py`
 tests), 164 passed on the older engine source.
+
+## 7. Where the early band deficit comes from (`band_deficit.json`)
+
+Read-only, 2026-11-19, no game played. `python3 -I
+experiments/039-comparison-betatetris/band_deficit.py runs/039/v39r-comparison.jsonl`
+(the `comparison` run of `v39r` at 30 Hz: 2,000 games, 2,000 distinct seeds, seeds file
+`cdf86c0a...`, engine 4d46782 and fallgorithm 1af49b9 both clean, every tap check passed;
+records sha256 `c84d3d82...`). Means are over all 2,000 games (a game that never reaches a
+band adds 0), as BetaTetris's band means are. **Checks: 0 of 2,000 rows fail** (clears
+weighted 1/2/3/4 equal lines; band clears sum to the clear totals; each band's lines end at
+130-133 / 230-233 / 330-333 if the game passed that threshold, else at the game's lines;
+bands sum to the score; band 18's points are 19 x its clears' base values plus one base
+value for the clear that crosses 130; every band's points lie within its multiplier range).
+
+Ours (clears are mean counts a game; T/clears and T/lines are the tetris share of clears
+and of lines):
+
+| band | reach | points | lines | singles | doubles | triples | tetrises | T/clears | T/lines | points/line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 18 | 100.00% | 616,799 | 131.13 | 16.23 | 4.21 | 1.01 | 25.87 | 54.7% | 78.9% | 4,704 |
+| 19-28 | 99.70% | 569,116 | 99.25 | 15.49 | 4.52 | 1.02 | 17.92 | 46.0% | 72.2% | 5,734 |
+| 29-38 | 98.65% | 776,695 | 98.00 | 15.68 | 4.45 | 1.36 | 17.33 | 44.6% | 70.7% | 7,926 |
+| 39+ | 96.75% | 438,592 | 77.03 | 28.80 | 8.34 | 2.71 | 5.86 | 12.8% | 30.4% | 5,694 |
+| overall | | 2,401,203 | 405.41 | 76.20 | 21.52 | 6.09 | 66.97 | 39.2% | 66.1% | 5,923 |
+
+Against BetaTetris. Their file has band points, total lines and reach 130/230/330, but **no
+lines per band and no clear mix**, so their band lines are only bounded from reach (a game
+that passed threshold t ends the band at t..t+3 lines, one that did not ends below t), and
+their points per line is band points over those bounds. "points/line part" is our lines x
+(our points/line - theirs): the part of the difference that points per line accounts for,
+over their bounds.
+
+| vs | band | their points | ours - theirs | their lines (bounds) | lines diff | their points/line | points/line part |
+|---|---|---|---|---|---|---|---|
+| Normal/high | 18 | 652,008 | **-35,208** | 129.7-133.0 | -1.9 .. +1.4 | 4,903-5,025 | -42,183 .. -26,070 |
+| Normal/high | 19-28 | 631,569 | **-62,453** | 95.7-103.2 | -4.0 .. +3.6 | 6,119-6,600 | -85,968 .. -38,183 |
+| Normal/high | 29-38 | 772,235 | +4,460 | 89.1-104.1 | -6.1 .. +8.9 | 7,418-8,668 | -72,789 .. +49,722 |
+| Normal/high | 39+ | 406,427 | +32,165 | 69.0-79.7 | -2.7 .. +8.1 | 5,100-5,894 | -15,409 .. +45,748 |
+| Normal/high | overall | 2,462,239 | -61,036 | 401.7 | +3.7 | 6,129 | |
+| Normal/mid | 18 | 630,639 | -13,840 | 129.9-133.0 | -1.9 .. +1.2 | 4,742-4,853 | -19,566 .. -4,971 |
+| Normal/mid | 19-28 | 608,372 | -39,256 | 96.6-103.0 | -3.8 .. +2.7 | 5,904-6,300 | -56,148 .. -16,903 |
+| Normal/mid | 29-38 | 772,326 | +4,369 | 93.2-103.3 | -5.3 .. +4.8 | 7,476-8,288 | -35,544 .. +44,109 |
+| Normal/mid | 39+ | 417,695 | +20,897 | 76.7-83.4 | -6.4 .. +0.3 | 5,008-5,447 | +19,001 .. +52,784 |
+| Normal/mid | overall | 2,429,033 | -27,831 | 409.6 | -4.2 | 5,931 | |
+
+**Answer: the early deficit is points per line, not lines.** At level 18 both agents reach
+130 in nearly every game (ours 100%, theirs 99.8%), so both play 130-133 lines there; our
+131.1 is within 2 lines of theirs either way, worth at most ~10k at ~5,000 a line, while
+the 35,208 deficit needs our 4,704 points a line against their 4,903-5,025. At level 18 a
+line is worth 5,700 in a tetris and ~940 in our mix of singles, doubles and triples, so if
+their non-tetris clears were like ours they put about 83-86% of their lines into tetrises
+against our 78.9% (an inference: their clear mix is not in the file). At 19-28 the lines
+difference is bounded to -4.0..+3.6 (both reach 230 in ~99% of games), at most ~25k, while
+points per line (ours 5,734 against their 6,119-6,600; our tetris share of lines 72.2%)
+accounts for 38k-86k of the 62,453. So in both early bands we play the same lines and burn
+more of them in singles and doubles (16 singles and 4 doubles a game in each band). From 29
+on the bounds on their lines are too wide to split the difference; our gain at 39+ comes
+from reaching 330 more often (96.75% against 94.48%) rather than from scoring well there
+(only 12.8% of our 39+ clears are tetrises). What the reference cannot tell us: their
+lines per band, their clears by type in any band, and so whether their higher points per
+line is more tetrises or the same tetrises at a different level mix within 19-28; only
+their per-game clear history in `short-stats.zip` (not in git, not split by band in
+`derive.py`) could answer that.

@@ -1,0 +1,278 @@
+{
+ "meta": {
+  "records": "/home/harmon-chew/projects/code/fallgorithm/runs/039/v39r-comparison.jsonl",
+  "records_sha256": "c84d3d82d2caebfd371379b15c9eb5383b6fc232df4bd04397a287c375654fa3",
+  "games": 2000,
+  "agents": [
+   "v39r"
+  ],
+  "tap_hz": [
+   30
+  ],
+  "seeds_file_sha256": [
+   "cdf86c0ab54435a52f73a34ec94577dc678da723f41038115c778c9305fe89a8"
+  ],
+  "versions": [
+   "{\"engine\": {\"commit\": \"4d467820deb842bad3a1310b24fcfe9947f80292\", \"dirty\": false, \"kind\": \"committed\"}, \"fallgorithm\": {\"commit\": \"1af49b98ffa27921e572cfacfb1420a026354d19\", \"dirty\": false, \"kind\": \"committed\"}}"
+  ],
+  "tap_check_failed": 0,
+  "distinct_seeds": 2000
+ },
+ "checks": {
+  "rows_checked": 2000,
+  "rows_failed": 0,
+  "failures": {}
+ },
+ "ours": {
+  "18": {
+   "reach": 1.0,
+   "points": 616799.32,
+   "lines": 131.128,
+   "clears": {
+    "single": 16.23,
+    "double": 4.208,
+    "triple": 1.006,
+    "tetris": 25.866
+   },
+   "tetris_share_of_clears": 0.5467343056436271,
+   "tetris_share_of_lines": 0.7890305655542676,
+   "points_per_line": 4703.795680556403
+  },
+  "19-28": {
+   "reach": 0.997,
+   "points": 569116.04,
+   "lines": 99.251,
+   "clears": {
+    "single": 15.4925,
+    "double": 4.5185,
+    "triple": 1.0165,
+    "tetris": 17.918
+   },
+   "tetris_share_of_clears": 0.46007882810594286,
+   "tetris_share_of_lines": 0.7221287442947677,
+   "points_per_line": 5734.1088754773255
+  },
+  "29-38": {
+   "reach": 0.9865,
+   "points": 776694.86,
+   "lines": 97.9975,
+   "clears": {
+    "single": 15.6825,
+    "double": 4.454,
+    "triple": 1.361,
+    "tetris": 17.331
+   },
+   "tetris_share_of_clears": 0.44634739946173557,
+   "tetris_share_of_lines": 0.7074058011683971,
+   "points_per_line": 7925.659940304599
+  },
+  "39+": {
+   "reach": 0.9675,
+   "points": 438592.47,
+   "lines": 77.033,
+   "clears": {
+    "single": 28.797,
+    "double": 8.341,
+    "triple": 2.71,
+    "tetris": 5.856
+   },
+   "tetris_share_of_clears": 0.12812882898652198,
+   "tetris_share_of_lines": 0.30407747329066764,
+   "points_per_line": 5693.5660041800265
+  },
+  "overall": {
+   "reach": 1.0,
+   "points": 2401202.69,
+   "lines": 405.4095,
+   "clears": {
+    "single": 76.202,
+    "double": 21.5215,
+    "triple": 6.0935,
+    "tetris": 66.971
+   },
+   "tetris_share_of_clears": 0.3921294236129002,
+   "tetris_share_of_lines": 0.6607738595173522,
+   "points_per_line": 5922.906813974512
+  }
+ },
+ "vs": {
+  "30hz/normal/high": {
+   "18": {
+    "their_points": 652007.5784843031,
+    "points_diff": -35208.258484303136,
+    "their_lines_bounds": [
+     129.74005198960208,
+     132.99200159968007
+    ],
+    "lines_diff_bounds": [
+     -1.8640015996800798,
+     1.3879480103979063
+    ],
+    "their_points_per_line_bounds": [
+     4902.607454897285,
+     5025.491885393708
+    ],
+    "ppl_part_bounds": [
+     -42183.379947906156,
+     -26069.790345771176
+    ]
+   },
+   "19-28": {
+    "their_points": 631569.450109978,
+    "points_diff": -62453.41010997794,
+    "their_lines_bounds": [
+     95.68826234753047,
+     103.21755648870229
+    ],
+    "lines_diff_bounds": [
+     -3.966556488702281,
+     3.5627376524695364
+    ],
+    "their_points_per_line_bounds": [
+     6118.81807315509,
+     6600.28131576033
+    ],
+    "ppl_part_bounds": [
+     -85968.48087052844,
+     -38182.77257871583
+    ]
+   },
+   "29-38": {
+    "their_points": 772235.0209958008,
+    "points_diff": 4459.839004199137,
+    "their_lines_bounds": [
+     89.0859828034393,
+     104.09898020395926
+    ],
+    "lines_diff_bounds": [
+     -6.101480203959255,
+     8.911517196560709
+    ],
+    "their_points_per_line_bounds": [
+     7418.276523773573,
+     8668.423434241864
+    ],
+    "ppl_part_bounds": [
+     -72788.9654971171,
+     49722.30636149926
+    ]
+   },
+   "39+": {
+    "their_points": 406427.13857228553,
+    "points_diff": 32165.331427714438,
+    "their_lines_bounds": [
+     68.96080783843229,
+     79.69646070785842
+    ],
+    "lines_diff_bounds": [
+     -2.6634607078584196,
+     8.072192161567713
+    ],
+    "their_points_per_line_bounds": [
+     5099.688680807503,
+     5893.595961411884
+    ],
+    "ppl_part_bounds": [
+     -15408.907695441658,
+     45748.151851355586
+    ]
+   },
+   "overall": {
+    "their_points": 2462239.1881623673,
+    "points_diff": -61036.49816236738,
+    "their_lines": 401.7400519896021,
+    "lines_diff": 3.6694480103979004,
+    "their_points_per_line": 6128.936300894628
+   }
+  },
+  "30hz/normal/mid": {
+   "18": {
+    "their_points": 630639.300139972,
+    "points_diff": -13839.98013997206,
+    "their_lines_bounds": [
+     129.94801039792043,
+     132.99840031993602
+    ],
+    "lines_diff_bounds": [
+     -1.8704003199360386,
+     1.1799896020795586
+    ],
+    "their_points_per_line_bounds": [
+     4741.705904905092,
+     4853.012356317417
+    ],
+    "ppl_part_bounds": [
+     -19566.48425919023,
+     -4971.091898394963
+    ]
+   },
+   "19-28": {
+    "their_points": 608372.4095180964,
+    "points_diff": -39256.369518096326,
+    "their_lines_bounds": [
+     96.56968606278744,
+     103.03679264147169
+    ],
+    "lines_diff_bounds": [
+     -3.785792641471687,
+     2.6813139372125647
+    ],
+    "their_points_per_line_bounds": [
+     5904.4191295336395,
+     6299.827972129331
+    ],
+    "ppl_part_bounds": [
+     -56148.186061808214,
+     -16903.46302534323
+    ]
+   },
+   "29-38": {
+    "their_points": 772326.0427914417,
+    "points_diff": 4368.817208558321,
+    "their_lines_bounds": [
+     93.1819636072785,
+     103.31353729254144
+    ],
+    "lines_diff_bounds": [
+     -5.316037292541438,
+     4.815536392721498
+    ],
+    "their_points_per_line_bounds": [
+     7475.5551211506,
+     8288.364109243936
+    ],
+    "ppl_part_bounds": [
+     -35544.10179563261,
+     44109.14701504406
+    ]
+   },
+   "39+": {
+    "their_points": 417695.4729054189,
+    "points_diff": 20896.99709458108,
+    "their_lines_bounds": [
+     76.68486302739456,
+     83.39972005598884
+    ],
+    "lines_diff_bounds": [
+     -6.366720055988836,
+     0.3481369726054453
+    ],
+    "their_points_per_line_bounds": [
+     5008.3558149236815,
+     5446.909030224168
+    ],
+    "ppl_part_bounds": [
+     19000.726674741618,
+     52783.79650898403
+    ]
+   },
+   "overall": {
+    "their_points": 2429033.225354929,
+    "points_diff": -27830.535354929045,
+    "their_lines": 409.56648670265946,
+    "lines_diff": -4.156986702659481,
+    "their_points_per_line": 5930.742148632828
+   }
+  }
+ }
+}
