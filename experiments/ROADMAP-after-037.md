@@ -1,3 +1,7 @@
+> **Superseded 2026-11-19:** `PLAN.md` at the repo root is now the plan the project lead
+> follows (order of work: 039 comparison with BetaTetris, 040 search at 230-319, 041 035's
+> search at 30 Hz). This file stays as background and for the rules of evidence.
+
 # Roadmap after Experiment 037 (20 Hz / 300 ms)
 
 Written 2026-11-15 after 037 stopped at its step 0. Version 1, a draft for the owner:
