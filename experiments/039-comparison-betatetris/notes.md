@@ -338,3 +338,113 @@ lines per band, their clears by type in any band, and so whether their higher po
 line is more tetrises or the same tetrises at a different level mix within 19-28; only
 their per-game clear history in `short-stats.zip` (not in git, not split by band in
 `derive.py`) could answer that.
+
+## 8. BetaTetris's clear mix by band, measured (`clear_mix.json`)
+
+Read-only, 2026-11-19, no game played. `python3 -I
+experiments/039-comparison-betatetris/clear_mix.py <short-stats.zip> --ours
+30=runs/039/v39r-comparison.jsonl --ours 20=runs/039/v36-comparison.jsonl` (zip sha256
+`2610fbf5...`, checked by the script). Section 7 could only bound BetaTetris's lines per
+band and had to infer its clear mix; this replays every game's clear `history` (parsed as
+`reference/derive.py` does: `:` then one digit 1-4 per clear) from 0 lines at level 18. A
+clear's band is set by the lines before it (the band of its piece's spawn level, as our
+`band_clears`), and it scores base x (level after the clear + 1), level 18 below 130 lines
+and 19 + (lines - 130) // 10 from there.
+
+**Decoding: every game decodes exactly.** Inclusion rule: a game is kept only if the replay
+reproduces all five of its CSV numbers - lines, final score, and s130/s230/s330. All 12
+settings at 20 and 30 Hz (normal and aggro, low/mid/high), 5,001 games each: **60,012
+parsed, 60,012 included, 0 excluded.** Their band points therefore equal derive.py's
+(e.g. 30 Hz Normal/high 652,008 / 631,569 / 772,235 / 406,427).
+
+Ours: v39r's 30 Hz run (2,000 rows, records sha256 `c84d3d82...`, the file section 7 read)
+and **v36's 20 Hz run read while still playing: 81 of 2,000 rows** (the bytes read hash to
+`53af61ba...`; fallgorithm 5a3951c, engine 4d46782, both clean; no partial line). The 20 Hz
+comparison is a progress look, not a result: its overall standard error is ~29,600 points
+and the 19-28 / 29-38 band points' are ~11,500 / ~19,700.
+
+Clears are mean counts a game; T/lines is the tetris share of lines; points/line is mean
+band points over mean band lines. Means are over all games (0 for a band not reached).
+
+### 30 Hz
+
+| who | band | reach | points | lines | singles | doubles | triples | tetrises | T/lines | points/line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BT Normal/high | 18 | 100.00% | 652,008 | 131.19 | 11.94 | 2.99 | 0.82 | 27.70 | 84.5% | 4,970 |
+| BT Normal/high | 19-28 | 99.80% | 631,569 | 99.37 | 11.52 | 2.45 | 0.34 | 20.48 | 82.4% | 6,356 |
+| BT Normal/high | 29-38 | 98.94% | 772,235 | 96.83 | 15.81 | 4.45 | 0.89 | 17.36 | 71.7% | 7,975 |
+| BT Normal/high | 39+ | 94.48% | 406,427 | 74.35 | 29.39 | 8.59 | 2.13 | 5.35 | 28.8% | 5,467 |
+| BT Normal/high | overall | | 2,462,239 | 401.74 | 68.66 | 18.49 | 4.19 | 70.88 | 70.6% | 6,129 |
+| BT Normal/mid | 18 | 100.00% | 630,639 | 131.32 | 13.81 | 3.72 | 1.35 | 26.51 | 80.7% | 4,802 |
+| BT Normal/mid | 19-28 | 99.96% | 608,372 | 99.68 | 13.89 | 3.16 | 0.48 | 19.51 | 78.3% | 6,103 |
+| BT Normal/mid | 29-38 | 99.62% | 772,326 | 98.24 | 16.32 | 4.75 | 1.11 | 17.27 | 70.3% | 7,861 |
+| BT Normal/mid | 39+ | 97.04% | 417,695 | 80.31 | 32.81 | 9.59 | 2.43 | 5.26 | 26.2% | 5,201 |
+| BT Normal/mid | overall | | 2,429,033 | 409.57 | 76.83 | 21.21 | 5.38 | 68.54 | 66.9% | 5,931 |
+| v39r (2,000) | 18 | 100.00% | 616,799 | 131.13 | 16.23 | 4.21 | 1.01 | 25.87 | 78.9% | 4,704 |
+| v39r | 19-28 | 99.70% | 569,116 | 99.25 | 15.49 | 4.52 | 1.02 | 17.92 | 72.2% | 5,734 |
+| v39r | 29-38 | 98.65% | 776,695 | 98.00 | 15.68 | 4.45 | 1.36 | 17.33 | 70.7% | 7,926 |
+| v39r | 39+ | 96.75% | 438,592 | 77.03 | 28.80 | 8.34 | 2.71 | 5.86 | 30.4% | 5,694 |
+| v39r | overall | | 2,401,203 | 405.41 | 76.20 | 21.52 | 6.09 | 66.97 | 66.1% | 5,923 |
+
+v39r minus BetaTetris. The points difference splits exactly into a lines part (lines diff x
+their points/line) and a points-per-line part (our lines x points/line diff):
+
+| vs | band | points | lines | T/lines | points/line | lines part | points/line part |
+|---|---|---|---|---|---|---|---|
+| Normal/high | 18 | -35,208 | -0.06 | -5.5 pp | -266 | -316 | **-34,892** |
+| Normal/high | 19-28 | -62,453 | -0.12 | -10.2 pp | -621 | -775 | **-61,679** |
+| Normal/high | 29-38 | +4,460 | +1.17 | -1.0 pp | -50 | +9,335 | -4,875 |
+| Normal/high | 39+ | +32,165 | +2.68 | +1.6 pp | +227 | +14,675 | +17,491 |
+| Normal/high | overall | -61,036 | +3.67 | -4.5 pp | -206 | +22,490 | -83,526 |
+| Normal/mid | 18 | -13,840 | -0.20 | -1.8 pp | -98 | -946 | -12,894 |
+| Normal/mid | 19-28 | -39,256 | -0.43 | -6.1 pp | -369 | -2,636 | -36,621 |
+| Normal/mid | 29-38 | +4,369 | -0.25 | +0.4 pp | +64 | -1,944 | +6,313 |
+| Normal/mid | 39+ | +20,897 | -3.28 | +4.2 pp | +493 | -17,063 | +37,960 |
+| Normal/mid | overall | -27,831 | -4.16 | -0.9 pp | -8 | -24,654 | -3,177 |
+
+### 20 Hz (v36 partial: 81 games)
+
+| who | band | reach | points | lines | singles | doubles | triples | tetrises | T/lines | points/line |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BT Normal/high | 18 | 100.00% | 644,565 | 131.09 | 13.15 | 3.10 | 0.81 | 27.33 | 83.4% | 4,917 |
+| BT Normal/high | 19-28 | 99.56% | 619,315 | 98.77 | 11.72 | 2.76 | 0.49 | 20.02 | 81.1% | 6,270 |
+| BT Normal/high | 29-38 | 98.28% | 609,610 | 90.60 | 22.09 | 6.44 | 1.16 | 13.04 | 57.6% | 6,729 |
+| BT Normal/high | 39+ | 74.89% | 6,352 | 3.20 | 2.24 | 0.39 | 0.04 | 0.02 | 1.9% | 1,984 |
+| BT Normal/high | overall | | 1,879,842 | 323.66 | 49.20 | 12.70 | 2.50 | 60.39 | 74.6% | 5,808 |
+| BT Normal/mid | 18 | 100.00% | 612,322 | 131.33 | 15.17 | 4.42 | 1.78 | 25.49 | 77.6% | 4,663 |
+| BT Normal/mid | 19-28 | 99.96% | 613,062 | 99.38 | 12.89 | 2.88 | 0.58 | 19.75 | 79.5% | 6,169 |
+| BT Normal/mid | 29-38 | 99.02% | 620,298 | 93.79 | 23.21 | 6.95 | 1.38 | 13.13 | 56.0% | 6,614 |
+| BT Normal/mid | 39+ | 83.50% | 7,979 | 4.01 | 2.83 | 0.49 | 0.04 | 0.02 | 2.0% | 1,988 |
+| BT Normal/mid | overall | | 1,853,662 | 328.50 | 54.10 | 14.74 | 3.79 | 58.39 | 71.1% | 5,643 |
+| v36 (81 of 2,000) | 18 | 100.00% | 655,237 | 131.31 | 12.47 | 2.69 | 0.62 | 27.90 | 85.0% | 4,990 |
+| v36 | 19-28 | 100.00% | 612,614 | 98.36 | 10.99 | 2.81 | 1.02 | 19.67 | 80.0% | 6,228 |
+| v36 | 29-38 | 97.53% | 648,649 | 93.19 | 20.46 | 6.43 | 1.42 | 13.90 | 59.7% | 6,961 |
+| v36 | 39+ | 79.01% | 3,358 | 1.88 | 1.17 | 0.33 | 0.01 | 0.00 | 0.0% | 1,789 |
+| v36 | overall | | 1,919,859 | 324.73 | 45.09 | 12.27 | 3.07 | 61.47 | 75.7% | 5,912 |
+
+| vs | band | points | lines | T/lines | points/line | lines part | points/line part |
+|---|---|---|---|---|---|---|---|
+| Normal/high | 18 | +10,672 | +0.22 | +1.6 pp | +73 | +1,061 | +9,611 |
+| Normal/high | 19-28 | -6,700 | -0.41 | -1.1 pp | -42 | -2,575 | -4,126 |
+| Normal/high | 29-38 | +39,039 | +2.59 | +2.1 pp | +232 | +17,423 | +21,616 |
+| Normal/high | 39+ | -2,994 | -1.32 | -1.9 pp | -195 | -2,628 | -366 |
+| Normal/high | overall | +40,017 | +1.07 | +1.1 pp | +104 | +6,217 | +33,801 |
+| Normal/mid | overall | +66,197 | -3.78 | +4.6 pp | +269 | -21,309 | +87,506 |
+
+The other eight settings (normal/low and aggro/low/mid/high at both formats) are in
+`clear_mix.json` with the same fields, plus the standard error of every band's mean
+points and lines.
+
+**Answer: section 7's inference holds, now measured.** At 30 Hz against Normal/high, v39r
+plays the same lines in each early band (131.13 against 131.19 at 18, 99.25 against 99.37
+at 19-28; lines standard errors 0.07 / 0.17 ours, 0.05 / 0.10 theirs) and loses on points
+per line: the points-per-line part is -34,892 of -35,208 at 18 and -61,679 of -62,453 at
+19-28. The clear mix behind it: in 19-28 BetaTetris makes 20.48 tetrises, 11.52 singles,
+2.45 doubles and 0.34 triples a game, we make 17.92 / 15.49 / 4.52 / 1.02, so 82.4% of their
+lines in that band are tetrises against our 72.2%; at 18 it is 84.5% against 78.9% (section
+7 inferred 83-86%). The gap closes from 29 on (70.7% against 71.7%) and reverses at 39+
+(30.4% against 28.8%), where our lead is about half lines (+2.68, reaching 330 in 96.75%
+of games against 94.48%) and half points per line. Normal/mid's early bands show the same
+direction at about half the size. At 20 Hz the first 81 v36 games show no early-band
+points-per-line deficit (85.0% / 80.0% tetris share of lines at 18 / 19-28 against
+Normal/high's 83.4% / 81.1%), but 81 games are too few to say more; the full run decides.
