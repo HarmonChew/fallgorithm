@@ -1,0 +1,422 @@
+# Fallgorithm plan
+
+Written 2026-11-19. This is the plan the project lead follows. It replaces
+[experiments/ROADMAP-after-037.md](experiments/ROADMAP-after-037.md) as the order of work;
+that file, [ROADMAP-after-024.md](experiments/ROADMAP-after-024.md) and
+[DIRECTION-deep-expectimax.md](experiments/DIRECTION-deep-expectimax.md) stay as background
+and for the rules of evidence.
+
+How to use it: follow the steps in order. Small adjustments inside a step are the lead's to
+make. When a result matches a replan trigger (section 7), or means the order or a bar
+should change, stop, tell the owner what happened and why, and propose the change.
+
+Owner decisions behind this plan (2026-11-19): the order in section 3; the goal is to beat
+BetaTetris clearly at both 20 Hz and 30 Hz, not to match it; CPU only; commit on main.
+
+## 1. The goal and what "done" means
+
+End goal: an NES Tetris agent that clearly beats BetaTetris on its own benchmark format
+(level 18 start, 300 ms reaction, level-39 double killscreen, 430-line cap), at 20 Hz
+tapping (the owner's main format) and at 30 Hz.
+
+The reference is BetaTetris v1.0.0's published table, 5,001 TetrisGYMv5 seeds a setting
+(`https://betatetris.github.io/btpg/stats.json`, read 2026-11-19; keys `20hz_18` and
+`30hz_18`, 18 frames = 300 ms; six settings each: Normal and Aggro model at low, medium and
+high aggression). Its best setting by mean score is Normal / high at both speeds.
+
+| format | BetaTetris best mean | median | lines (mean) | reach 230 | reach 330 | **target mean (+100k)** |
+|---|---|---|---|---|---|---|
+| 20 Hz / 300 ms | 1,879,842 | 1,938,860 | 323.7 | 98.28% | 74.89% | **~1,980,000** |
+| 30 Hz / 300 ms | 2,462,239 | 2,533,200 | 401.7 | 98.94% | 94.48% | **~2,562,000** |
+
+**Done at a format** = on the like-for-like comparison of step 1, our record agent's mean
+score is at least 100,000 above BetaTetris's best setting, and the 95% interval of the
+difference has its lower end above +50,000. The margin (+100k, lower end +50k) is this
+plan's proposal; the owner asked for a clear margin and has not yet confirmed the number
+(section 8). "Level with BetaTetris" is not done.
+
+## 2. Where the project stands
+
+### Records
+
+| format | agent | held-out mean (012's 1,000 seeds) | against BetaTetris's best | source |
+|---|---|---|---|---|
+| 20 Hz / 300 ms | `v36` | 1,915,044 | +35k (not yet like for like) | [036 notes](experiments/036-20hz-full-reteach/notes.md) |
+| 30 Hz / 300 ms | `v39r` | 2,409,955 | -52k (not yet like for like) | [031 row](experiments/README.md) |
+
+`v36` = three value networks by line band (`036/stage2/value_sweep2.bin` below 230 lines,
+`036/stage3/value_sweep1.bin` at 230-319, 031b's V39' from 320) under 035's search: commit
+level 18, second unknown piece from 18 (k 4), adjust 8 x 8 to level 28, third unknown piece
+from 29 (`deep3` [29, 1000, 2, 2, 2]) (`experiments/036-20hz-full-reteach/heldout.json`).
+173 s a game (036 notes).
+
+From the stored held-out games (`experiments/036-20hz-full-reteach/games/heldout-v36.json.gz`,
+`experiments/031-v39-retuned-cap/games/heldout-v39r.json.gz`; computed for this plan):
+
+| | mean | sd | p1 | p5 | p10 | p50 | p90 | p99 | lines | reach 230 | reach 330 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `v36`, 20 Hz | 1,915,044 | 238,901 | 707,740 | 1,441,840 | 1,710,420 | 1,967,760 | 2,105,040 | 2,199,200 | 325.8 | 98.7% | 81.1% |
+| BetaTetris Normal/high, 20 Hz | 1,879,842 | 247,933 | 797,440 | 1,391,940 | 1,587,460 | 1,938,860 | 2,094,280 | 2,198,780 | 323.7 | 98.28% | 74.89% |
+| `v39r`, 30 Hz | 2,409,955 | 306,627 | 1,228,580 | 1,916,720 | 2,038,780 | 2,472,360 | 2,711,840 | 2,866,640 | 406.0 | 99.1% | 96.7% |
+| BetaTetris Normal/high, 30 Hz | 2,462,239 | 343,692 | 1,173,840 | 1,897,580 | 2,083,880 | 2,533,200 | 2,796,900 | 2,977,080 | 401.7 | 98.94% | 94.48% |
+
+These are different seeds and a different randomiser implementation, and the two formats
+have not been audited against each other. Step 1 does that.
+
+### Where `v36`'s points are (036 notes, "Room left"; ROADMAP-after-037 section 1)
+
+| band | `v36` | all-Tetris ceiling | left | what limits it |
+|---|---|---|---|---|
+| 18 | 655k | 741k | 86k | style (Tetris share 85.1%) |
+| 19-28 | 623k | 735k | 112k | style (80.4%) |
+| 29-38 | 631k | 1,035k | 404k | 115 of 1,000 games die before 320 lines; Tetris share 57.9% |
+| 39+ | ~5k | - | - | 4.6 lines in the 81% of games that get there |
+
+### What the recent experiments settled
+
+* **Search depth has paid every time** (026, 027, 035). At 20 Hz: +144.7k held-out for
+  035b's `v29r20d` ([035 notes](experiments/035-20hz-search-probes/notes.md)). The 30 Hz
+  record `v39r` has never had this search.
+* **Re-teaching pays once, then drifts** (036: +60.2k held-out). Stage 2 never beat its
+  warm start (032's V18, +75.3k on probe A) and collapsed at sweep 6 (-214.9k) with every
+  check passing; stages 2 and 3 peaked at sweeps 2 and 1. Probe selection over-stated by
+  ~20k (+81.7k selected, +60.2k held-out).
+* **`v36` trades survival for Tetrises at 230-319.** Deaths there 28 -> 102 per 1,000,
+  P(320) 96.9% -> 88.5% (036). The taller hand-over explains ~5 of the 74 extra deaths;
+  two thirds are I droughts on a stack of ~13.6 rows; a death costs ~420k (1.56M against
+  1.98M); winning them back is worth at most ~20-30k a game
+  ([037 free look](experiments/037-longer-horizon-targets/freelook.md)).
+* **Longer-horizon targets do not fix it** (037, stopped at step 0). V29's risk bias is
+  0.25 Tetrises and falls only to 0.17 at lambda 1.0. V18's values are far off (clean
+  early boards ~19 Tetrises low, holey ~23 high); lambda 1.0 removes 30%
+  ([037 notes](experiments/037-longer-horizon-targets/notes.md)).
+* **Preparing for level 39 does not pay at 20 Hz** (038, stopped at step 0). Each row of
+  column-0 lead cost 10.6k-50k before 330 and returned 1.3-2.3k after; level 39 is worth
+  ~10k a game at most with this agent ([038 notes](experiments/038-level39-20hz/notes.md)).
+* **The edge columns are the structural limit** (007's autopsy, 038's free look): at 29-38
+  under 20 Hz column 0 goes out of reach for O, S and Z at 10 rows and for everything but
+  an I at 12; the death boards are a pile in the middle with the edges 6-10 rows lower
+  ([038 free look](experiments/038-level39-20hz/freelook.md),
+  [007 notes](experiments/007-reachable-columns/notes.md)).
+
+### The unit tests
+
+CI ("Unit tests") failed on every push to main from 2026-10-28 to 2026-11-14 with
+collection errors (24 test modules could not be imported: the workflow installed neither
+numpy/torch nor the engine and native library). Commit 367c997 (PR #28, 2026-11-16) fixed
+the workflow; the two runs on main since (367c997, 04ca8fd) are green. Nothing is left to
+fix. Checked locally on 04ca8fd
+(2026-11-19, CPU, the two CI commands below with the main checkout's built libraries): 647
+passed, 3 skipped on the current engine (~10 min) and 164 passed on the older engine source.
+
+CI runs only on a push, and pushes now need the owner's OK, so the lead runs the suite
+locally before every commit that touches `src/`, `native/` or `tests/` (~10 min):
+
+```sh
+PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider -m "not integration" --ignore=tests/test_unit.py
+BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider -m "not integration" tests/test_unit.py
+```
+
+## 3. The order
+
+| step | experiment | question | kind | cost (CPU only) |
+|---|---|---|---|---|
+| 0 | housekeeping | - | docs | 1 hour |
+| 1 | 039 like-for-like comparison | how far are `v36` and `v39r` from BetaTetris, measured properly, and in which band? | audit + one evaluation | ~1 day; ~8 h of games |
+| 2 | 040 search at 230-319 (20 Hz) | can more search win back the 230-319 deaths without losing Tetrises? | free look, then probe | ~1.5 days code, ~0.5 day games |
+| 3 | 041 035's search at 30 Hz | does the deeper search lift `v39r` as it lifted `v29r20`? | probe, then record attempt | ~1 day code, ~1-1.5 days games |
+| 4 | 042 chosen by 039-041 (section 6) | - | - | - |
+
+Experiment numbers follow the order run, so the search experiment that
+ROADMAP-after-037 called 039 is 040 here.
+
+Why this order. The comparison first because every later choice depends on the true gap
+and on which band holds it, and it is cheap. 040 next because it is the cheapest probe at
+the owner's main format and its base games already exist. 041 third because it is the
+largest sure gain available (the same change was worth +145k at 20 Hz) at the format where
+we are behind.
+
+### Step 0 - housekeeping (no games)
+
+* Add one line at the top of `experiments/ROADMAP-after-037.md` pointing here.
+* Propose to the owner an edit of `AGENTS.md`: its "task branch and pull request" line
+  contradicts the owner's rule of 2026-11-16 (commit on main, push only with the owner's
+  OK), and it should name `PLAN.md`.
+* Save the BetaTetris reference files under `experiments/039-.../reference/` (step 1).
+
+## 4. Step 1 - Experiment 039: like-for-like comparison with BetaTetris
+
+**Question.** On the same format, measured with intervals, how far is each record agent
+from BetaTetris's best setting, and in which level band is the difference?
+
+**Method.**
+
+1. *Format audit (no games).* Compare our format (`src/block_stack_ai/limits.py`, the
+   `classic_ntsc_double_killscreen` ruleset, the 430-line stop) with BetaTetris's
+   (`~/projects/reference/betatetris-tablebase`: `Tap20Hz` / `Tap30Hz` tables,
+   `ADJ_DELAY=18`, `LINE_CAP=430`, its scoring and level table). List every difference
+   with the direction and rough size of its effect on score: tap timing (ours is one tap
+   every `round(60.0988 / hz)` frames), what the reaction delay hides, when the game stops
+   at the cap (our games reach up to 433 lines at 30 Hz; their median is 429), start
+   level, the randomiser (their seeds are TetrisGYMv5's; ours is the engine's
+   frame-advanced NES RNG).
+2. *BetaTetris's side.* Download the short-form data
+   (`https://share.adrien.csie.org/betatetris/short-stats.zip`, 58 MB; record its sha256;
+   keep it out of git, keep the derived table in git). From the 20 Hz and 30 Hz, 18-frame
+   files for all six settings: mean, sd, percentiles, lines, and points by band from the
+   transition-score columns (19, 29, 39).
+3. *Our side.* Draw a new register set `comparison` of 2,000 fresh start states (labelled
+   as the register's other sets; from the 7,944 no list uses, see section 5). Play `v36`
+   at 20 Hz and `v39r` at 30 Hz on it once each, after the gate (stored record games
+   replay input for input on the build that plays). The set is used once per record agent
+   per format and never for a choice.
+4. *The table.* Difference of means with a 95% bootstrap interval (unpaired; 10,000
+   resamples, as the repo's other intervals), the percentile table, reach 130/230/330, and
+   points by band, ours against each BetaTetris setting.
+
+**Compute.** CPU only. `v36`: 2,000 games x 173 s / 28 workers = ~3.4 h. `v39r`: 2,000 x
+238 s / 28 = ~4.7 h (less if the float32 network speeds it up; time 4 seeds first). Check
+the machine's load before starting (section 5).
+
+**Bars.** No pass or fail: it is a measurement. Checks that must hold: the gate matches;
+`v36`'s mean on the new set is within its interval of 1,915,044 (the two standard errors
+add to ~9k, so a gap over ~25k is a finding in itself).
+
+**What each result leads to.**
+
+| result | next |
+|---|---|
+| formats match, or differ by under ~10k in effect | the table is the standing reference; go to step 2 |
+| a format difference worth more than ~20k (either direction) | replan trigger: bring it to the owner with the cost of matching their rule (an engine or limits change means new base games) |
+| `v36` on fresh seeds is already +100k (lower end +50k) | 20 Hz is done by section 1; tell the owner; step 2 is skipped unless the owner wants more margin; go to step 3 |
+| the band table shows the 20 Hz gap to the target is mostly in one band | record it; it chooses 042 (section 6) |
+| `v39r` is more than ~100k behind at 30 Hz | step 3 stays third, but tell the owner: 30 Hz then needs more than the search port |
+
+**Deliverable.** `experiments/039-.../notes.md` with the audit, the table and the files;
+the README index row; the register's new set and its two uses.
+
+## 5. Rules that hold for every step
+
+**Process.**
+* One experiment at a time. Each gets `plan.md`, a free look where one helps (no games,
+  or a named handful), and `predeclared.md` committed before any game with every bar and
+  rule fixed. A stopped experiment is written up with what it measured.
+* The owner's go-ahead before each experiment's games start.
+* Commit on main; push only with the owner's OK. (The chains of 035 and 036 pushed each
+  step with `--push`; do not use it without that OK.)
+* Long runs are handed over: `runs/NEXT-AGENT-0NN.md` (what is running, how to check it,
+  what to do when it ends) and an expected finish time. Do not sit waiting on a run.
+* New code is independently reviewed before it plays a game; a wiring check shows the base
+  setting replays stored games input for input.
+
+**Compute.**
+* CPU only. Zero GPU-hours are budgeted. The RTX 3090 (GPU 0) belongs to chess-model and
+  the 3090 Ti (GPU 1) to chess-qwen. Any GPU job needs the owner's OK first.
+* The training code defaults to `--device cuda:0` (`experiment036.py`, stage command).
+  Always pass `--device cpu`, and time one fit on CPU before a training chain (036's fits
+  took seconds on the GPU).
+* Runs may take up to 28 of the 32 threads for 1-2 days. Other projects share the CPU
+  (chess-qwen builds use ~16 processes; hchess serves moves on CPU). Check `uptime` and
+  `nvidia-smi` (read-only) before a long run; if the load is already high, use fewer
+  workers and say so in the hand-over.
+
+**Evidence.**
+* Seeds. Only 30,720 distinct start states exist; 7,944 are unused by any list (037's
+  plan), and step 1 takes 2,000 of them. Training lists are drawn from the rest, labelled
+  per experiment. Probe seeds 14,200-15,199 of 029's list are screening only (seen by 035,
+  036, 038 at 20 Hz). Development (500) and 012's held-out (1,000) once per record
+  attempt. `comparison` (2,000) once per new record agent per format, after it is a
+  record, never for a choice. Every use goes in `experiments/register/SEEDS.md`.
+* A record attempt is: gate, development (paired mean +15k or more, interval above 0),
+  held-out (interval's lower end above 0), against the standing record's stored games.
+  Screening results are never the record.
+* The best of several probes over-states (~20k in 036); set bars with that in mind and
+  never quote a selected probe figure as the result.
+* One change of method per experiment, or per stage with the earlier stage frozen.
+* Every target in a sweep from one value scale (034).
+* When re-teaching: at most 2 sweeps a network (036), with style guards on every probe
+  (section 6, A).
+* Paired comparisons, 95% bootstrap intervals, 10,000 resamples.
+
+## 6. Steps 2 to 4
+
+### Step 2 - Experiment 040: wider and selective search at 230-319 (20 Hz, networks frozen)
+
+Base: `v36`. This is ROADMAP-after-037's section 4 with one gate added.
+
+**Question.** 102 of 1,000 games die at 230-319 and 74 at 320-329. Can more search at
+those lines win some back without giving up Tetrises?
+
+**Free look first (no games), on `v36`'s stored held-out games:**
+* the share of decisions at 230-319 that are "danger" (max height 9 or more, or an I
+  drought of 8 or more); it sets what each arm costs in time. The two numbers may be moved
+  once, before `predeclared.md`;
+* for the 176 dying games: the last decision at which another of the search's own top 8
+  placements would have kept every next piece a place to go, and how many pieces before
+  the death that was.
+
+**Gate from the free look (fixed here).** If fewer than a third of the 176 deaths had such
+a decision within 4 pieces of what the search already sees, the two arms that need native
+code (`d4x`, `safe`) are dropped and only the no-code arms run.
+
+**Arms** (one change each, 500 probe A seeds 14,200-14,699, paired against `v36`'s stored
+probe A games):
+
+| arm | change | new code |
+|---|---|---|
+| `d3w` | third unknown piece wider: 4 roots, k 4, k2 2, from level 29 | none |
+| `d3e` | third unknown piece from level 18 instead of 29, narrow | none; time it first |
+| `d4x` | a fourth unknown piece, only at danger decisions at 230-329 | native |
+| `safe` | no extra depth: at danger decisions a placement after which some next piece has no reachable place loses that piece's share of the value | native |
+
+**Rules.**
+* Time each arm on 4 seeds first. Over 350 s a game: `d3w` is cut to levels 34-38, `d3e`
+  is dropped, `d4x` is narrowed.
+* An arm gains at a paired mean of +15k or more with its interval above 0.
+* Two or more gain: the combined setting plays probe B (14,700-15,199) once. The setting
+  for the record attempt is the best single arm or the combination, by total.
+* Report for every arm: deaths before 230 / at 230-319 / at 320-329, P(320), P(39),
+  Tetrises, singles and Tetris share by band, points by band, seconds a game.
+
+**Compute.** CPU. ~1.5 days of code and review if the native arms run, none if they are
+dropped. Games: 500 x up to 350 s / 28 = up to 1.7 h an arm, ~0.5 day in all. A record
+attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
+
+**What each result leads to.**
+
+| result | meaning | next |
+|---|---|---|
+| an arm gains and holds on held-out | a new 20 Hz record from search alone | play it on `comparison`; if the target is met 20 Hz is done; else 042 option A; step 3 goes ahead either way |
+| deaths fall but the total does not | the trade is priced: survival bought costs as many Tetrises | stop working on survival at 230-319; the room at 29-38 is the Tetris share; 042 option B or C |
+| `safe` gains as much as `d4x` | the gain is knowing the exact reach, not depth | keep `safe` (cheaper); note it for training targets |
+| `d3e` gains | depth below 29 is not exhausted | 042 option A with it in the search |
+| nothing gains | search is exhausted at this band with these networks | 042 option B, then C |
+
+### Step 3 - Experiment 041: 035's search at 30 Hz
+
+Base: `v39r` (2,409,955). Its search is 027's: deep commit and second unknown piece from
+level 29 only, no third unknown piece.
+
+**Question.** Does `v39r` score more at 30 Hz with the deeper commit and second unknown
+piece from level 18 and a third unknown piece from 29, networks unchanged?
+
+**Method.** 035's, at 30 Hz. No new native code is expected (the options exist since ABI
+29); the code is a small experiment module, its tests and the wiring check.
+* Base games: `v39r` on probe A at 30 Hz (new; 500 games).
+* Arms on probe A, paired against the base: `c18_d18` (commit and second unknown piece
+  from 18), `d3` (third unknown piece from 29), and `v18`: `c18_d18` with 032's V18
+  (032's `value_sweep9.bin`) below 230 lines in place of the present network. (032's V18
+  lost at 30 Hz by handing over taller boards, +13.3k on screening; under the deeper
+  search at 20 Hz the same network was worth +75.3k on 036's probe A. This arm asks
+  whether that holds at 30 Hz, for no training.)
+* Combined setting (every gaining arm) on probe B, once.
+* Record attempt as 035b: gate, development, held-out against `v39r`'s stored games; then
+  the new record on `comparison` at 30 Hz.
+
+**Rules.** An arm gains at +15k or more with its interval above 0 (035's rule). Time each
+arm on 4 seeds first; a setting over 600 s a game needs the owner's OK before a record
+attempt (it would take over a day).
+
+**Compute.** CPU. Seconds a game at 30 Hz on the float32 network are not measured yet:
+measure on 4 seeds, then write the budget into `predeclared.md`. Estimate from 20 Hz
+(base 173 s before the float32 network, 173 s for the full search after it): ~1 h an arm
+on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
+
+**What each result leads to.**
+
+| result | next |
+|---|---|
+| a new 30 Hz record that meets the target on `comparison` | 30 Hz is done; tell the owner; all effort to 20 Hz |
+| a new record short of the target | 042 option A at 30 Hz (the networks were not taught under this search), if 20 Hz is done or stuck; else by the owner's priority |
+| `v18` gains on top of `c18_d18` | it joins the combined setting; it also says 30 Hz re-teaching below 230 can start from 032's V18 |
+| under +15k for every arm | the search port does not transfer; replan trigger (30 Hz then needs teaching or a new idea, and the owner should choose how much to spend there) |
+
+### Step 4 - Experiment 042: chosen by what 039-041 show
+
+Choose by this table, at the format that is further from its target unless the owner
+says otherwise. Each option runs its cheap offline test first, with the bar fixed before.
+
+| situation | option |
+|---|---|
+| a format's record agent changed its search or a network (040 or 041 set a record) | A at that format |
+| 20 Hz record still `v36` after 040 | B, then C |
+| 039's band table shows the gap to the target sits at 29-38 and 040 showed the survival trade is priced | C first (the Tetris share at 29-38 is a value question) |
+| A's V18 stage fails its guards | B |
+
+**A. One more re-teach cycle** (the networks play under a search they were not taught
+with). One network at a time from the top down: V29 on the new games, then V18. 036's
+recipe and targets, `--device cpu`. At most 2 sweeps each. Guards on every probe, a
+failing sweep not eligible: games with 40 or more singles at level 18 at most the warm
+start's + 3 of 500; deaths at 230-319 at most the base's + 10; the garbage-board gap (a
+20-hole board against a clean one at line 0) no weaker than the warm start's, checked
+before each fit. Expect +20-40k if it behaves as 036 did. Cost: 036 took ~37 h on 28
+workers for three stages of 5-8 sweeps; two stages of 2 sweeps is ~10-12 h plus the
+record attempt.
+
+**B. V18's targets** (its values are compressed and wrong off its usual boards: 037).
+Candidates, all fitted offline on 036's stored rounds: (1) the real outcome only for
+off-policy rows (10 or more holes below 130 lines), bootstrapped elsewhere; (2) the real
+outcome averaged over games sharing a board's first N pieces; (3) lambda 1.0 with three
+times the epochs. Offline bar, all three parts: risk bias on a later round at most a third
+of 036's recipe's; on the 3,000 fixed boards the choices agree with `v36`'s V18 at least
+86% of the time; garbage-board gap at least -3.0 Tetrises (032's V18). Only a passing
+candidate is taught: one stage, 2 sweeps at most, A's guards. None passes: V18's
+calibration is closed with this network and these data. Cost: offline ~1 h a candidate on
+CPU (037's step 0 took ~45 min on the default device; time it on CPU); a taught stage ~6 h.
+
+**C. The network.** Offline first: a network twice as wide (231 -> 512 -> 256 -> 1) and a
+single all-band network (lines as an input), fitted on one stored sweep's training set
+with 036's targets. Bar: on a later round, the one-piece choice agrees with the stored
+three-piece search's choice 2 points more often than the present network's. Error alone
+does not count (024). Then speed: the network is ~90% of the search's time, so a passing
+network plays 4 seeds; over 350 s a game it needs SIMD work on the wider layer first
+(CPU; a GPU evaluator is a replan trigger). Then one band taught (V29@20, 036's stage 3
+recipe) against the same recipe with the present network on the same seeds.
+
+**Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
+before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
+929 of 1,000 games identical). More than 2 re-teach sweeps (036).
+
+## 7. Replan triggers
+
+Stop and bring a proposed change to the owner when any of these happens:
+
+1. **A target is met** on `comparison` at either format (the format is done; where should
+   the effort go?).
+2. **The format audit finds a rule difference worth more than ~20k**, or one that cannot
+   be sized without playing games.
+3. **`v36` or `v39r` on `comparison` is more than ~25k from its held-out mean** (the
+   held-out set has hosted every record attempt since 012).
+4. **Any step would need a GPU**, or a game setting over 350 s at 20 Hz (600 s at 30 Hz),
+   or a run over 2 days on 28 threads.
+5. **The gate or a wiring check fails** (stored games do not replay on the current build),
+   or `../block-stack` moves to a new commit.
+6. **Two experiments in a row at one format end without a record** (after 037 and 038,
+   040 failing at 20 Hz counts: propose whether 20 Hz effort goes to B/C or waits behind
+   30 Hz).
+7. **A re-teach sweep collapses** (a probe 100k or more below its warm start) or a guard
+   fails on the first sweep.
+8. **041's arms all gain under +15k** at 30 Hz.
+9. **Unused start states fall below 2,000**, or a training plan needs more than are left.
+10. **The machine is too loaded** for a run to finish within twice its estimate.
+11. **BetaTetris publishes a new table or model**, or the owner supplies a different
+    reference.
+12. Any result that makes a later step's premise false (for example, 039's band table
+    showing the 20 Hz gap is below level 29, where this plan has no step before 042).
+
+## 8. Open questions
+
+* **The margin.** +100k above BetaTetris's best setting with the interval's lower end
+  above +50k is this plan's proposal for "clearly beaten". The owner asked for a margin
+  and has not confirmed the number.
+* **Which BetaTetris setting is the reference.** This plan uses the best mean (Normal /
+  high aggression). Its low-aggression setting has fewer early deaths (89.72% reach 330
+  at 20 Hz against 74.89%); if the owner also cares about consistency, a second bar on a
+  low percentile or on reach-330 should be added after 039's table exists.
+* **How comparable the randomisers are.** BetaTetris's README says its Markov-style and
+  real RNG averages differ within its error margin; 039's audit should confirm what the
+  v1.0.0 table used.
+* **Priority between formats once both have open work** (after 041). The plan's default
+  is the format further from its target.
+* **StackRabbit.** The goal names it too; its headline result (level 237, no line cap) is
+  a different format and is not planned here.
