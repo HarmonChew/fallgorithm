@@ -211,3 +211,10 @@ Wall time of the chain (28 games at once): base 1.75 h, `c18` 2.4 h, `c18_d18` 4
 `adj12` 2.5 h, `d3` timing 6 min, `d3` 2.0 h, combined 6.1 h. Total ~19 h (2026-11-10
 15:03 -> 11-11 09:58), more than the plan's 12-15 h because the deeper arms and the
 combined setting are slower than estimated (the plan put the combined setting at 2-3 h).
+
+## Later: batched evaluator study (2026-11-19)
+
+[batched-evaluator.md](batched-evaluator.md): with v36's setting the value network is 85-86%
+of a decision; batching it with torch on CPU gains at most 1.78x on the forward (~1.4x a
+decision), with the same move on all 4,371 decisions of 3 stored held-out games. No CUDA path
+was built (under the 2x bar); what a GPU evaluator would need is written there.

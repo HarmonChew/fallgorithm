@@ -1,0 +1,717 @@
+{
+ "what": "035's search with v36's setting on stored held-out v36 games: time split, CPU torch batching, parity (batched-evaluator.md)",
+ "games": [
+  {
+   "seed": 61737,
+   "replayed": true,
+   "score": 1651380,
+   "lines": 331,
+   "decisions": 1444,
+   "pieces": 858,
+   "ns_per_cycle": 0.232994
+  },
+  {
+   "seed": 24534,
+   "replayed": true,
+   "score": 1928300,
+   "lines": 335,
+   "decisions": 1454,
+   "pieces": 864,
+   "ns_per_cycle": 0.232994
+  },
+  {
+   "seed": 27806,
+   "replayed": true,
+   "score": 2113720,
+   "lines": 334,
+   "decisions": 1473,
+   "pieces": 858,
+   "ns_per_cycle": 0.232994
+  }
+ ],
+ "stride_pieces": 12,
+ "batches": [
+  1,
+  16,
+  64,
+  256,
+  1024,
+  4096
+ ],
+ "stored_match": 368,
+ "decisions": 368,
+ "profile_samples": 33803,
+ "profile_share": {
+  "network forward": 0.8639174037807296,
+  "board features (network inputs)": 0.07055586782238263,
+  "placement enumeration (reach)": 0.04017394905777594,
+  "settle and board copy": 0.010087862024080702,
+  "other: libc.so.6": 0.006774546637872378,
+  "other: search_bench (libstdc++ / unattributed)": 0.0057687187527734225,
+  "tree bookkeeping (sort, max, recursion)": 0.002041238943289057,
+  "other: libgcc_s.so.1": 0.0006804129810963524
+ },
+ "groups": {
+  "all": {
+   "decisions": 368,
+   "evals_per_decision": 28962.285326086956,
+   "plain_ms_per_decision": 109.68052717391305,
+   "cpp_forward_ms_per_decision_in_search": 106.52522826086957,
+   "cpp_forward_share_of_search": 0.8546165823977642,
+   "cpp_forward_us_per_eval_in_search": 3.678067081430207,
+   "cpp_forward_us_per_eval_alone": 3.949081080989792,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 447.5979130434783,
+     "input_build_ms_per_decision": 5.651826086956521,
+     "gain_vs_cpp_forward_in_search": 0.23799312989764104,
+     "gain_vs_cpp_forward_alone": 0.2555293706929511,
+     "gain_incl_input_build": 0.23502545961800117,
+     "projected_decision_ms": 469.19546901539314,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 84.76309782608696,
+     "input_build_ms_per_decision": 2.5444891304347825,
+     "gain_vs_cpp_forward_in_search": 1.2567406217199983,
+     "gain_vs_cpp_forward_alone": 1.3493420601279398,
+     "gain_incl_input_build": 1.2201142188698675,
+     "projected_decision_ms": 103.25331684148013,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 2
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 63.31370923913043,
+     "input_build_ms_per_decision": 2.281459239130435,
+     "gain_vs_cpp_forward_in_search": 1.6824986174563388,
+     "gain_vs_cpp_forward_alone": 1.8064715275406777,
+     "gain_incl_input_build": 1.623979795038921,
+     "projected_decision_ms": 81.54089836321923,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 2
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 59.878445652173916,
+     "input_build_ms_per_decision": 2.498709239130435,
+     "gain_vs_cpp_forward_in_search": 1.7790246072795668,
+     "gain_vs_cpp_forward_alone": 1.9101099201516407,
+     "gain_incl_input_build": 1.7077602921533643,
+     "projected_decision_ms": 78.32288477626273,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 2
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 63.9175597826087,
+     "input_build_ms_per_decision": 2.738633152173913,
+     "gain_vs_cpp_forward_in_search": 1.6666034908587668,
+     "gain_vs_cpp_forward_alone": 1.7894051874395611,
+     "gain_incl_input_build": 1.5981294996114677,
+     "projected_decision_ms": 82.60192281974098,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 2
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 64.96725271739129,
+     "input_build_ms_per_decision": 3.284361413043478,
+     "gain_vs_cpp_forward_in_search": 1.6396757413193412,
+     "gain_vs_cpp_forward_alone": 1.7604932986932507,
+     "gain_incl_input_build": 1.560772292612605,
+     "projected_decision_ms": 84.19734401539316,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 368,
+     "decisions_with_changed_tree": 2
+    }
+   }
+  },
+  "commit 18": {
+   "decisions": 85,
+   "evals_per_decision": 23060.176470588234,
+   "plain_ms_per_decision": 58.77231764705882,
+   "cpp_forward_ms_per_decision_in_search": 50.30084705882353,
+   "cpp_forward_share_of_search": 0.8529390642106373,
+   "cpp_forward_us_per_eval_in_search": 2.1812863020792146,
+   "cpp_forward_us_per_eval_alone": 2.2224037875328744,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 169.95004705882354,
+     "input_build_ms_per_decision": 2.228070588235294,
+     "gain_vs_cpp_forward_in_search": 0.29597430497570426,
+     "gain_vs_cpp_forward_alone": 0.30155345300771424,
+     "gain_incl_input_build": 0.2921442500720868,
+     "projected_decision_ms": 180.82122967874497,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 49.84003529411765,
+     "input_build_ms_per_decision": 1.4271529411764705,
+     "gain_vs_cpp_forward_in_search": 1.0092458153768658,
+     "gain_vs_cpp_forward_alone": 1.0282702094205862,
+     "gain_incl_input_build": 0.9811508840306299,
+     "projected_decision_ms": 59.910300266980265,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 38.75887058823529,
+     "input_build_ms_per_decision": 1.3679294117647058,
+     "gain_vs_cpp_forward_in_search": 1.2977892878563815,
+     "gain_vs_cpp_forward_alone": 1.3222527579265346,
+     "gain_incl_input_build": 1.2535474311139572,
+     "projected_decision_ms": 48.76991203168615,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 36.102611764705884,
+     "input_build_ms_per_decision": 1.3567176470588236,
+     "gain_vs_cpp_forward_in_search": 1.39327446409287,
+     "gain_vs_cpp_forward_alone": 1.41953784018233,
+     "gain_incl_input_build": 1.3428122672966416,
+     "projected_decision_ms": 46.10244144345086,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 35.67411764705883,
+     "input_build_ms_per_decision": 1.361929411764706,
+     "gain_vs_cpp_forward_in_search": 1.4100095636975234,
+     "gain_vs_cpp_forward_alone": 1.436588398245556,
+     "gain_incl_input_build": 1.3581591733840228,
+     "projected_decision_ms": 45.679159090509685,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 36.46588235294117,
+     "input_build_ms_per_decision": 1.813635294117647,
+     "gain_vs_cpp_forward_in_search": 1.379394760614273,
+     "gain_vs_cpp_forward_alone": 1.4053965027745516,
+     "gain_incl_input_build": 1.3140407756075358,
+     "projected_decision_ms": 46.922629678744975,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    }
+   }
+  },
+  "commit 19-28": {
+   "decisions": 63,
+   "evals_per_decision": 22975.84126984127,
+   "plain_ms_per_decision": 49.766825396825396,
+   "cpp_forward_ms_per_decision_in_search": 43.71606349206349,
+   "cpp_forward_share_of_search": 0.8699384371436604,
+   "cpp_forward_us_per_eval_in_search": 1.902696966724192,
+   "cpp_forward_us_per_eval_alone": 1.9205265986771474,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 134.64307936507936,
+     "input_build_ms_per_decision": 1.7715238095238095,
+     "gain_vs_cpp_forward_in_search": 0.3246811027957042,
+     "gain_vs_cpp_forward_alone": 0.32772359703738774,
+     "gain_incl_input_build": 0.3204646898111732,
+     "projected_decision_ms": 142.88735426411284,
+     "max_abs_diff_tetrises": 2.28881836e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 43.0745873015873,
+     "input_build_ms_per_decision": 1.2260952380952383,
+     "gain_vs_cpp_forward_in_search": 1.0148922190707224,
+     "gain_vs_cpp_forward_alone": 1.0244024853161682,
+     "gain_incl_input_build": 0.9868033850924223,
+     "projected_decision_ms": 50.77343362919223,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 34.15663492063492,
+     "input_build_ms_per_decision": 1.1682222222222223,
+     "gain_vs_cpp_forward_in_search": 1.2798703266185474,
+     "gain_vs_cpp_forward_alone": 1.2918636273228656,
+     "gain_incl_input_build": 1.237543957085842,
+     "projected_decision_ms": 41.79760823236683,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 31.869666666666664,
+     "input_build_ms_per_decision": 1.1326349206349209,
+     "gain_vs_cpp_forward_in_search": 1.3717138603707861,
+     "gain_vs_cpp_forward_alone": 1.3845678007001734,
+     "gain_incl_input_build": 1.3246368098425074,
+     "projected_decision_ms": 39.47505267681127,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 31.69806349206349,
+     "input_build_ms_per_decision": 1.1378253968253966,
+     "gain_vs_cpp_forward_in_search": 1.379139880359223,
+     "gain_vs_cpp_forward_alone": 1.3920634078091998,
+     "gain_incl_input_build": 1.3313500858768064,
+     "projected_decision_ms": 39.30863997839858,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 32.57830158730159,
+     "input_build_ms_per_decision": 1.5905873015873018,
+     "gain_vs_cpp_forward_in_search": 1.3418766897628327,
+     "gain_vs_cpp_forward_alone": 1.354451034455205,
+     "gain_incl_input_build": 1.2794113274862493,
+     "projected_decision_ms": 40.64163997839858,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 63,
+     "decisions_with_changed_tree": 0
+    }
+   }
+  },
+  "commit 29-38": {
+   "decisions": 65,
+   "evals_per_decision": 85941.0,
+   "plain_ms_per_decision": 430.3636307692307,
+   "cpp_forward_ms_per_decision_in_search": 435.92763076923075,
+   "cpp_forward_share_of_search": 0.852713342526752,
+   "cpp_forward_us_per_eval_in_search": 5.072405845512977,
+   "cpp_forward_us_per_eval_alone": 5.590344001654087,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 1973.361907692308,
+     "input_build_ms_per_decision": 24.79770769230769,
+     "gain_vs_cpp_forward_in_search": 0.22090607357421527,
+     "gain_vs_cpp_forward_alone": 0.24346256607739555,
+     "gain_incl_input_build": 0.2181645687425833,
+     "projected_decision_ms": 2061.5464360586666,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 317.06476923076923,
+     "input_build_ms_per_decision": 9.719092307692307,
+     "gain_vs_cpp_forward_in_search": 1.3748851120445664,
+     "gain_vs_cpp_forward_alone": 1.5152732200797605,
+     "gain_incl_input_build": 1.333993755740974,
+     "projected_decision_ms": 390.17068221251265,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 231.1659846153846,
+     "input_build_ms_per_decision": 8.471784615384614,
+     "gain_vs_cpp_forward_in_search": 1.8857775788013529,
+     "gain_vs_cpp_forward_alone": 2.078332392395501,
+     "gain_incl_input_build": 1.81911070265988,
+     "projected_decision_ms": 303.0245899048203,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 220.3848153846154,
+     "input_build_ms_per_decision": 9.7512,
+     "gain_vs_cpp_forward_in_search": 1.9780293393101982,
+     "gain_vs_cpp_forward_alone": 2.180003885511308,
+     "gain_incl_input_build": 1.8942173394315776,
+     "projected_decision_ms": 293.5228360586664,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 245.08773846153846,
+     "input_build_ms_per_decision": 10.952307692307691,
+     "gain_vs_cpp_forward_in_search": 1.7786594853974744,
+     "gain_vs_cpp_forward_alone": 1.9602765803869422,
+     "gain_incl_input_build": 1.7025759732416856,
+     "projected_decision_ms": 319.42686682789724,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 245.34587692307693,
+     "input_build_ms_per_decision": 12.237076923076923,
+     "gain_vs_cpp_forward_in_search": 1.7767880847898119,
+     "gain_vs_cpp_forward_alone": 1.9582140929834566,
+     "gain_incl_input_build": 1.6923776370294927,
+     "projected_decision_ms": 320.9697745202049,
+     "max_abs_diff_tetrises": 2.67028809e-05,
+     "same_choice": 65,
+     "decisions_with_changed_tree": 0
+    }
+   }
+  },
+  "commit 39+": {
+   "decisions": 3,
+   "evals_per_decision": 49721.333333333336,
+   "plain_ms_per_decision": 211.24633333333335,
+   "cpp_forward_ms_per_decision_in_search": 220.22699999999998,
+   "cpp_forward_share_of_search": 0.8827158019624189,
+   "cpp_forward_us_per_eval_in_search": 4.429225550400901,
+   "cpp_forward_us_per_eval_alone": 3.5857579576841596,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 1048.1393333333333,
+     "input_build_ms_per_decision": 10.535333333333334,
+     "gain_vs_cpp_forward_in_search": 0.21011233239346677,
+     "gain_vs_cpp_forward_alone": 0.170100158439495,
+     "gain_incl_input_build": 0.20802141293642618,
+     "projected_decision_ms": 1083.4505234600463,
+     "max_abs_diff_tetrises": 1.62124634e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 181.898,
+     "input_build_ms_per_decision": 5.608999999999999,
+     "gain_vs_cpp_forward_in_search": 1.21071699523909,
+     "gain_vs_cpp_forward_alone": 0.9801573775779099,
+     "gain_incl_input_build": 1.1745001519943254,
+     "projected_decision_ms": 212.28285679337955,
+     "max_abs_diff_tetrises": 2.00867653e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 135.33233333333334,
+     "input_build_ms_per_decision": 5.027,
+     "gain_vs_cpp_forward_in_search": 1.627305127870403,
+     "gain_vs_cpp_forward_alone": 1.3174136754705084,
+     "gain_incl_input_build": 1.5690228413738072,
+     "projected_decision_ms": 165.13519012671287,
+     "max_abs_diff_tetrises": 2.00867653e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 125.35433333333333,
+     "input_build_ms_per_decision": 4.888,
+     "gain_vs_cpp_forward_in_search": 1.7568359556776392,
+     "gain_vs_cpp_forward_alone": 1.422277650287319,
+     "gain_incl_input_build": 1.6909018317137028,
+     "projected_decision_ms": 155.01819012671288,
+     "max_abs_diff_tetrises": 2.00867653e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 109.16166666666668,
+     "input_build_ms_per_decision": 7.7973333333333334,
+     "gain_vs_cpp_forward_in_search": 2.017438966670229,
+     "gain_vs_cpp_forward_alone": 1.6332534314548754,
+     "gain_incl_input_build": 1.8829418856180367,
+     "projected_decision_ms": 141.73485679337955,
+     "max_abs_diff_tetrises": 2.00867653e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 146.62433333333334,
+     "input_build_ms_per_decision": 6.085666666666666,
+     "gain_vs_cpp_forward_in_search": 1.5019812536800394,
+     "gain_vs_cpp_forward_alone": 1.2159555144325747,
+     "gain_incl_input_build": 1.4421255975378167,
+     "projected_decision_ms": 177.48585679337953,
+     "max_abs_diff_tetrises": 2.00867653e-05,
+     "same_choice": 3,
+     "decisions_with_changed_tree": 0
+    }
+   }
+  },
+  "adjust 18": {
+   "decisions": 85,
+   "evals_per_decision": 10834.423529411764,
+   "plain_ms_per_decision": 27.6139294117647,
+   "cpp_forward_ms_per_decision_in_search": 24.164,
+   "cpp_forward_share_of_search": 0.8483513251849575,
+   "cpp_forward_us_per_eval_in_search": 2.230298634200793,
+   "cpp_forward_us_per_eval_alone": 2.2402592607875116,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 80.81994117647058,
+     "input_build_ms_per_decision": 1.060470588235294,
+     "gain_vs_cpp_forward_in_search": 0.2989856172653953,
+     "gain_vs_cpp_forward_alone": 0.3003209021652344,
+     "gain_incl_input_build": 0.2951133180599827,
+     "projected_decision_ms": 86.06802756643613,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 23.13074117647059,
+     "input_build_ms_per_decision": 0.6738941176470588,
+     "gain_vs_cpp_forward_in_search": 1.0446703724557032,
+     "gain_vs_cpp_forward_alone": 1.0493359232149932,
+     "gain_incl_input_build": 1.0150964172079189,
+     "projected_decision_ms": 27.992251095847887,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 18.045258823529412,
+     "input_build_ms_per_decision": 0.6355058823529411,
+     "gain_vs_cpp_forward_in_search": 1.3390774959953633,
+     "gain_vs_cpp_forward_alone": 1.3450578838697733,
+     "gain_incl_input_build": 1.2935230639884374,
+     "projected_decision_ms": 22.868380507612592,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 16.799811764705883,
+     "input_build_ms_per_decision": 0.643164705882353,
+     "gain_vs_cpp_forward_in_search": 1.4383494492935496,
+     "gain_vs_cpp_forward_alone": 1.4447731907360306,
+     "gain_incl_input_build": 1.3853140282992715,
+     "projected_decision_ms": 21.630592272318477,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 16.585164705882352,
+     "input_build_ms_per_decision": 0.6439294117647059,
+     "gain_vs_cpp_forward_in_search": 1.4569647289320928,
+     "gain_vs_cpp_forward_alone": 1.4634716071556506,
+     "gain_incl_input_build": 1.4025113470852653,
+     "projected_decision_ms": 21.416709919377304,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 17.544694117647058,
+     "input_build_ms_per_decision": 1.041235294117647,
+     "gain_vs_cpp_forward_in_search": 1.377282489963448,
+     "gain_vs_cpp_forward_alone": 1.3834335032746619,
+     "gain_incl_input_build": 1.3001233064354818,
+     "projected_decision_ms": 22.773545213494945,
+     "max_abs_diff_tetrises": 3.81469727e-05,
+     "same_choice": 85,
+     "decisions_with_changed_tree": 1
+    }
+   }
+  },
+  "adjust 19-28": {
+   "decisions": 61,
+   "evals_per_decision": 9739.573770491803,
+   "plain_ms_per_decision": 20.923262295081965,
+   "cpp_forward_ms_per_decision_in_search": 18.379934426229507,
+   "cpp_forward_share_of_search": 0.8679969218429923,
+   "cpp_forward_us_per_eval_in_search": 1.8871395052128044,
+   "cpp_forward_us_per_eval_alone": 1.8963077793150809,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 57.41019672131148,
+     "input_build_ms_per_decision": 0.7419016393442623,
+     "gain_vs_cpp_forward_in_search": 0.3201510441681977,
+     "gain_vs_cpp_forward_alone": 0.32170643131310994,
+     "gain_incl_input_build": 0.316066572735489,
+     "projected_decision_ms": 60.91403338869302,
+     "max_abs_diff_tetrises": 2.28881836e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 18.378180327868854,
+     "input_build_ms_per_decision": 0.5239016393442624,
+     "gain_vs_cpp_forward_in_search": 1.0000954446158086,
+     "gain_vs_cpp_forward_alone": 1.004954199964498,
+     "gain_incl_input_build": 0.9723761889357317,
+     "projected_decision_ms": 21.66401699525039,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 14.540049180327868,
+     "input_build_ms_per_decision": 0.4905901639344263,
+     "gain_vs_cpp_forward_in_search": 1.2640902515719723,
+     "gain_vs_cpp_forward_alone": 1.2702315706871805,
+     "gain_incl_input_build": 1.2228311787180064,
+     "projected_decision_ms": 17.792574372299573,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 13.593508196721313,
+     "input_build_ms_per_decision": 0.48645901639344263,
+     "gain_vs_cpp_forward_in_search": 1.352111181325705,
+     "gain_vs_cpp_forward_alone": 1.358680131789041,
+     "gain_incl_input_build": 1.3053961098083777,
+     "projected_decision_ms": 16.84190224115203,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 13.507622950819673,
+     "input_build_ms_per_decision": 0.4972622950819672,
+     "gain_vs_cpp_forward_in_search": 1.3607082825119998,
+     "gain_vs_cpp_forward_alone": 1.367319000200251,
+     "gain_incl_input_build": 1.3123945040255274,
+     "projected_decision_ms": 16.766820273938915,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 14.37334426229508,
+     "input_build_ms_per_decision": 0.8540327868852459,
+     "gain_vs_cpp_forward_in_search": 1.2787514228296004,
+     "gain_vs_cpp_forward_alone": 1.2849639701907218,
+     "gain_incl_input_build": 1.2070322004155587,
+     "projected_decision_ms": 17.9893120772176,
+     "max_abs_diff_tetrises": 3.43322754e-05,
+     "same_choice": 61,
+     "decisions_with_changed_tree": 0
+    }
+   }
+  },
+  "adjust 29-38": {
+   "decisions": 6,
+   "evals_per_decision": 26.5,
+   "plain_ms_per_decision": 0.09983333333333333,
+   "cpp_forward_ms_per_decision_in_search": 0.0845,
+   "cpp_forward_share_of_search": 0.8549747048903878,
+   "cpp_forward_us_per_eval_in_search": 3.1886792452830184,
+   "cpp_forward_us_per_eval_alone": 3.213836477987421,
+   "torch": {
+    "1": {
+     "torch_forward_ms_per_decision": 0.5175,
+     "input_build_ms_per_decision": 0.0045,
+     "gain_vs_cpp_forward_in_search": 0.16328502415458934,
+     "gain_vs_cpp_forward_alone": 0.16457326892109497,
+     "gain_incl_input_build": 0.1618773946360153,
+     "projected_decision_ms": 0.5364783586284431,
+     "max_abs_diff_tetrises": 9.53674316e-06,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    },
+    "16": {
+     "torch_forward_ms_per_decision": 0.10533333333333333,
+     "input_build_ms_per_decision": 0.002166666666666667,
+     "gain_vs_cpp_forward_in_search": 0.8022151898734177,
+     "gain_vs_cpp_forward_alone": 0.8085443037974683,
+     "gain_incl_input_build": 0.786046511627907,
+     "projected_decision_ms": 0.12197835862844293,
+     "max_abs_diff_tetrises": 1.33514404e-05,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    },
+    "64": {
+     "torch_forward_ms_per_decision": 0.08283333333333334,
+     "input_build_ms_per_decision": 0.0023333333333333335,
+     "gain_vs_cpp_forward_in_search": 1.0201207243460764,
+     "gain_vs_cpp_forward_alone": 1.0281690140845068,
+     "gain_incl_input_build": 0.9921722113502933,
+     "projected_decision_ms": 0.09964502529510962,
+     "max_abs_diff_tetrises": 1.33514404e-05,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    },
+    "256": {
+     "torch_forward_ms_per_decision": 0.08216666666666665,
+     "input_build_ms_per_decision": 0.002166666666666667,
+     "gain_vs_cpp_forward_in_search": 1.028397565922921,
+     "gain_vs_cpp_forward_alone": 1.0365111561866125,
+     "gain_incl_input_build": 1.0019762845849802,
+     "projected_decision_ms": 0.09881169196177626,
+     "max_abs_diff_tetrises": 1.33514404e-05,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    },
+    "1024": {
+     "torch_forward_ms_per_decision": 0.082,
+     "input_build_ms_per_decision": 0.0018333333333333333,
+     "gain_vs_cpp_forward_in_search": 1.0304878048780486,
+     "gain_vs_cpp_forward_alone": 1.0386178861788615,
+     "gain_incl_input_build": 1.0079522862823058,
+     "projected_decision_ms": 0.09831169196177629,
+     "max_abs_diff_tetrises": 1.33514404e-05,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    },
+    "4096": {
+     "torch_forward_ms_per_decision": 0.08133333333333333,
+     "input_build_ms_per_decision": 0.0018333333333333333,
+     "gain_vs_cpp_forward_in_search": 1.0389344262295082,
+     "gain_vs_cpp_forward_alone": 1.0471311475409835,
+     "gain_incl_input_build": 1.0160320641282565,
+     "projected_decision_ms": 0.0976450252951096,
+     "max_abs_diff_tetrises": 1.33514404e-05,
+     "same_choice": 6,
+     "decisions_with_changed_tree": 0
+    }
+   }
+  }
+ },
+ "time_weighted_decision_mix": {
+  "commit 18": 0.12376971616726583,
+  "commit 19-28": 0.07767891302095409,
+  "commit 29-38": 0.6930611766376626,
+  "commit 39+": 0.015701208703122315,
+  "adjust 18": 0.05815268722396672,
+  "adjust 19-28": 0.03162145771486427,
+  "adjust 29-38": 1.4840532164140547e-05
+ },
+ "full_game_parity": {
+  "batch": 256,
+  "games": [
+   {
+    "seed": 61737,
+    "replayed": true,
+    "score": 1651380,
+    "lines": 331,
+    "decisions": 1444,
+    "pieces": 858,
+    "ns_per_cycle": 0.232994
+   },
+   {
+    "seed": 24534,
+    "replayed": true,
+    "score": 1928300,
+    "lines": 335,
+    "decisions": 1454,
+    "pieces": 864,
+    "ns_per_cycle": 0.232995
+   },
+   {
+    "seed": 27806,
+    "replayed": true,
+    "score": 2113720,
+    "lines": 334,
+    "decisions": 1473,
+    "pieces": 858,
+    "ns_per_cycle": 0.232994
+   }
+  ],
+  "decisions": 4371,
+  "plain_matches_stored": 4368,
+  "same_move": 4371,
+  "decisions_with_changed_tree": 11
+ }
+}
