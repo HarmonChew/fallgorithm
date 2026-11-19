@@ -176,8 +176,11 @@ from BetaTetris's best setting, and in which level band is the difference?
    keep it out of git, keep the derived table in git). From the 20 Hz and 30 Hz, 18-frame
    files for all six settings: mean, sd, percentiles, lines, and points by band from the
    transition-score columns (19, 29, 39).
-3. *Our side.* Draw a new register set `comparison` of 2,000 fresh start states (labelled
-   as the register's other sets; from the 7,944 no list uses, see section 5). Play `v36`
+3. *Our side.* Draw a new register set `comparison` of 2,000 start states from the 2,406
+   states no record agent was fitted on, checked on, developed on or measured on
+   (`experiments/039-comparison-betatetris/unseen_pool.json`; the register's own rule
+   leaves only 3 states free - see section 5), with the reuse written down in `SEEDS.md`.
+   Play `v36`
    at 20 Hz and `v39r` at 30 Hz on it once each, after the gate (stored record games
    replay input for input on the build that plays). The set is used once per record agent
    per format and never for a choice.
@@ -185,9 +188,9 @@ from BetaTetris's best setting, and in which level band is the difference?
    resamples, as the repo's other intervals), the percentile table, reach 130/230/330, and
    points by band, ours against each BetaTetris setting.
 
-**Compute.** CPU only. `v36`: 2,000 games x 173 s / 28 workers = ~3.4 h. `v39r`: 2,000 x
-238 s / 28 = ~4.7 h (less if the float32 network speeds it up; time 4 seeds first). Check
-the machine's load before starting (section 5).
+**Compute.** CPU only. Measured 2026-11-19 at 28 jobs (28 games each): `v36` 186.2 s a
+game, `v39r` 71.9 s, so 2,000 games are ~3.69 h and ~1.43 h - the plan's earlier 173 s and
+238 s are stale. Check the machine's load before starting (section 5).
 
 **Bars.** No pass or fail: it is a measurement. Checks that must hold: the gate matches;
 `v36`'s mean on the new set is within its interval of 1,915,044 (the two standard errors
@@ -232,8 +235,10 @@ the README index row; the register's new set and its two uses.
   workers and say so in the hand-over.
 
 **Evidence.**
-* Seeds. Only 30,720 distinct start states exist; 7,944 are unused by any list (037's
-  plan), and step 1 takes 2,000 of them. Training lists are drawn from the rest, labelled
+* Seeds. Only 30,720 distinct start states exist; every one of the 7,944 that 037's plan
+  called unused is in an 008-024 `seeds*.json` list, and only 3 states are free of every
+  list. Step 1's `comparison` therefore takes 2,000 of the 2,406 states no record agent was
+  fitted on, checked on, developed on or measured on, with the reuse written down. Training lists are drawn from the rest, labelled
   per experiment. Probe seeds 14,200-15,199 of 029's list are screening only (seen by 035,
   036, 038 at 20 Hz). Development (500) and 012's held-out (1,000) once per record
   attempt. `comparison` (2,000) once per new record agent per format, after it is a
