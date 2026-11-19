@@ -1,0 +1,303 @@
+{
+ "experiment": "041-30hz-deeper-search",
+ "setting": "base",
+ "search": {
+  "commit_level": 29,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 29,
+  "deep2_k": 4,
+  "deep3": null
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/023-self-taught-value/value_sweep15.bin",
+   "sha256": "8281b013eedffb9115f4d4043d6d04ff617c9d778a632526c737035d27b359f6"
+  },
+  "mid": {
+   "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+   "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "stored": "experiments/031-v39-retuned-cap/games/heldout-v39r.json.gz",
+ "games": 28,
+ "matched_games": 28,
+ "matched": true,
+ "jobs": 20,
+ "wall_seconds": 92.2,
+ "per_game": [
+  {
+   "seed": 61737,
+   "inputs_match": true,
+   "score": 2596660,
+   "stored_score": 2596660,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 50.9
+  },
+  {
+   "seed": 24534,
+   "inputs_match": true,
+   "score": 2413860,
+   "stored_score": 2413860,
+   "lines": 429,
+   "stored_lines": 429,
+   "game_seconds": 50.8
+  },
+  {
+   "seed": 27806,
+   "inputs_match": true,
+   "score": 2526220,
+   "stored_score": 2526220,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 52.5
+  },
+  {
+   "seed": 55213,
+   "inputs_match": true,
+   "score": 2834560,
+   "stored_score": 2834560,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 48.5
+  },
+  {
+   "seed": 2912,
+   "inputs_match": true,
+   "score": 2135020,
+   "stored_score": 2135020,
+   "lines": 337,
+   "stored_lines": 337,
+   "game_seconds": 45.8
+  },
+  {
+   "seed": 21349,
+   "inputs_match": true,
+   "score": 2679220,
+   "stored_score": 2679220,
+   "lines": 428,
+   "stored_lines": 428,
+   "game_seconds": 56.6
+  },
+  {
+   "seed": 29349,
+   "inputs_match": true,
+   "score": 2900700,
+   "stored_score": 2900700,
+   "lines": 432,
+   "stored_lines": 432,
+   "game_seconds": 52.6
+  },
+  {
+   "seed": 38448,
+   "inputs_match": true,
+   "score": 2458440,
+   "stored_score": 2458440,
+   "lines": 422,
+   "stored_lines": 422,
+   "game_seconds": 53.2
+  },
+  {
+   "seed": 17212,
+   "inputs_match": true,
+   "score": 2494320,
+   "stored_score": 2494320,
+   "lines": 432,
+   "stored_lines": 432,
+   "game_seconds": 51.6
+  },
+  {
+   "seed": 56873,
+   "inputs_match": true,
+   "score": 2351380,
+   "stored_score": 2351380,
+   "lines": 429,
+   "stored_lines": 429,
+   "game_seconds": 48.8
+  },
+  {
+   "seed": 6468,
+   "inputs_match": true,
+   "score": 2726500,
+   "stored_score": 2726500,
+   "lines": 429,
+   "stored_lines": 429,
+   "game_seconds": 51.0
+  },
+  {
+   "seed": 41269,
+   "inputs_match": true,
+   "score": 2614800,
+   "stored_score": 2614800,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 55.4
+  },
+  {
+   "seed": 64579,
+   "inputs_match": true,
+   "score": 2639000,
+   "stored_score": 2639000,
+   "lines": 431,
+   "stored_lines": 431,
+   "game_seconds": 56.2
+  },
+  {
+   "seed": 18639,
+   "inputs_match": true,
+   "score": 2696320,
+   "stored_score": 2696320,
+   "lines": 428,
+   "stored_lines": 428,
+   "game_seconds": 55.7
+  },
+  {
+   "seed": 14991,
+   "inputs_match": true,
+   "score": 2604560,
+   "stored_score": 2604560,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 57.2
+  },
+  {
+   "seed": 65207,
+   "inputs_match": true,
+   "score": 2297280,
+   "stored_score": 2297280,
+   "lines": 429,
+   "stored_lines": 429,
+   "game_seconds": 53.5
+  },
+  {
+   "seed": 15772,
+   "inputs_match": true,
+   "score": 1869540,
+   "stored_score": 1869540,
+   "lines": 336,
+   "stored_lines": 336,
+   "game_seconds": 42.1
+  },
+  {
+   "seed": 4983,
+   "inputs_match": true,
+   "score": 2479600,
+   "stored_score": 2479600,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 52.0
+  },
+  {
+   "seed": 54274,
+   "inputs_match": true,
+   "score": 1901820,
+   "stored_score": 1901820,
+   "lines": 338,
+   "stored_lines": 338,
+   "game_seconds": 47.4
+  },
+  {
+   "seed": 16318,
+   "inputs_match": true,
+   "score": 1915920,
+   "stored_score": 1915920,
+   "lines": 331,
+   "stored_lines": 331,
+   "game_seconds": 49.0
+  },
+  {
+   "seed": 30036,
+   "inputs_match": true,
+   "score": 2502520,
+   "stored_score": 2502520,
+   "lines": 411,
+   "stored_lines": 411,
+   "game_seconds": 39.5
+  },
+  {
+   "seed": 18968,
+   "inputs_match": true,
+   "score": 2490620,
+   "stored_score": 2490620,
+   "lines": 430,
+   "stored_lines": 430,
+   "game_seconds": 40.6
+  },
+  {
+   "seed": 53684,
+   "inputs_match": true,
+   "score": 2523600,
+   "stored_score": 2523600,
+   "lines": 433,
+   "stored_lines": 433,
+   "game_seconds": 44.0
+  },
+  {
+   "seed": 27087,
+   "inputs_match": true,
+   "score": 2382280,
+   "stored_score": 2382280,
+   "lines": 405,
+   "stored_lines": 405,
+   "game_seconds": 37.4
+  },
+  {
+   "seed": 6013,
+   "inputs_match": true,
+   "score": 2469000,
+   "stored_score": 2469000,
+   "lines": 417,
+   "stored_lines": 417,
+   "game_seconds": 38.2
+  },
+  {
+   "seed": 8702,
+   "inputs_match": true,
+   "score": 2609240,
+   "stored_score": 2609240,
+   "lines": 430,
+   "stored_lines": 430,
+   "game_seconds": 43.2
+  },
+  {
+   "seed": 54503,
+   "inputs_match": true,
+   "score": 2579420,
+   "stored_score": 2579420,
+   "lines": 430,
+   "stored_lines": 430,
+   "game_seconds": 39.3
+  },
+  {
+   "seed": 10636,
+   "inputs_match": true,
+   "score": 2611680,
+   "stored_score": 2611680,
+   "lines": 420,
+   "stored_lines": 420,
+   "game_seconds": 38.1
+  }
+ ],
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "4f1e2637ed0fe86e9c90e02a13940ba04ee8eed1",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
