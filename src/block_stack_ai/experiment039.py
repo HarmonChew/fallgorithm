@@ -3,6 +3,9 @@
     python -m block_stack_ai.experiment039 free-states
     python -m block_stack_ai.experiment039 gate [--jobs N]
     python -m block_stack_ai.experiment039 timing [--jobs N]
+    python -m block_stack_ai.experiment039 play --agent {v36,v39r} --seeds FILE --jobs N \
+        --out FILE [--limit n]
+    python -m block_stack_ai.experiment039 table --ours FILE... --betatetris FILE --out FILE
 
 * ``free-states``: how many of the 30,720 start states (seed-erased native initial states)
   are unused, under the register's rule (no ``experiments/*/seeds*.json`` holds a seed with
@@ -12,17 +15,47 @@
   input for input: ``v36`` at 20 Hz (036's games) and ``v39r`` at 30 Hz (031b's games).
 * ``timing``: seconds a game of each record agent on the first 4 of those stored held-out
   seeds, 4 processes (the replays must match too). No new seed is played.
+* ``play``: each start state listed in ``--seeds`` played once by one record agent on its
+  own format (``v36`` at 20 Hz, ``v39r`` at 30 Hz), through the gate's own game (``_job``:
+  the same frozen agent, search, game setup and per-game checks). ``--seeds`` is a JSON
+  list of seeds (ints), or an object holding one under ``pool_seeds`` (the key
+  ``unseen_pool.py`` builds) or ``seeds``; it is played as given, in order (``--limit n``:
+  the first n only). Two listed seeds with the same start state stop the run before any
+  game. ``--out`` is JSONL, one record a game, appended as each game finishes (order is
+  completion order, not list order): ``seed``, ``start_state``
+  (``experiment020._identity``), ``initial_state_hash``, ``final_state_hash``, ``score``,
+  ``lines``, ``level`` (the level the game ended at), ``stopping_reason``, ``bands``
+  (points scored at levels 18 / 19-28 / 29-38 / 39+, by the level at the piece's spawn,
+  018's bands), ``wall_seconds``, ``decision_seconds``, ``agent``, ``tap_hz``,
+  ``library`` and ``versions`` (as the gate records them), ``seeds_file`` and its sha256.
+  No inputs are stored (to keep the file small); the state hashes let a later replay be
+  checked. Re-running skips seeds already in ``--out``; a file from another agent or
+  library stops the run. One progress line per 25 finished games.
+* ``table``: from ``play``'s records (any number of files, grouped by agent): games, mean,
+  sd (ddof 1), se, percentiles 1/5/10/50/90/99 (numpy linear, as ``reference/derive.py``),
+  mean lines, reach 130/230/330 (lines >= t), mean points by band, mean wall seconds; then
+  for every BetaTetris setting of the agent's speed in ``--betatetris``
+  (``reference/betatetris-18f.json``) the difference of means, ours minus theirs, with a
+  95% interval (``bootstrap_vs_reference``: 10,000 resamples, RNG seed 12). The reference
+  file holds each setting's mean and se but not its games, so the interval resamples our
+  games as ``experiment036.bootstrap_difference`` does and draws their mean from a normal
+  with their se (5,001 games: their mean's sampling distribution is normal to well within
+  the interval's precision). Adapted from ``bootstrap_difference``, not a reuse of it.
 """
 
 from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import sys
 import time
 from multiprocessing import Pool
+from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from . import experiment020 as e20, experiment023 as e23, experiment025 as e25
 from . import experiment029 as e29, experiment031eval as e31eval, experiment035 as e35
@@ -32,6 +65,11 @@ OUT = runner.PROJECT_ROOT / "experiments" / "039-comparison-betatetris"
 COUNTS = OUT / "free_states.json"
 WIRING = OUT / "wiring_check.json"
 TIMING = OUT / "timing.json"
+HZ = {"v36": 20, "v39r": 30}
+BANDS = ("18", "19-28", "29-38", "39+")
+PERCENTILES = (1, 5, 10, 50, 90, 99)
+REACH = (130, 230, 330)
+PROGRESS_EVERY = 25
 REPLAY_GAMES = 28
 TIMING_GAMES = 4
 STORED = {"v36": "experiments/036-20hz-full-reteach/games/heldout-v36.json.gz",
@@ -143,6 +181,174 @@ def timing(jobs: int) -> dict[str, Any]:
     return result
 
 
+# ---------------------------------------------------------------- play a seed list
+
+def read_seeds(path: Path) -> list[int]:
+    """The seeds a ``--seeds`` file lists, as given: a JSON list of ints, or an object with
+    the list under ``pool_seeds`` or ``seeds``."""
+    found = _load(path)
+    if isinstance(found, dict):
+        keys = [k for k in ("pool_seeds", "seeds") if k in found]
+        if len(keys) != 1:
+            raise ValueError(f"{path}: an object needs exactly one of pool_seeds, seeds")
+        found = found[keys[0]]
+    if not isinstance(found, list) or not all(type(s) is int and 0 <= s <= 0xFFFF
+                                              for s in found):
+        raise ValueError(f"{path}: not a list of 16-bit seeds")
+    if len(set(found)) != len(found):
+        raise ValueError(f"{path}: a seed is listed twice")
+    return found
+
+
+def game_record(episode: dict[str, Any], start_state: str, ids: dict[str, Any]) -> dict[str, Any]:
+    """One ``play`` record from a checked game (``_job``'s episode)."""
+    result = episode["result"]
+    bands = episode["stats"]["bands"]
+    if sum(bands[b] for b in BANDS) != result["score"]:
+        raise ValueError(f"seed {episode['seed']}: the bands do not sum to the score")
+    return {"seed": episode["seed"], "start_state": start_state,
+            "initial_state_hash": episode["initial_state_hash"],
+            "final_state_hash": result["final_state_hash"],
+            "score": result["score"], "lines": result["lines"], "level": result["level"],
+            "stopping_reason": result["stopping_reason"],
+            "bands": {b: bands[b] for b in BANDS},
+            "wall_seconds": round(episode["wall_seconds"], 1),
+            "decision_seconds": result["decision_seconds"]} | ids
+
+
+def read_records(path: Path) -> list[dict[str, Any]]:
+    """``play``'s records in ``path`` (a cut-off last line is skipped)."""
+    records = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").split("\n"):
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return records
+
+
+def _play_job(job: tuple[str, int, str]) -> tuple[dict[str, Any], str]:
+    agent, seed, state = job
+    return _job((agent, seed)), state
+
+
+def play(agent: str, seeds_file: Path, out: Path, jobs: int, limit: int | None = None) -> int:
+    """Play each listed start state once (resuming from ``out``); returns games played."""
+    if agent not in STORED:
+        raise ValueError(f"agent must be one of {tuple(STORED)}")
+    seeds = read_seeds(seeds_file)
+    if limit is not None:
+        seeds = seeds[:limit]
+    states = {seed: e20._identity(seed) for seed in seeds}
+    if len(set(states.values())) != len(states):
+        raise ValueError(f"{seeds_file}: two listed seeds have the same start state")
+    ids = {"agent": agent, "tap_hz": HZ[agent], "library": e35.library_record(),
+           "versions": runner._record_versions(),
+           "seeds_file": str(seeds_file),
+           "seeds_file_sha256": hashlib.sha256(seeds_file.read_bytes()).hexdigest()}
+    done = read_records(out)
+    for record in done:
+        if (record["agent"], record["library"], record["versions"]["engine"]) != \
+                (agent, ids["library"], ids["versions"]["engine"]):
+            raise ValueError(f"{out} holds games of another agent, library or engine")
+    have = {r["seed"] for r in done}
+    todo = [(agent, seed, states[seed]) for seed in seeds if seed not in have]
+    print(f"play {agent}: {len(have)} games already in {out}, {len(todo)} to play",
+          flush=True)
+    scores = [r["score"] for r in done]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists() and out.read_bytes()[-1:] not in (b"", b"\n"):
+        with out.open("a", encoding="utf-8") as handle:  # end a cut-off last line
+            handle.write("\n")
+    tick, played = time.perf_counter(), 0
+    with out.open("a", encoding="utf-8") as handle, Pool(jobs) as pool:
+        for episode, state in pool.imap_unordered(_play_job, todo, chunksize=1):
+            record = game_record(episode, state, ids)
+            handle.write(json.dumps(record, separators=(",", ":")) + "\n")
+            handle.flush()
+            played += 1
+            scores.append(record["score"])
+            if played % PROGRESS_EVERY == 0 or played == len(todo):
+                rate = played / (time.perf_counter() - tick) * 60
+                print(f"play {agent}: {len(scores)}/{len(have) + len(todo)} done, mean "
+                      f"{sum(scores) / len(scores):,.0f}, {rate:.2f} games/min", flush=True)
+    return played
+
+
+# ---------------------------------------------------------------- the table
+
+def bootstrap_vs_reference(mine: Any, ref_mean: float, ref_se: float,
+                           resamples: int = e36.RESAMPLES,
+                           seed: int = e36.RNG_SEED) -> dict[str, float]:
+    """Mean of ``mine`` minus a reference mean known only by its mean and standard error,
+    with a 95% percentile interval: ``mine`` resampled as in
+    ``experiment036.bootstrap_difference``, the reference mean drawn from N(mean, se)."""
+    mine = np.asarray(mine, np.float64)
+    rng = np.random.default_rng(seed)
+    boot = np.empty(resamples)
+    for start in range(0, resamples, 1000):  # bounded memory
+        n = min(1000, resamples - start)
+        boot[start:start + n] = (mine[rng.integers(0, len(mine), (n, len(mine)))].mean(1)
+                                 - rng.normal(ref_mean, ref_se, n))
+    boot.sort()
+    return {"mean": float(mine.mean() - ref_mean),
+            "ci95_low": float(boot[int(0.025 * resamples)]),
+            "ci95_high": float(boot[int(0.975 * resamples) - 1]),
+            "resamples": resamples, "rng_seed": seed}
+
+
+def summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Our side of the table, computed as ``reference/derive.py`` computes theirs."""
+    score = np.array([r["score"] for r in records], np.float64)
+    lines = np.array([r["lines"] for r in records], np.float64)
+    sd = float(score.std(ddof=1)) if len(score) > 1 else 0.0
+    return {"games": len(records), "mean": float(score.mean()), "sd": sd,
+            "se": sd / len(score) ** 0.5} \
+        | {f"p{p}": float(np.percentile(score, p)) for p in PERCENTILES} \
+        | {"lines_mean": float(lines.mean())} \
+        | {f"reach_{t}": float((lines >= t).mean()) for t in REACH} \
+        | {"bands": {b: float(np.mean([r["bands"][b] for r in records])) for b in BANDS},
+           "wall_seconds_mean": float(np.mean([r["wall_seconds"] for r in records]))}
+
+
+def table(ours: list[Path], betatetris: Path, out: Path) -> dict[str, Any]:
+    """Our records against every BetaTetris setting of the same speed."""
+    by_agent: dict[str, dict[int, dict[str, Any]]] = {}
+    for path in ours:
+        for record in read_records(path):
+            games = by_agent.setdefault(record["agent"], {})
+            if record["seed"] in games:
+                raise ValueError(f"{record['agent']} seed {record['seed']} is in the records "
+                                 "twice")
+            games[record["seed"]] = record
+    reference = _load(betatetris)
+    result: dict[str, Any] = {
+        "experiment": OUT.name, "ours": [str(p) for p in ours], "betatetris": str(betatetris),
+        "betatetris_sha256": hashlib.sha256(betatetris.read_bytes()).hexdigest(),
+        "interval": ("ours minus theirs; 95% percentile interval, 10,000 resamples, RNG seed "
+                     "12: our games resampled, their mean drawn from N(mean, se) "
+                     "(bootstrap_vs_reference)"),
+        "agents": {}}
+    for agent, games in sorted(by_agent.items()):
+        records = [games[s] for s in sorted(games)]
+        hz = {r["tap_hz"] for r in records}
+        if len(hz) != 1:
+            raise ValueError(f"{agent}'s records mix tap speeds {sorted(hz)}")
+        speed = f"{hz.pop()}hz/"
+        mine = summary(records)
+        score = [r["score"] for r in records]
+        versus = {}
+        for name, theirs in reference["settings"].items():
+            if name.startswith(speed):
+                versus[name] = {"their_mean": theirs["mean"], "their_se": theirs["se"]} \
+                    | bootstrap_vs_reference(score, theirs["mean"], theirs["se"]) \
+                    | {"bands": {b: mine["bands"][b] - theirs["bands"][b] for b in BANDS}}
+        result["agents"][agent] = {"summary": mine, "versus": versus}
+    _write(out, result)
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m block_stack_ai.experiment039")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -150,8 +356,29 @@ def main(argv: list[str] | None = None) -> int:
     for name, default in (("gate", 28), ("timing", TIMING_GAMES)):
         command = commands.add_parser(name)
         command.add_argument("--jobs", type=int, default=default)
+    player = commands.add_parser("play", help="play a seed list once with a record agent")
+    player.add_argument("--agent", choices=tuple(STORED), required=True)
+    player.add_argument("--seeds", type=Path, required=True)
+    player.add_argument("--jobs", type=int, required=True)
+    player.add_argument("--out", type=Path, required=True)
+    player.add_argument("--limit", type=int)
+    tabler = commands.add_parser("table", help="our records against BetaTetris")
+    tabler.add_argument("--ours", type=Path, nargs="+", required=True)
+    tabler.add_argument("--betatetris", type=Path, required=True)
+    tabler.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.command == "free-states":
+    if args.command == "play":
+        play(args.agent, args.seeds, args.out, args.jobs, args.limit)
+    elif args.command == "table":
+        found = table(args.ours, args.betatetris, args.out)
+        for agent, part in found["agents"].items():
+            mine = part["summary"]
+            print(f"{agent}: {mine['games']} games, mean {mine['mean']:,.0f} "
+                  f"(sd {mine['sd']:,.0f})")
+            for name, diff in part["versus"].items():
+                print(f"  vs {name}: {diff['mean']:+,.0f} "
+                      f"({diff['ci95_low']:+,.0f}, {diff['ci95_high']:+,.0f})")
+    elif args.command == "free-states":
         found = free_states()
         print(json.dumps({k: {x: y for x, y in v.items() if x in ("used", "free")}
                           for k, v in found.items() if k.endswith("rule") or k == "rule_037"}))

@@ -248,3 +248,30 @@ Files: `experiments/020-value-net/seeds.json`, `fit_round0.json`,
 `036/decision.json`, `031/chosen_031b.json`, `030/chosen.json`,
 `register/frozen/v15.json`, `register/seeds.json`; `src/block_stack_ai/experiment020.py`,
 `023`, `029`-`034`, `036` (`fit_round`, `sweep`, `training_parts`, `round_seeds`).
+
+## 6. Run and table tooling (`play`, `table`; no new seed played)
+
+2026-11-19, CPU only. `experiment039 play --agent {v36,v39r} --seeds FILE --jobs N --out
+FILE [--limit n]` plays each listed start state once through the gate's own game (`_job`)
+and appends one JSONL record a game (fields in the module docstring; no inputs stored, the
+initial and final state hashes are). Re-running skips seeds already in `--out`; one
+progress line per 25 games. `experiment039 table --ours FILE... --betatetris
+reference/betatetris-18f.json --out FILE` computes the part-2 columns for our records
+(the same definitions as `reference/derive.py`) and, against every BetaTetris setting of
+the agent's speed, the difference of means with a 95% interval (10,000 resamples, RNG
+seed 12). The reference file holds BetaTetris's means and standard errors, not their
+games, so `experiment036.bootstrap_difference` could not be reused as is: the adapted
+`bootstrap_vs_reference` resamples our games the same way and draws their mean from a
+normal with their se. If the interval should resample their games too, their per-game
+scores need deriving from `short-stats.zip` (not in git).
+
+Smoke check: `play` on the first 2 of 012's held-out seeds (61737, 24534) for each agent,
+`--jobs 2`, games that both agents' stored held-out records already hold, so no new seed
+was played. All 4 records equal the stored games in score, lines, level, points by band
+and the initial and final state hashes (`v36` 1,651,380 / 1,928,300, ~81 s a game;
+`v39r` 2,596,660 / 2,413,860, ~39 s). A re-run played 0. The records were kept in the
+scratch directory, not committed.
+
+Unit suite before this commit (2026-11-19, CPU, PLAN.md section 2's two commands): 656
+passed, 1 skipped (current engine, including the 5 new `tests/test_experiment039.py`
+tests), 164 passed on the older engine source.
