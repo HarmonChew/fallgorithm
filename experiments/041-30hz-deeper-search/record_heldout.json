@@ -1,0 +1,81 @@
+{
+ "experiment": "041-30hz-deeper-search",
+ "stage": "heldout",
+ "games": 1000,
+ "stage_games": 1000,
+ "complete": true,
+ "arm": "d3v18",
+ "base": "v39r (experiments/031-v39-retuned-cap/games/heldout-v39r.json.gz)",
+ "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/041eval/heldout-d3v18.jsonl",
+ "rule": "Mean final score of d3v18 minus 031b's stored v39r games on the same seeds, paired by seed, 95% bootstrap interval of experiment012.paired (10,000 resamples, RNG seed 12), both at 30 Hz / 300 ms. Development (the register's 500): kept if the paired mean is +15,000 or more and the interval's lower end is above 0. Held-out (012's 1,000): a new 30 Hz record if the interval's lower end is above 0. Both only after the gate matched (28/28 stored held-out v39r games replayed by base through this module's game and row, same inputs and row fields) on the games' library and engine.",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   2,
+   2,
+   2
+  ]
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/032-v18-search-taught/value_sweep9.bin",
+   "sha256": "33fc13e7ce19e9e7c0a666fff7fb2571f2df0d540d2a951b900cdb62f9ca36ef"
+  },
+  "mid": {
+   "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+   "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "mean_score": 2567391.5,
+ "base_mean_same_seeds": 2409954.52,
+ "seconds_per_game": 252.66979999999998,
+ "paired_vs_v39r": {
+  "score": {
+   "mean": 157436.98,
+   "ci95_low": 132632.92,
+   "ci95_high": 182996.8,
+   "resamples": 10000,
+   "rng_seed": 12
+  },
+  "lines": {
+   "mean": 6.059,
+   "ci95_low": 2.921,
+   "ci95_high": 9.313,
+   "resamples": 10000,
+   "rng_seed": 12
+  },
+  "wins": {
+   "higher": 674,
+   "lower": 326,
+   "equal": 0
+  }
+ },
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "20f9208ea7780c164cf4b45411c3b499897e0eae",
+   "dirty": false,
+   "kind": "committed"
+  }
+ },
+ "passed": true
+}
