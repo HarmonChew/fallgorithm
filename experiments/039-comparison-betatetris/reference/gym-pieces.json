@@ -1,0 +1,42 @@
+{
+ "gym_on_betatetris_seeds": {
+  "sequences": 5001,
+  "pieces_each": 1100,
+  "i_share": 0.1392463325516715,
+  "repeat_share": 0.04095013572353773,
+  "i_gaps_13_or_more_per_1000_pieces": 17.184563087382525,
+  "i_gaps_20_or_more_per_1000_pieces": 5.065350566250387,
+  "longest_i_gap_mean": 34.45930813837233,
+  "longest_i_gap_p50": 33,
+  "longest_i_gap_p99": 55
+ },
+ "ideal_nes_chain_simulated": {
+  "sequences": 5001,
+  "pieces_each": 1100,
+  "i_share": 0.13896002617658287,
+  "repeat_share": 0.04028020601521188,
+  "i_gaps_13_or_more_per_1000_pieces": 17.294359309956192,
+  "i_gaps_20_or_more_per_1000_pieces": 5.230590245587246,
+  "longest_i_gap_mean": 33.38892221555689,
+  "longest_i_gap_p50": 32,
+  "longest_i_gap_p99": 57
+ },
+ "iters_per_piece_counts": {
+  "4": 331,
+  "5": 297,
+  "6": 296,
+  "7": 319,
+  "8": 319,
+  "9": 353,
+  "10": 307,
+  "11": 297,
+  "12": 314,
+  "13": 309,
+  "14": 327,
+  "15": 293,
+  "16": 330,
+  "17": 290,
+  "18": 317,
+  "19": 302
+ }
+}
