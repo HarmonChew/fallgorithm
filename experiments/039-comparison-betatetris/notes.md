@@ -187,3 +187,64 @@ Unit suite before the code commit (2026-11-19, CPU): 651 passed, 1 skipped (curr
 including the 2 new `tests/test_experiment039.py` tests), 164 passed on the older engine
 source. Not done: the README index row (the experiment is not finished), any game on a new
 seed.
+
+## 5. Were the 7,744 in the record agents' training? (`training_overlap.json`)
+
+Read-only check, 2026-11-19, no game played, register rule unchanged.
+`PYTHONPATH=src .venv/bin/python experiments/039-comparison-betatetris/training_overlap.py`
+(10 s; script committed at 46dd639, the json's `dirty` stamp is the uncommitted json
+itself). Candidates: the 7,744 start states free under 037's rule minus the register's
+confirmation set (part 0), counted by start state (`experiment020._identity`).
+
+A network has seen every game its warm-start chain was fitted on, so each list below is the
+chain back to the first fit (each sweep's `sweepK.json` "from", checked in the script):
+
+* `v36` (`036/decision.json`): early 036/stage2 sweep 2 <- sweep 1 <- 032 sweep 9 <- 032
+  sweeps 1-8 <- v15; mid 036/stage3 sweep 1 <- 036/stage1 sweep 7 <- 1-6 <- 034 sweep 10 <-
+  1-9 <- 033 sweep 6 <- 1-5 <- 030 sweep 8 <- 1-7 <- v15; late 031 sweep 5.
+* `v39r` (030 `chosen.json`, 031 `chosen_031b.json`, `register/frozen/v15.json`): v15
+  (023 sweep 15) below 230, 030 sweep 8, 031 sweep 5 (<- 1-4 <- 029/t2 sweep 8 <- 1-7 <- v15).
+* v15: 023 sweep 15 <- sweeps 1-14 <- 020's `value_round0.bin`.
+
+What each fit used (the experiments' own `training_parts` / `round_seeds`): 029-036 sweep K
+fits round 0 without its first 30/40 check seeds and own rounds max(1, K-3)..K-1, so a chain
+to sweep N has fitted round 0 (minus check seeds) and rounds 1..N-1, all from 029's training
+list. 036 replayed no older stored games: every round was played fresh on its slice of 029's
+list. 023 did replay stored games: its sweeps fit 500,000 boards of **020's round 0 games
+0-17,999** (015's agent; `config.json` "base") plus its own play rounds 1-14 (sweep records'
+`play_rounds`; sweeps 1-11 record only board counts, each matching one stored play round). 020's `value_round0.bin` fit the same round 0 games 0-17,999
+(`fit_round0.json`; games 18,000-19,999 were its check).
+
+| source list (fitted) | seeds | candidate states in it | in the chain of |
+|---|---|---|---|
+| 020 round 0 games 0-17,999 (020 `seeds.json` `train_seeds["0"][:18000]`) | 18,000 | **4,637** | both |
+| 023 play rounds 1-14 (023 `seeds.json` `play_seeds`) | 28,000 | 0 | both |
+| 029/t2 rounds 0-7, 030 rounds 0-7, 031 rounds 0-4 (029's training list) | 4,590 | 0 | both |
+| 032 rounds 0-8, 033 0-5, 034 0-9, 036 stage 1 0-6 / stage 2 0-1 / stage 3 0 (029's list) | 7,960 | 0 | `v36` |
+
+| | candidate states |
+|---|---|
+| candidates | 7,744 |
+| in `v36`'s training | 4,637 |
+| in `v39r`'s training | 4,637 |
+| in both | 4,637 |
+| in neither (**unseen by both agents**) | **3,107** |
+
+All of the overlap is 020's round 0: 029-036's lists are 029's training list, which 037's
+rule already excludes, and 023's play rounds hold no candidate state. Counting only training
+games that left a board in the stored fit data (`runs/0xx-data`) gives the same numbers.
+The 4,637 were seen only at the root of both chains (a fresh network fitted on 015's agent's
+games, then 15 + 8-17 warm-started sweeps on other games), never by the agents' own play.
+
+Of the 3,107 unseen: 501 are in 020's round 0 check games 18,000-19,999 and 200 are 020's dev
+seeds (used for checks and choices, not fitted); by older list (a state can be in several):
+020 2,420, 024 1,239, 022 1,166, 021 1,126, 018 894, 013 694, 012 (not held-out) 494, 009
+397, 008 373. 3,107 is above 2,000, so the json does not list them; the script derives them.
+
+Files: `experiments/020-value-net/seeds.json`, `fit_round0.json`,
+`runs/020-data/round0/{data.json,boards.npz}`; `experiments/023-self-taught-value/
+{config.json,seeds.json,sweep1-15.json}`, `runs/023-data/{base_train.npz,playR/}`;
+029-034's and 036's `seeds.json` and `sweepK.json`, `runs/029-036-data/roundK.npz`;
+`036/decision.json`, `031/chosen_031b.json`, `030/chosen.json`,
+`register/frozen/v15.json`, `register/seeds.json`; `src/block_stack_ai/experiment020.py`,
+`023`, `029`-`034`, `036` (`fit_round`, `sweep`, `training_parts`, `round_seeds`).

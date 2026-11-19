@@ -1,0 +1,909 @@
+{
+ "question": "of the 7,744 candidate start states (rule_037 minus the register's confirmation set), how many are in the training games of the networks v36 and v39r play with, through their warm-start chains",
+ "unit": "start states (seed-erased native initial states, experiment020._identity)",
+ "agents": {
+  "v36": [
+   "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+   "experiments/031-v39-retuned-cap/value_sweep5.bin"
+  ],
+  "v39r": [
+   "experiments/023-self-taught-value/value_sweep15.bin",
+   "experiments/030-v29-search-taught/value_sweep8.bin",
+   "experiments/031-v39-retuned-cap/value_sweep5.bin"
+  ]
+ },
+ "candidates": 7744,
+ "in_v36_training": 4637,
+ "in_v39r_training": 4637,
+ "in_both": 4637,
+ "in_v36_only": 0,
+ "in_v39r_only": 0,
+ "in_neither": 3107,
+ "counted_from_boards_in_the_stored_fit_data": {
+  "note": "the same, counting only training games that left at least one board in the stored round files (runs/0xx-data)",
+  "in_v36_training": 4637,
+  "in_v39r_training": 4637,
+  "in_both": 4637,
+  "in_neither": 3107
+ },
+ "source_lists": {
+  "v36": [
+   "020 round 0 games 0-17,999 (020 seeds.json train_seeds['0'][:18000])",
+   "023 play round 1 (023 seeds.json play_seeds['1'])",
+   "023 play round 2 (023 seeds.json play_seeds['2'])",
+   "023 play round 3 (023 seeds.json play_seeds['3'])",
+   "023 play round 4 (023 seeds.json play_seeds['4'])",
+   "023 play round 5 (023 seeds.json play_seeds['5'])",
+   "023 play round 6 (023 seeds.json play_seeds['6'])",
+   "023 play round 7 (023 seeds.json play_seeds['7'])",
+   "023 play round 8 (023 seeds.json play_seeds['8'])",
+   "023 play round 9 (023 seeds.json play_seeds['9'])",
+   "023 play round 10 (023 seeds.json play_seeds['10'])",
+   "023 play round 11 (023 seeds.json play_seeds['11'])",
+   "023 play round 12 (023 seeds.json play_seeds['12'])",
+   "023 play round 13 (023 seeds.json play_seeds['13'])",
+   "023 play round 14 (023 seeds.json play_seeds['14'])",
+   "029/t2 (to sweep 8) round 0 minus first 30 check seeds",
+   "029/t2 (to sweep 8) round 1",
+   "029/t2 (to sweep 8) round 2",
+   "029/t2 (to sweep 8) round 3",
+   "029/t2 (to sweep 8) round 4",
+   "029/t2 (to sweep 8) round 5",
+   "029/t2 (to sweep 8) round 6",
+   "029/t2 (to sweep 8) round 7",
+   "030 (to sweep 8) round 0 minus first 40 check seeds",
+   "030 (to sweep 8) round 1",
+   "030 (to sweep 8) round 2",
+   "030 (to sweep 8) round 3",
+   "030 (to sweep 8) round 4",
+   "030 (to sweep 8) round 5",
+   "030 (to sweep 8) round 6",
+   "030 (to sweep 8) round 7",
+   "031 (to sweep 5) round 0 minus first 40 check seeds",
+   "031 (to sweep 5) round 1",
+   "031 (to sweep 5) round 2",
+   "031 (to sweep 5) round 3",
+   "031 (to sweep 5) round 4",
+   "032 (to sweep 9) round 0 minus first 40 check seeds",
+   "032 (to sweep 9) round 1",
+   "032 (to sweep 9) round 2",
+   "032 (to sweep 9) round 3",
+   "032 (to sweep 9) round 4",
+   "032 (to sweep 9) round 5",
+   "032 (to sweep 9) round 6",
+   "032 (to sweep 9) round 7",
+   "032 (to sweep 9) round 8",
+   "033 (to sweep 6) round 0 minus first 40 check seeds",
+   "033 (to sweep 6) round 1",
+   "033 (to sweep 6) round 2",
+   "033 (to sweep 6) round 3",
+   "033 (to sweep 6) round 4",
+   "033 (to sweep 6) round 5",
+   "034 (to sweep 10) round 0 minus first 40 check seeds",
+   "034 (to sweep 10) round 1",
+   "034 (to sweep 10) round 2",
+   "034 (to sweep 10) round 3",
+   "034 (to sweep 10) round 4",
+   "034 (to sweep 10) round 5",
+   "034 (to sweep 10) round 6",
+   "034 (to sweep 10) round 7",
+   "034 (to sweep 10) round 8",
+   "034 (to sweep 10) round 9",
+   "036 stage 1 (to sweep 7) round 0 minus first 40 check seeds",
+   "036 stage 1 (to sweep 7) round 1",
+   "036 stage 1 (to sweep 7) round 2",
+   "036 stage 1 (to sweep 7) round 3",
+   "036 stage 1 (to sweep 7) round 4",
+   "036 stage 1 (to sweep 7) round 5",
+   "036 stage 1 (to sweep 7) round 6",
+   "036 stage 2 (to sweep 2) round 0 minus first 40 check seeds",
+   "036 stage 2 (to sweep 2) round 1",
+   "036 stage 3 (to sweep 1) round 0 minus first 40 check seeds"
+  ],
+  "v39r": [
+   "020 round 0 games 0-17,999 (020 seeds.json train_seeds['0'][:18000])",
+   "023 play round 1 (023 seeds.json play_seeds['1'])",
+   "023 play round 2 (023 seeds.json play_seeds['2'])",
+   "023 play round 3 (023 seeds.json play_seeds['3'])",
+   "023 play round 4 (023 seeds.json play_seeds['4'])",
+   "023 play round 5 (023 seeds.json play_seeds['5'])",
+   "023 play round 6 (023 seeds.json play_seeds['6'])",
+   "023 play round 7 (023 seeds.json play_seeds['7'])",
+   "023 play round 8 (023 seeds.json play_seeds['8'])",
+   "023 play round 9 (023 seeds.json play_seeds['9'])",
+   "023 play round 10 (023 seeds.json play_seeds['10'])",
+   "023 play round 11 (023 seeds.json play_seeds['11'])",
+   "023 play round 12 (023 seeds.json play_seeds['12'])",
+   "023 play round 13 (023 seeds.json play_seeds['13'])",
+   "023 play round 14 (023 seeds.json play_seeds['14'])",
+   "029/t2 (to sweep 8) round 0 minus first 30 check seeds",
+   "029/t2 (to sweep 8) round 1",
+   "029/t2 (to sweep 8) round 2",
+   "029/t2 (to sweep 8) round 3",
+   "029/t2 (to sweep 8) round 4",
+   "029/t2 (to sweep 8) round 5",
+   "029/t2 (to sweep 8) round 6",
+   "029/t2 (to sweep 8) round 7",
+   "030 (to sweep 8) round 0 minus first 40 check seeds",
+   "030 (to sweep 8) round 1",
+   "030 (to sweep 8) round 2",
+   "030 (to sweep 8) round 3",
+   "030 (to sweep 8) round 4",
+   "030 (to sweep 8) round 5",
+   "030 (to sweep 8) round 6",
+   "030 (to sweep 8) round 7",
+   "031 (to sweep 5) round 0 minus first 40 check seeds",
+   "031 (to sweep 5) round 1",
+   "031 (to sweep 5) round 2",
+   "031 (to sweep 5) round 3",
+   "031 (to sweep 5) round 4"
+  ]
+ },
+ "by_source_list": {
+  "020 round 0 games 0-17,999 (020 seeds.json train_seeds['0'][:18000])": {
+   "seeds": 18000,
+   "candidate_states": 4637,
+   "seeds_with_boards": 18000,
+   "candidate_states_with_boards": 4637,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 1 (023 seeds.json play_seeds['1'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 2 (023 seeds.json play_seeds['2'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 3 (023 seeds.json play_seeds['3'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 4 (023 seeds.json play_seeds['4'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 5 (023 seeds.json play_seeds['5'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 6 (023 seeds.json play_seeds['6'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 7 (023 seeds.json play_seeds['7'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 8 (023 seeds.json play_seeds['8'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 9 (023 seeds.json play_seeds['9'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 10 (023 seeds.json play_seeds['10'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 11 (023 seeds.json play_seeds['11'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 12 (023 seeds.json play_seeds['12'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 13 (023 seeds.json play_seeds['13'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "023 play round 14 (023 seeds.json play_seeds['14'])": {
+   "seeds": 2000,
+   "candidate_states": 0,
+   "seeds_with_boards": 2000,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 0 minus first 30 check seeds": {
+   "seeds": 270,
+   "candidate_states": 0,
+   "seeds_with_boards": 265,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 190,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 195,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 194,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 198,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 197,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 6": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 193,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "029/t2 (to sweep 8) round 7": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 190,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 357,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 197,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 197,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 196,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 195,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 197,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 6": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 199,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "030 (to sweep 8) round 7": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 193,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "031 (to sweep 5) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 345,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "031 (to sweep 5) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 189,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "031 (to sweep 5) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 192,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "031 (to sweep 5) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 194,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "031 (to sweep 5) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 192,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36",
+    "v39r"
+   ]
+  },
+  "032 (to sweep 9) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 360,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 6": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 7": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "032 (to sweep 9) round 8": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 342,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 190,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 197,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 187,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 191,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "033 (to sweep 6) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 194,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 339,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 188,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 187,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 191,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 193,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 194,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 6": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 188,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 7": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 188,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 8": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 189,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "034 (to sweep 10) round 9": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 190,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 357,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 2": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 198,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 3": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 199,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 4": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 199,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 5": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 199,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 1 (to sweep 7) round 6": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 199,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 2 (to sweep 2) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 360,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 2 (to sweep 2) round 1": {
+   "seeds": 200,
+   "candidate_states": 0,
+   "seeds_with_boards": 200,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  },
+  "036 stage 3 (to sweep 1) round 0 minus first 40 check seeds": {
+   "seeds": 360,
+   "candidate_states": 0,
+   "seeds_with_boards": 355,
+   "candidate_states_with_boards": 0,
+   "in_lineage_of": [
+    "v36"
+   ]
+  }
+ },
+ "candidates_only_via_020_round0": 4637,
+ "not_fitted_but_used_for_checks": {
+  "020 round 0 games 18,000-19,999 (fit check / 023 base_check)": {
+   "seeds": 2000,
+   "candidate_states": 501
+  },
+  "029/t2 (to sweep 8) round 0 check seeds": {
+   "seeds": 30,
+   "candidate_states": 0
+  },
+  "030 (to sweep 8) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "031 (to sweep 5) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "032 (to sweep 9) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "033 (to sweep 6) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "034 (to sweep 10) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "036 stage 1 (to sweep 7) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "036 stage 2 (to sweep 2) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  },
+  "036 stage 3 (to sweep 1) round 0 check seeds": {
+   "seeds": 40,
+   "candidate_states": 0
+  }
+ },
+ "020_dev_seeds_candidate_states (used for 020/023 dev checks, not fitted)": 200,
+ "data_crosscheck": "every source list's seeds with boards in the stored runs/0xx-data files are within the list; 023's base_train games are within 020 round 0 games 0-17,999; 020's round 0 and 023's play rounds' data.json seeds equal their seeds.json lists",
+ "unseen_candidate_states": 3107,
+ "unseen_also_in_020_round0_check_games_not_fitted": 501,
+ "unseen_also_in_020_dev_seeds_not_fitted": 200,
+ "unseen_by_seed_file (a state can be in several)": {
+  "experiments/008-benchmark-format/seeds.json": 373,
+  "experiments/009-cem-score/seeds.json": 397,
+  "experiments/012-native-cem/seeds.json": 494,
+  "experiments/013-deeper-search/seeds.json": 694,
+  "experiments/018-distil-rollouts/seeds.json": 894,
+  "experiments/020-value-net/seeds.json": 2420,
+  "experiments/021-rank-net/seeds.json": 1126,
+  "experiments/022-playouts/seeds_round1.json": 1166,
+  "experiments/024-real-outcomes-late/seeds.json": 1239
+ },
+ "unseen_candidate_seeds": null,
+ "files": [
+  "experiments/020-value-net/seeds.json",
+  "experiments/020-value-net/fit_round0.json",
+  "runs/020-data/round0/data.json",
+  "experiments/023-self-taught-value/config.json",
+  "experiments/023-self-taught-value/seeds.json",
+  "experiments/023-self-taught-value/sweep1-15.json",
+  "runs/023-data/",
+  "experiments/029-036 seeds.json and sweepK.json",
+  "runs/029-036-data/roundK.npz",
+  "experiments/036-20hz-full-reteach/decision.json",
+  "experiments/031-v39-retuned-cap/chosen_031b.json",
+  "experiments/030-v29-search-taught/chosen.json",
+  "experiments/register/frozen/v15.json",
+  "experiments/register/seeds.json",
+  "src/block_stack_ai/experiment020/023/029-034/036.py (training_parts, round_seeds)"
+ ],
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "46dd6393c6aa55578f453941a30ce1804cb3cd91",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ }
+}
