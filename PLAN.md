@@ -319,6 +319,13 @@ the test of how much of the mix is the network.
   lost at 30 Hz by handing over taller boards, +13.3k on screening; under the deeper
   search at 20 Hz the same network was worth +75.3k on 036's probe A. This arm asks
   whether that holds at 30 Hz, for no training.)
+* The six settings the experiment runs (`experiment041.SETTINGS`, 500 probe A games each):
+  * `base`: `v39r` as stored (027's search, v15 / 030's V29 / 031b's V39').
+  * `c18_d18`: `base` with the deep commit and second unknown piece from level 18.
+  * `d3`: `c18_d18` plus a third unknown piece from level 29 (035's setting).
+  * `v18`: `c18_d18` with 032's V18 below 230 lines in place of v15.
+  * `n18`: `base`'s search with `v36`'s below-230 network (036 stage 2) in place of v15.
+  * `n29`: `base`'s search with `v36`'s 230-319 network (036 stage 3) in place of 030's V29.
 * Combined setting (every gaining arm) on probe B, once.
 * Record attempt as 035b: gate, development, held-out against `v39r`'s stored games; then
   the new record on `comparison` at 30 Hz.

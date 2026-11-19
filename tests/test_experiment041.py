@@ -188,7 +188,7 @@ def _row(setting, seed, score, bands, clears, lines=None):
             "score": score, "lines": total if lines is None else lines,
             "bands": dict(zip(e39.BANDS, bands)), "band_clears": band_clears,
             "wall_seconds": 10.0, "search": {"s": setting}, "networks": {"n": 1},
-            "versions": _versions()}
+            "versions": _versions(), "library": LIB, "seeds_file_sha256": "s1"}
 
 
 def test_band_style_by_hand():
@@ -225,33 +225,123 @@ def test_paired_against_base_on_the_same_seeds():
         e41.paired(arm + [_row("d3", 4, 1, (1, 0, 0, 0), {})], base)
 
 
+def _write_rows(path, rows):
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return path
+
+
 def test_table_groups_by_setting_and_pairs_against_base(tmp_path):
     base_rows = [_row("base", s, 100 * s, (100 * s, 0, 0, 0), {"18": (0, 0, 0, s)})
                  for s in (1, 2, 3, 4)]
     arm_rows = [_row("c18_d18", s, 100 * s + 50, (100 * s + 50, 0, 0, 0), {"18": (0, 0, 0, s)})
-                for s in (2, 4)]
-    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
-    a.write_text("".join(json.dumps(r) + "\n" for r in base_rows))
-    b.write_text("".join(json.dumps(r) + "\n" for r in arm_rows))
+                for s in (4, 2, 3, 1)]
+    a = _write_rows(tmp_path / "a.jsonl", base_rows)
+    b = _write_rows(tmp_path / "b.jsonl", arm_rows)
     got = e41.table([b, a], tmp_path / "t.json")
     assert list(got["settings"]) == ["base", "c18_d18"]
     assert got["settings"]["base"]["summary"]["mean"] == 250
     assert "vs_base" not in got["settings"]["base"]
     vs = got["settings"]["c18_d18"]["vs_base"]
-    assert vs["score"]["mean"] == 50 and vs["games"] == 2 and vs["base_mean_same_seeds"] == 300
+    assert vs["score"]["mean"] == 50 and vs["games"] == 4 and vs["base_mean_same_seeds"] == 250
     assert got["settings"]["c18_d18"]["band_style"]["18"]["tetris_share_of_lines"] == 1
     assert got["settings"]["c18_d18"]["band_style"]["18"]["points_per_line"] == \
-        pytest.approx(350 / 12)
-    # mix vs base on seeds 2 and 4: tetris share 1 - 1; points a line (350 - 300) / 12
+        pytest.approx(300 / 10)
+    # mix vs base: tetris share 1 - 1; points a line (300 - 250) / 10 (mean lines 4 x 2.5)
     mix = vs["mix"]["18"]
     assert mix["tetris_share_of_lines"] == 0
-    assert mix["points_per_line"] == pytest.approx(50 / 12)
-    assert mix["base_points_per_line"] == pytest.approx(300 / 12)
+    assert mix["points_per_line"] == pytest.approx(50 / 10)
+    assert mix["base_points_per_line"] == pytest.approx(250 / 10)
     assert json.loads((tmp_path / "t.json").read_text())["settings"]["base"]["summary"][
         "games"] == 4
+    # a 50-point gain clears neither part of the bar's gain condition
+    assert got["bar"]["arms"]["c18_d18"]["gain_at_least_15000"] is False
+    assert not got["bar"]["arms"]["c18_d18"]["passed"]
     b.write_text(b.read_text() + json.dumps(arm_rows[0]) + "\n")
     with pytest.raises(ValueError, match="twice"):
         e41.table([a, b], tmp_path / "t.json")
+
+
+def test_table_refuses_a_partial_set(tmp_path):
+    base = _write_rows(tmp_path / "a.jsonl", [_row("base", s, 100, (100, 0, 0, 0), {})
+                                              for s in (1, 2, 3, 4)])
+    arm = _write_rows(tmp_path / "b.jsonl", [_row("d3", s, 100, (100, 0, 0, 0), {})
+                                             for s in (2, 4)])
+    with pytest.raises(ValueError, match="game counts.*base 4, d3 2"):
+        e41.table([base, arm], tmp_path / "t.json")
+
+
+@pytest.mark.parametrize("field, change", [
+    ("fallgorithm commit", {"versions": _versions("c2")}),
+    ("engine", {"versions": _versions() | {"engine": {"commit": "e2", "dirty": False}}}),
+    ("library", {"library": LIB | {"sha256": "L2"}}),
+    ("seeds_file_sha256", {"seeds_file_sha256": "s2"}),
+])
+def test_table_refuses_rows_of_another_commit_engine_library_or_seeds_file(
+        tmp_path, field, change):
+    base = _write_rows(tmp_path / "a.jsonl", [_row("base", s, 100, (100, 0, 0, 0), {})
+                                              for s in (1, 2)])
+    arm = _write_rows(tmp_path / "b.jsonl", [_row("n18", s, 100, (100, 0, 0, 0), {}) | change
+                                             for s in (1, 2)])
+    with pytest.raises(ValueError, match=f"differ in {field}") as raised:
+        e41.table([base, arm], tmp_path / "t.json")
+    assert "base:" in str(raised.value) and "n18:" in str(raised.value)
+    # the library's path alone is where it was built, not which library it is
+    moved = _write_rows(tmp_path / "c.jsonl", [_row("n18", s, 100, (100, 0, 0, 0), {})
+                                               | {"library": LIB | {"path": "elsewhere.so"}}
+                                               for s in (1, 2)])
+    e41.table([base, moved], tmp_path / "t.json")
+
+
+def test_bar_is_both_predeclared_conditions():
+    def score(mean, low):
+        return {"score": {"mean": mean, "ci95_low": low, "ci95_high": mean + 1}}
+    assert e41.bar(score(15_000, 1))["passed"]
+    got = e41.bar(score(14_999, 1))
+    assert not got["passed"] and not got["gain_at_least_15000"] and got["interval_above_0"]
+    got = e41.bar(score(20_000, 0))
+    assert not got["passed"] and got["gain_at_least_15000"] and not got["interval_above_0"]
+
+
+def _isolating_rows():
+    """base 1000 a seed; c18_d18 +100 on base; d3 +100 on c18_d18; v18 -40 on c18_d18;
+    n18 +20,000 on base."""
+    rows = []
+    for s in (1, 2, 3):
+        b = 1000 * s
+        for setting, score in (("base", b), ("c18_d18", b + 100), ("d3", b + 200),
+                               ("v18", b + 60), ("n18", b + 20_000 + s)):
+            rows.append(_row(setting, s, score, (score, 0, 0, 0), {}))
+    return rows
+
+
+def test_table_pairs_d3_and_v18_against_c18_d18(tmp_path):
+    path = _write_rows(tmp_path / "rows.jsonl", _isolating_rows())
+    got = e41.table([path], tmp_path / "t.json")["settings"]
+    assert got["d3"]["vs_base"]["score"]["mean"] == 200
+    assert got["d3"]["vs_c18_d18"]["score"]["mean"] == 100
+    assert got["v18"]["vs_base"]["score"]["mean"] == 60
+    assert got["v18"]["vs_c18_d18"]["score"]["mean"] == -40
+    assert got["v18"]["vs_c18_d18"]["games"] == 3
+    for setting in ("base", "c18_d18", "n18"):
+        assert "vs_c18_d18" not in got[setting]
+
+
+def test_main_table_reads_the_bar_from_base_pairs_only(tmp_path, capsys):
+    path = _write_rows(tmp_path / "rows.jsonl", _isolating_rows())
+    assert e41.main(["table", "--rows", str(path), "--out", str(tmp_path / "t.json")]) == 0
+    out = capsys.readouterr().out
+    bar_part = out[out.index("Bar, each arm vs base"):out.index("One change each")]
+    one_change = out[out.index("One change each (not read for the bar):"):]
+    for setting in ("c18_d18", "d3", "v18", "n18"):
+        assert f"  {setting}: gain" in bar_part
+    assert "vs c18_d18" not in bar_part
+    assert ("  n18: gain +20,002, 95% (+20,001, +20,003); gain >= +15,000 pass, "
+            "lower end > 0 pass -> PASS") in bar_part
+    assert ("  d3: gain +200, 95% (+200, +200); gain >= +15,000 fail, lower end > 0 pass "
+            "-> FAIL") in bar_part
+    assert "  d3 vs c18_d18: 3 games, +100 (+100, +100), wins 3/0/0" in one_change
+    assert "  v18 vs c18_d18: 3 games, -40 (-40, -40), wins 0/3/0" in one_change
+    assert "base" not in one_change
 
 
 def test_main_table_prints_the_gain_and_the_four_mix_numbers(tmp_path, capsys):
