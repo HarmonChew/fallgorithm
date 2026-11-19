@@ -1,0 +1,19 @@
+{
+ "question": "of the start states v36/v39r were never fitted on, how many were also never used for check, development or record measurement",
+ "unseen_candidate_states": 3107,
+ "removed": {
+  "020 round 0 check games (18,000-19,999), not fitted": 501,
+  "020 dev seeds, not fitted": 200,
+  "012's 1,000 held-out seeds (record benchmark)": 0
+ },
+ "removed_union": 701,
+ "clean_pool": 2406,
+ "enough_for_2000": true,
+ "enough_for_1000": true,
+ "clean_pool_is_at_least_2406": true,
+ "files": [
+  "experiments/039-comparison-betatetris/training_overlap.py",
+  "experiments/020-value-net/seeds.json",
+  "experiments/012-native-cem/seeds.json"
+ ]
+}
