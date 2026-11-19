@@ -49,9 +49,17 @@ played with).
   score, lines and points by band, each a mean difference with a 95% bootstrap interval
   (``experiment009.bootstrap_mean_ci`` through ``experiment012.paired``'s seed, 10,000
   resamples), wins / losses / ties, and the band mix (tetris share of lines, points per
-  line) minus base's on the same seeds. A setting with a seed that ``base`` has no row for
-  stops the table. The printed table gives each setting's paired gain and its four mix
-  numbers (tetris share of lines and points per line at 18 and 19-28).
+  line) minus base's on the same seeds. ``d3`` and ``v18`` are also paired the same way
+  against ``c18_d18`` (``ISOLATING``: one change each, since against base each carries
+  c18_d18's search change too); those pairs are printed under their own heading and are not
+  read for the bar. predeclared.md's bar is applied to each arm's base pair only: gain at
+  least +15,000 and the 95% interval's lower end above 0, each printed pass/fail. The table
+  stops on a setting with a seed that ``base`` has no row for, on rows that differ in
+  fallgorithm commit, engine, library (sha256, ABI) or seeds file sha256 (the field and the
+  values are named), on settings of different game counts (a partial set), and on a
+  setting whose rows mix search, networks or tap_hz. The printed table gives each setting's
+  paired gain and its four mix numbers (tetris share of lines and points per line at 18 and
+  19-28), then the bar lines, then the one-change pairs.
 """
 
 from __future__ import annotations
@@ -111,6 +119,12 @@ CLEAR_LINES = e39.CLEARS
 PROGRESS_EVERY = e39.PROGRESS_EVERY
 MIX = ("tetris_share_of_lines", "points_per_line")
 MIX_BANDS = ("18", "19-28")  # the four mix numbers the table prints
+# predeclared.md's bar, against base only: paired mean gain >= +15,000 and the 95%
+# bootstrap interval's lower end above 0
+BAR_GAIN = 15_000
+# setting -> the setting it differs from by one change (d3: deep3; v18: the network below
+# 230); reported beside the base pairs, never read for the bar
+ISOLATING = {"d3": "c18_d18", "v18": "c18_d18"}
 
 _load, _write = e13._load, e13._write
 
@@ -336,9 +350,47 @@ def paired(records: list[dict[str, Any]], base: dict[int, dict[str, Any]]) -> di
     return found
 
 
+def _identity(record: dict[str, Any]) -> dict[str, str]:
+    """What every row of one table must share: the fallgorithm commit, the engine, the
+    native library (sha256 and ABI; its path is only where it was) and the seeds file."""
+    versions, library = record["versions"], record.get("library") or {}
+    return {"fallgorithm commit": versions["fallgorithm"]["commit"],
+            "engine": json.dumps(versions["engine"], sort_keys=True),
+            "library": json.dumps({k: library.get(k) for k in ("sha256", "abi_version")},
+                                  sort_keys=True),
+            "seeds_file_sha256": str(record.get("seeds_file_sha256"))}
+
+
+def require_comparable(by_setting: dict[str, dict[int, dict[str, Any]]]) -> None:
+    """Refuse rows that cannot be paired: settings of different fallgorithm commit, engine,
+    library or seeds file (each named, with the values by setting), or of different game
+    counts (a partial set)."""
+    for field in ("fallgorithm commit", "engine", "library", "seeds_file_sha256"):
+        found = {setting: sorted({_identity(r)[field] for r in games.values()})
+                 for setting, games in by_setting.items()}
+        if len({v for values in found.values() for v in values}) > 1:
+            raise ValueError(f"the rows differ in {field}: "
+                             + "; ".join(f"{s}: {', '.join(v)}" for s, v in found.items()))
+    counts = {setting: len(games) for setting, games in by_setting.items()}
+    if len(set(counts.values())) > 1:
+        raise ValueError("the settings have different game counts (a partial set?): "
+                         + ", ".join(f"{s} {n}" for s, n in counts.items()))
+
+
+def bar(vs_base: dict[str, Any]) -> dict[str, Any]:
+    """predeclared.md's bar on one arm's pairing against base: both conditions and the
+    verdict."""
+    score = vs_base["score"]
+    gain_ok = score["mean"] >= BAR_GAIN
+    low_ok = score["ci95_low"] > 0
+    return {"gain": score["mean"], "ci95_low": score["ci95_low"],
+            "ci95_high": score["ci95_high"], "gain_at_least_15000": gain_ok,
+            "interval_above_0": low_ok, "passed": gain_ok and low_ok}
+
+
 def table(rows: list[Path], out: Path) -> dict[str, Any]:
-    """Every setting's summary and band style, and each non-base setting paired by seed
-    against base."""
+    """Every setting's summary and band style; each non-base setting paired by seed against
+    base (with predeclared.md's bar), and d3 and v18 also against c18_d18 (``ISOLATING``)."""
     by_setting: dict[str, dict[int, dict[str, Any]]] = {}
     for path in rows:
         for record in e39.read_records(path):
@@ -349,10 +401,13 @@ def table(rows: list[Path], out: Path) -> dict[str, Any]:
             if record["seed"] in games:
                 raise ValueError(f"{record['agent']} seed {record['seed']} is in the rows twice")
             games[record["seed"]] = record
+    require_comparable(by_setting)
     result: dict[str, Any] = {
         "experiment": OUT.name, "rows": [str(p) for p in rows],
         "interval": ("setting minus base on the same seeds; 95% bootstrap interval of "
                      "experiment009.bootstrap_mean_ci (experiment012.paired's seed)"),
+        "bar": {"rule": (f"predeclared.md: against base, paired mean gain >= +{BAR_GAIN:,} "
+                         "and the 95% interval's lower end above 0"), "arms": {}},
         "settings": {}}
     for setting in sorted(by_setting, key=lambda s: (SETTINGS.index(s)
                                                      if s in SETTINGS else len(SETTINGS), s)):
@@ -365,6 +420,10 @@ def table(rows: list[Path], out: Path) -> dict[str, Any]:
                 "commits": sorted({r["versions"]["fallgorithm"]["commit"] for r in records})}
         if setting != BASE and BASE in by_setting:
             part["vs_base"] = paired(records, by_setting[BASE])
+            result["bar"]["arms"][setting] = bar(part["vs_base"])
+        other = ISOLATING.get(setting)
+        if other in by_setting:
+            part[f"vs_{other}"] = paired(records, by_setting[other])
         result["settings"][setting] = part
     out.parent.mkdir(parents=True, exist_ok=True)
     _write(out, result)
@@ -381,6 +440,14 @@ def _num(x: float | None) -> str:
     return "-" if x is None else f"{x:,.0f}"
 
 
+def _gain(score: dict[str, Any]) -> str:
+    return f"{score['mean']:+,.0f} ({score['ci95_low']:+,.0f}, {score['ci95_high']:+,.0f})"
+
+
+def _ok(passed: bool) -> str:
+    return "pass" if passed else "fail"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m block_stack_ai.experiment041")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -394,7 +461,8 @@ def main(argv: list[str] | None = None) -> int:
     player.add_argument("--jobs", type=int, required=True)
     player.add_argument("--out", type=Path, help="default: runs/041/SETTING.jsonl")
     player.add_argument("--limit", type=int)
-    tabler = commands.add_parser("table", help="settings, and each paired against base")
+    tabler = commands.add_parser("table", help="settings, each paired against base with the "
+                                 "bar, and d3 and v18 against c18_d18")
     tabler.add_argument("--rows", type=Path, nargs="+", required=True)
     tabler.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -412,14 +480,28 @@ def main(argv: list[str] | None = None) -> int:
         line = (f"{setting}: {mine['games']} games, mean {mine['mean']:,.0f} "
                 f"(sd {mine['sd']:,.0f}), {mine['wall_seconds_mean']:.0f} s a game")
         if "vs_base" in part:
-            s = part["vs_base"]["score"]
-            line += f"; vs base {s['mean']:+,.0f} ({s['ci95_low']:+,.0f}, {s['ci95_high']:+,.0f})"
+            line += f"; vs base {_gain(part['vs_base']['score'])}"
         style = part["band_style"]
         line += "".join(f"; {b}: tetris {_pct(style[b]['tetris_share_of_lines'])}, "
                         f"{_num(style[b]['points_per_line'])} a line" for b in MIX_BANDS)
         print(line)
+    if found["bar"]["arms"]:
+        print(f"\nBar, each arm vs base ({found['bar']['rule']}):")
+        for setting, b in found["bar"]["arms"].items():
+            print(f"  {setting}: gain {b['gain']:+,.0f}, 95% ({b['ci95_low']:+,.0f}, "
+                  f"{b['ci95_high']:+,.0f}); gain >= +{BAR_GAIN:,} "
+                  f"{_ok(b['gain_at_least_15000'])}, lower end > 0 "
+                  f"{_ok(b['interval_above_0'])} -> {'PASS' if b['passed'] else 'FAIL'}")
+    isolating = [(s, o) for s, o in ISOLATING.items()
+                 if f"vs_{o}" in found["settings"].get(s, {})]
+    if isolating:
+        print("\nOne change each (not read for the bar):")
+        for setting, other in isolating:
+            pair = found["settings"][setting][f"vs_{other}"]
+            print(f"  {setting} vs {other}: {pair['games']} games, "
+                  f"{_gain(pair['score'])}, wins {pair['wins']['higher']}"
+                  f"/{pair['wins']['lower']}/{pair['wins']['equal']} (higher/lower/equal)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
