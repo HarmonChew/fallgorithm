@@ -6,12 +6,23 @@ that file, [ROADMAP-after-024.md](experiments/ROADMAP-after-024.md) and
 [DIRECTION-deep-expectimax.md](experiments/DIRECTION-deep-expectimax.md) stay as background
 and for the rules of evidence.
 
-How to use it: follow the steps in order. Small adjustments inside a step are the lead's to
-make. When a result matches a replan trigger (section 7), or means the order or a bar
-should change, stop, tell the owner what happened and why, and propose the change.
+How to use it: follow the steps in order.
+
+**Working rule - lead autonomy (owner, 2026-11-19).** The lead works on its own judgement
+towards the best result it can get. Research and plan calls are the lead's: it decides,
+writes down what it chose and why, carries on, and tells the owner in its next report.
+When a result means this plan should change - a step no longer worth running, a better
+next step, a different order, a bar that no longer makes sense - the lead changes the plan
+and tells the owner afterwards with the reason, rather than proposing first and waiting.
+Small adjustments inside a step are made and mentioned. 012's held-out 1,000 stay untouched
+for anything but measuring records. CPU work and workers are the lead's to start; questions
+to the owner are rare and come only where the lead's own judgement cannot settle them.
+Still the owner's, and still asked for first: any GPU job (both cards belong to other
+projects), anything irreversible, and any change to what "best" means.
 
 Owner decisions behind this plan (2026-11-19): the order in section 3; the goal is to beat
-BetaTetris clearly at both 20 Hz and 30 Hz, not to match it; CPU only; commit on main.
+BetaTetris clearly at both 20 Hz and 30 Hz, not to match it; CPU only; commit on main; push
+only with the owner's OK.
 
 ## 1. The goal and what "done" means
 
@@ -201,7 +212,7 @@ the README index row; the register's new set and its two uses.
 * One experiment at a time. Each gets `plan.md`, a free look where one helps (no games,
   or a named handful), and `predeclared.md` committed before any game with every bar and
   rule fixed. A stopped experiment is written up with what it measured.
-* The owner's go-ahead before each experiment's games start.
+* CPU games are the lead's to start once `predeclared.md` is committed; GPU jobs, irreversible steps and any change to what "best" means still come to the owner first (working rule above).
 * Commit on main; push only with the owner's OK. (The chains of 035 and 036 pushed each
   step with `--push`; do not use it without that OK.)
 * Long runs are handed over: `runs/NEXT-AGENT-0NN.md` (what is running, how to check it,
@@ -379,7 +390,7 @@ before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust 
 
 ## 7. Replan triggers
 
-Stop and bring a proposed change to the owner when any of these happens:
+When any of these happens, change the plan (or stop the step) and tell the owner afterwards with the reason and what the plan is now. Bring it to them first only if the change is irreversible, needs a GPU, or changes what "best" means:
 
 1. **A target is met** on `comparison` at either format (the format is done; where should
    the effort go?).
@@ -406,9 +417,9 @@ Stop and bring a proposed change to the owner when any of these happens:
 
 ## 8. Open questions
 
-* **The margin.** +100k above BetaTetris's best setting with the interval's lower end
-  above +50k is this plan's proposal for "clearly beaten". The owner asked for a margin
-  and has not confirmed the number.
+* **The margin - settled (owner, 2026-11-19).** "Clearly beaten" at a format = mean at
+  least +100k above BetaTetris's best setting with the 95% interval's lower end above
+  +50k, at both 20 Hz and 30 Hz. The targets in section 1 follow from it.
 * **Which BetaTetris setting is the reference.** This plan uses the best mean (Normal /
   high aggression). Its low-aggression setting has fewer early deaths (89.72% reach 330
   at 20 Hz against 74.89%); if the owner also cares about consistency, a second bar on a
