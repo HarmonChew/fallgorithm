@@ -78,7 +78,8 @@ def test_game_passes_each_setting_to_the_native_game(monkeypatch):
     for (early, seed, kw), setting in zip(calls, e41.SETTINGS):
         search = e41.search_of(setting)
         assert seed == 7
-        assert early == {"v18": read(e41.V18), "n18": read(e41.N18)}.get(setting, net)
+        assert early == {"v18": read(e41.V18), "n18": read(e41.N18),
+                         "d3v18": read(e41.V18)}.get(setting, net)
         assert kw["mid"] == (read(e41.N29) if setting == "n29" else mid)
         assert kw["late"] == late
         assert (kw["late_from_lines"], kw["mid_from_lines"]) == (320, 230)

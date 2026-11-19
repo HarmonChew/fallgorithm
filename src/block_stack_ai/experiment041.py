@@ -92,7 +92,7 @@ V18 = e36.V18_032  # 032's V18 (value_sweep9.bin)
 C18_D18 = {"commit_level": 18, "deep2_level": 18}
 N18 = "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin"  # v36's below 230
 N29 = "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin"  # v36's at 230-319
-SETTINGS = ("base", "c18_d18", "d3", "v18", "n18", "n29")
+SETTINGS = ("base", "c18_d18", "d3", "v18", "n18", "n29", "d3v18")
 # setting -> (search changes on base's, network overrides by role)
 CHANGES: dict[str, tuple[dict[str, Any], dict[str, str]]] = {
     "base": ({}, {}),
@@ -101,6 +101,9 @@ CHANGES: dict[str, tuple[dict[str, Any], dict[str, str]]] = {
     "v18": (C18_D18, {"early": V18}),
     "n18": ({}, {"early": N18}),
     "n29": ({}, {"mid": N29}),
+    # every 041 arm that gained on probe A, together: 035's projection from 18 and
+    # third unknown piece from 29, 032's V18 below 230. Probe B only (PLAN section 6).
+    "d3v18": (C18_D18 | {"deep3": "035"}, {"early": V18}),
 }
 NETWORK_SHA256 = {
     "experiments/023-self-taught-value/value_sweep15.bin":
