@@ -13,6 +13,19 @@ start states) or of a seed already picked (screening, then development, then
 confirmation). No game outcome was looked at. Only 803 of the 30,720 start states had
 never been used, so confirmation has 200 seeds, not the roadmap's 500.
 
+A fourth set, `comparison`, could not come from that draw: only 3 of the 30,720 start
+states are free of every `experiments/*/seeds*.json` list, so the rule has nothing to give.
+The owner decided on 2026-11-19 to take it from the start states no record agent was fitted
+on, checked on, measured on or probed on (`../039-comparison-betatetris/unseen_pool.json`,
+2,406 states), and to write the reuse down. Inside that pool the lead drew it: one
+representative seed per state (the smallest), ordered by
+`SHA256("fallgorithm-register/comparison/v1/<seed>")`, first 2,000, 406 left over
+(`../039-comparison-betatetris/draw_comparison.py`; sha256 `cdf86c0a...`). No probe
+exclusion is made: every seed list in 035's and 036's `seeds.json` is disjoint from the
+2,406 states (14,200-15,199 are positions in 029's list, not seed values). Every state in
+the set is in an 008-024 list, so it is fresh for these agents but not fresh in this
+register's sense.
+
 ## Sets and their uses
 
 | set | size | uses so far | seen before a choice |
@@ -20,6 +33,7 @@ never been used, so confirmation has 200 seeds, not the roadmap's 500.
 | `screening` | 100 | 017 (1,778k), V agent sweep 15 (1,676k), Experiment 025's three hybrids (v_h29, v_h39, h_v39), Experiment 026's five deeper-search arms, Experiment 027's three arms (e29_k4 2,140k), Experiment 028's h39 (2,142k, not promoted), Experiment 029's v39 (2,323k), Experiment 030's v29 (2,376k), Experiment 031b's v39r (2,442k), Experiment 032's v18 (2,455k, not promoted), Experiment 033's v39r20 / v29r20 at 20 Hz (1,531k / 1,731k) and v29r20 at 30 Hz (2,179k, side check) | yes: chose v_h29 (025), promoted 026's arms and 027's arms (2026-11-02), stopped 028 (2026-11-03), promoted 029's v39 (2026-11-04), promoted 030's v29 (2026-11-05), promoted 031b's v39r (2026-11-06), stopped 032's v18 (+13.3k vs v39r, 2026-11-07), promoted 033's v29r20 (+199.8k vs v39r20 at 20 Hz, 2026-11-09) |
 | `development` | 500 | 017 (1,797k), V agent (1,719k), Experiment 025's v_h29 (1,852k), Experiment 026's five arms (d3_d1b_k8 2,069k), Experiment 027's three arms (e29_k4 2,140k), Experiment 029's v39 (2,306k), Experiment 030's v29 (2,351k), Experiment 031b's v39r (2,419k), Experiment 033's v39r20 / v29r20 at 20 Hz (1,499k / 1,720k), Experiment 035b's v29r20d at 20 Hz (1,858k), Experiment 036's v36 at 20 Hz (1,939k) | yes: kept v_h29 (025), chose d3_d1b_k8 (026) and e29_k4 (027, 2026-11-02/03), kept 029's v39 (2026-11-04), kept 030's v29 (2026-11-05), kept 031b's v39r (2026-11-06), kept 033's v29r20 (2026-11-09), kept 035b's v29r20d (+138.7k vs v29r20, 2026-11-11), kept 036's v36 (+80.6k vs v29r20d, 2026-11-14) |
 | `confirmation` | 200 | 017 (1,763k), Experiment 025's v_h29 (1,845k, passed) | yes: v_h29 went on to the held-out run (025, 2026-11-02); spent, no fresh confirmation set is left |
+| `comparison` | 2,000 | drawn 2026-11-19 for 039's like-for-like comparison with BetaTetris (`v36` at 20 Hz, `v39r` at 30 Hz, one game each); no game played yet | - |
 | 012's 1,000 held-out seeds (`../012-native-cem/seeds.json`) | 1,000 | the established record benchmark: one predeclared config per record attempt (012 to 017, 025's v_h29: 1,836k, then 026's d3_d1b_k8: 2,072k, then 027's e29_k4: 2,133k, then 029's v39: 2,315k, then 030's v29: 2,346k, then 031b's v39r: 2,410k, the 30 Hz record since 2026-11-06; at 20 Hz / 300 ms: 033's v39r20 baseline 1,490k, then 033's v29r20: 1,710k, the first 20 Hz record, 2026-11-09, then 035b's v29r20d: 1,855k, the 20 Hz record 2026-11-11 to 11-14, then 036's v36: 1,915k, the 20 Hz record since 2026-11-14) | - |
 
 Games are stored replayable in `games/` (`<set>-<agent>.json.gz`; the 025 hybrids in
