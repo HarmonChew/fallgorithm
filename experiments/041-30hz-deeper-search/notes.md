@@ -68,3 +68,41 @@ Probe B on 14,700-15,199 (fresh, screening only), five arms at one commit `757d5
 below 230, i.e. every arm that gained on probe A. Bar as predeclared; `d3v18` against `d3` and
 `v18` by seed reported outside the bar. If the combined arm holds, it is the 30 Hz candidate for
 the record attempt against v39r's stored games.
+
+## Record attempt tool - `experiment041eval` (code, gate and timing only; no development or held-out game yet)
+
+PLAN section 6 step 2, "record attempt as 035b": `d3v18` (`experiment041.SETTINGS`) against the
+standing 30 Hz record `v39r`'s stored games, modelled on `experiment036eval`.
+
+    python -m block_stack_ai.experiment041eval gate [--jobs N]
+    python -m block_stack_ai.experiment041eval develop [--jobs N]
+    python -m block_stack_ai.experiment041eval heldout [--jobs N]
+    python -m block_stack_ai.experiment041eval summarize {development,heldout}
+
+- **Base games and seeds.** 031b's stored games, `experiments/031-v39-retuned-cap/games/
+  development-v39r.json.gz` (the register's 500) and `heldout-v39r.json.gz` (012's 1,000). The
+  seed list is each file's own `seeds`, checked equal to its episodes, to the stage's list
+  (`experiment025._seeds`) and to the game count and v39r mean of 031b's `development.json` /
+  `heldout.json` (those two hold no seed list themselves). Nothing new is written as a seed list.
+- **Gate** (`record_gate.json`): `base` replays the first 28 stored held-out `v39r` games through
+  the module's own game-and-row path (`_row_job`, the one `develop`/`heldout` play `d3v18`
+  through); the inputs and every row field a replay fixes (start state, both state hashes,
+  score, lines, level, stopping reason, points and clears by band, the 30 Hz tap check) must
+  equal the stored game's row. `develop` and `heldout` refuse to start unless it matched 28/28
+  on the same library (sha256, ABI) and engine. **Result: 28/28 matched** at `23a9e74`, library
+  `67d501e3...` (the same build as probe A/B), engine `4d46782`, 73 s at 28 jobs.
+- **Play.** Only `d3v18`; one `experiment041` row a game (`experiment039.game_record` plus
+  search, networks, library, versions, `seeds_file` = the stored games file and its sha256,
+  `seeds_list` = the stage) appended to `runs/041eval/<stage>-d3v18.jsonl`. Clean tree required;
+  a re-run resumes, and refuses a file of another setting, search, networks, stage, games file,
+  commit, library or engine, a seed twice, a seed with no stored `v39r` game, or a row whose
+  start state is not the stored game's. `heldout` needs `record_development.json` kept.
+- **Rule** (predeclared, PLAN section 5): paired by seed against the stored `v39r` games,
+  `experiment012.paired` (10,000 resamples, RNG seed 12). Development is kept if the paired
+  mean is +15,000 or more and the 95% interval's lower end is above 0; held-out is a new 30 Hz
+  record if the interval's lower end is above 0. `summarize` prints the paired mean and
+  interval for partial rows with no verdict; a complete set gets the verdict and
+  `record_<stage>.json`.
+- **Timing check** (4 development seeds, 4 processes, rows kept outside the repository and not
+  read for anything): 119 s a game. Probe A's `d3` ran at 281 s a game in its 500-game set, so
+  plan on roughly 1-1.5 h for development and 2.5-3 h for held-out at 28 jobs.
