@@ -1,0 +1,44 @@
+{
+ "v36": {
+  "game": {
+   "ruleset": "classic_ntsc_double_killscreen",
+   "mode": "endless",
+   "start_level": 18,
+   "height": 0
+  },
+  "pieces_min": 110,
+  "pieces_total": 840885,
+  "stats": {
+   "sequences": 1000,
+   "pieces_each": 858,
+   "i_share": 0.1389203042033096,
+   "repeat_share": 0.04071390726111313,
+   "i_gaps_13_or_more_per_1000_pieces": 17.123625703871518,
+   "i_gaps_20_or_more_per_1000_pieces": 5.110092343186048,
+   "longest_i_gap_mean": 31.498,
+   "longest_i_gap_p50": 30,
+   "longest_i_gap_p99": 59
+  }
+ },
+ "v39r": {
+  "game": {
+   "ruleset": "classic_ntsc_double_killscreen",
+   "mode": "endless",
+   "start_level": 18,
+   "height": 0
+  },
+  "pieces_min": 312,
+  "pieces_total": 1037728,
+  "stats": {
+   "sequences": 1000,
+   "pieces_each": 1087,
+   "i_share": 0.13920121650374664,
+   "repeat_share": 0.03998734480017902,
+   "i_gaps_13_or_more_per_1000_pieces": 17.13069320669771,
+   "i_gaps_20_or_more_per_1000_pieces": 5.137184310339511,
+   "longest_i_gap_mean": 32.425,
+   "longest_i_gap_p50": 31,
+   "longest_i_gap_p99": 55
+  }
+ }
+}

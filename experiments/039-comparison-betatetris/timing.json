@@ -1,0 +1,110 @@
+{
+ "experiment": "039-comparison-betatetris",
+ "parts": {
+  "v36": {
+   "agent": "v36",
+   "stored": "experiments/036-20hz-full-reteach/games/heldout-v36.json.gz",
+   "games": 4,
+   "matched": 4,
+   "mismatched_seeds": [],
+   "jobs": 4,
+   "wall_seconds": 103.5,
+   "per_game": [
+    {
+     "seed": 61737,
+     "lines": 331,
+     "score": 1651380,
+     "game_seconds": 102.9,
+     "decision_seconds": 102.256,
+     "stored_decision_seconds": 179.968
+    },
+    {
+     "seed": 24534,
+     "lines": 335,
+     "score": 1928300,
+     "game_seconds": 103.5,
+     "decision_seconds": 102.839,
+     "stored_decision_seconds": 174.854
+    },
+    {
+     "seed": 27806,
+     "lines": 334,
+     "score": 2113720,
+     "game_seconds": 100.7,
+     "decision_seconds": 100.086,
+     "stored_decision_seconds": 171.2
+    },
+    {
+     "seed": 55213,
+     "lines": 296,
+     "score": 1761160,
+     "game_seconds": 83.2,
+     "decision_seconds": 82.629,
+     "stored_decision_seconds": 140.826
+    }
+   ],
+   "mean_game_seconds": 97.6
+  },
+  "v39r": {
+   "agent": "v39r",
+   "stored": "experiments/031-v39-retuned-cap/games/heldout-v39r.json.gz",
+   "games": 4,
+   "matched": 4,
+   "mismatched_seeds": [],
+   "jobs": 4,
+   "wall_seconds": 42.1,
+   "per_game": [
+    {
+     "seed": 61737,
+     "lines": 433,
+     "score": 2596660,
+     "game_seconds": 40.8,
+     "decision_seconds": 40.121,
+     "stored_decision_seconds": 248.289
+    },
+    {
+     "seed": 24534,
+     "lines": 429,
+     "score": 2413860,
+     "game_seconds": 41.9,
+     "decision_seconds": 41.21,
+     "stored_decision_seconds": 252.544
+    },
+    {
+     "seed": 27806,
+     "lines": 433,
+     "score": 2526220,
+     "game_seconds": 41.5,
+     "decision_seconds": 40.788,
+     "stored_decision_seconds": 254.648
+    },
+    {
+     "seed": 55213,
+     "lines": 433,
+     "score": 2834560,
+     "game_seconds": 42.0,
+     "decision_seconds": 41.329,
+     "stored_decision_seconds": 257.633
+    }
+   ],
+   "mean_game_seconds": 41.5
+  }
+ },
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "9fb0a8d6d7b61cc01c31da64c24f5c3d2f32df0a",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ }
+}

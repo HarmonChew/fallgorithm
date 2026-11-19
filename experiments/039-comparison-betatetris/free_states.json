@@ -1,0 +1,134 @@
+{
+ "start_states": 30720,
+ "register_rule": {
+  "rule": "no seed in any experiments/*/seeds*.json has the start state",
+  "files": 19,
+  "used": 30717,
+  "free": 3,
+  "free_seeds": [
+   336,
+   337,
+   17590,
+   17591,
+   40234,
+   40235
+  ]
+ },
+ "rule_037": {
+  "rule": "not in 029's training list, the register's screening or development sets, 012's held-out seeds or 023's probe seeds",
+  "used": 22776,
+  "free": 7944,
+  "free_also_excluding_register_confirmation": 7744,
+  "free_states_by_file": {
+   "experiments/008-benchmark-format/seeds.json": 373,
+   "experiments/009-cem-score/seeds.json": 397,
+   "experiments/012-native-cem/seeds.json": 494,
+   "experiments/013-deeper-search/seeds.json": 694,
+   "experiments/018-distil-rollouts/seeds.json": 894,
+   "experiments/020-value-net/seeds.json": 7057,
+   "experiments/021-rank-net/seeds.json": 1174,
+   "experiments/022-playouts/seeds_round1.json": 1281,
+   "experiments/023-self-taught-value/seeds.json": 0,
+   "experiments/024-real-outcomes-late/seeds.json": 3301,
+   "experiments/029-v39-search-taught/seeds.json": 0,
+   "experiments/030-v29-search-taught/seeds.json": 0,
+   "experiments/031-v39-retuned-cap/seeds.json": 1,
+   "experiments/032-v18-search-taught/seeds.json": 1,
+   "experiments/033-v29-20hz/seeds.json": 0,
+   "experiments/034-v29-20hz-true-handover/seeds.json": 0,
+   "experiments/035-20hz-search-probes/seeds.json": 0,
+   "experiments/036-20hz-full-reteach/seeds.json": 1,
+   "experiments/register/seeds.json": 200
+  }
+ },
+ "states_by_file": {
+  "experiments/008-benchmark-format/seeds.json": {
+   "states": 373,
+   "only_here": 0
+  },
+  "experiments/009-cem-score/seeds.json": {
+   "states": 397,
+   "only_here": 0
+  },
+  "experiments/012-native-cem/seeds.json": {
+   "states": 1494,
+   "only_here": 0
+  },
+  "experiments/013-deeper-search/seeds.json": {
+   "states": 1694,
+   "only_here": 0
+  },
+  "experiments/018-distil-rollouts/seeds.json": {
+   "states": 1894,
+   "only_here": 0
+  },
+  "experiments/020-value-net/seeds.json": {
+   "states": 25253,
+   "only_here": 3248
+  },
+  "experiments/021-rank-net/seeds.json": {
+   "states": 2394,
+   "only_here": 0
+  },
+  "experiments/022-playouts/seeds_round1.json": {
+   "states": 2794,
+   "only_here": 11
+  },
+  "experiments/023-self-taught-value/seeds.json": {
+   "states": 21176,
+   "only_here": 0
+  },
+  "experiments/024-real-outcomes-late/seeds.json": {
+   "states": 12990,
+   "only_here": 642
+  },
+  "experiments/029-v39-search-taught/seeds.json": {
+   "states": 21176,
+   "only_here": 0
+  },
+  "experiments/030-v29-search-taught/seeds.json": {
+   "states": 2502,
+   "only_here": 0
+  },
+  "experiments/031-v39-retuned-cap/seeds.json": {
+   "states": 2102,
+   "only_here": 0
+  },
+  "experiments/032-v18-search-taught/seeds.json": {
+   "states": 2702,
+   "only_here": 0
+  },
+  "experiments/033-v29-20hz/seeds.json": {
+   "states": 2702,
+   "only_here": 0
+  },
+  "experiments/034-v29-20hz-true-handover/seeds.json": {
+   "states": 2701,
+   "only_here": 0
+  },
+  "experiments/035-20hz-search-probes/seeds.json": {
+   "states": 1002,
+   "only_here": 0
+  },
+  "experiments/036-20hz-full-reteach/seeds.json": {
+   "states": 6803,
+   "only_here": 0
+  },
+  "experiments/register/seeds.json": {
+   "states": 800,
+   "only_here": 800
+  }
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "9fb0a8d6d7b61cc01c31da64c24f5c3d2f32df0a",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ }
+}

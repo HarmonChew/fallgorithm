@@ -1,0 +1,495 @@
+{
+ "experiment": "039-comparison-betatetris",
+ "games": 56,
+ "matched_games": 56,
+ "matched": true,
+ "parts": {
+  "v36": {
+   "agent": "v36",
+   "stored": "experiments/036-20hz-full-reteach/games/heldout-v36.json.gz",
+   "games": 28,
+   "matched": 28,
+   "mismatched_seeds": [],
+   "jobs": 28,
+   "wall_seconds": 195.3,
+   "per_game": [
+    {
+     "seed": 61737,
+     "lines": 331,
+     "score": 1651380,
+     "game_seconds": 187.4,
+     "decision_seconds": 186.714,
+     "stored_decision_seconds": 179.968
+    },
+    {
+     "seed": 24534,
+     "lines": 335,
+     "score": 1928300,
+     "game_seconds": 187.0,
+     "decision_seconds": 186.09,
+     "stored_decision_seconds": 174.854
+    },
+    {
+     "seed": 27806,
+     "lines": 334,
+     "score": 2113720,
+     "game_seconds": 184.2,
+     "decision_seconds": 183.001,
+     "stored_decision_seconds": 171.2
+    },
+    {
+     "seed": 55213,
+     "lines": 296,
+     "score": 1761160,
+     "game_seconds": 155.9,
+     "decision_seconds": 153.532,
+     "stored_decision_seconds": 140.826
+    },
+    {
+     "seed": 2912,
+     "lines": 333,
+     "score": 1833660,
+     "game_seconds": 182.6,
+     "decision_seconds": 181.405,
+     "stored_decision_seconds": 165.39
+    },
+    {
+     "seed": 21349,
+     "lines": 332,
+     "score": 2079000,
+     "game_seconds": 183.1,
+     "decision_seconds": 181.823,
+     "stored_decision_seconds": 166.032
+    },
+    {
+     "seed": 29349,
+     "lines": 334,
+     "score": 1882700,
+     "game_seconds": 184.7,
+     "decision_seconds": 183.841,
+     "stored_decision_seconds": 169.676
+    },
+    {
+     "seed": 38448,
+     "lines": 332,
+     "score": 1833820,
+     "game_seconds": 183.2,
+     "decision_seconds": 180.777,
+     "stored_decision_seconds": 170.873
+    },
+    {
+     "seed": 17212,
+     "lines": 335,
+     "score": 2110240,
+     "game_seconds": 187.3,
+     "decision_seconds": 186.614,
+     "stored_decision_seconds": 168.462
+    },
+    {
+     "seed": 56873,
+     "lines": 336,
+     "score": 1939580,
+     "game_seconds": 188.7,
+     "decision_seconds": 187.996,
+     "stored_decision_seconds": 175.516
+    },
+    {
+     "seed": 6468,
+     "lines": 334,
+     "score": 2065780,
+     "game_seconds": 183.2,
+     "decision_seconds": 182.38,
+     "stored_decision_seconds": 175.728
+    },
+    {
+     "seed": 41269,
+     "lines": 337,
+     "score": 1817420,
+     "game_seconds": 185.3,
+     "decision_seconds": 184.571,
+     "stored_decision_seconds": 167.504
+    },
+    {
+     "seed": 64579,
+     "lines": 319,
+     "score": 1773220,
+     "game_seconds": 183.5,
+     "decision_seconds": 181.412,
+     "stored_decision_seconds": 169.924
+    },
+    {
+     "seed": 18639,
+     "lines": 316,
+     "score": 1733300,
+     "game_seconds": 172.9,
+     "decision_seconds": 170.93,
+     "stored_decision_seconds": 160.923
+    },
+    {
+     "seed": 14991,
+     "lines": 334,
+     "score": 1805960,
+     "game_seconds": 184.6,
+     "decision_seconds": 183.729,
+     "stored_decision_seconds": 174.165
+    },
+    {
+     "seed": 65207,
+     "lines": 336,
+     "score": 1826420,
+     "game_seconds": 183.7,
+     "decision_seconds": 182.073,
+     "stored_decision_seconds": 170.515
+    },
+    {
+     "seed": 15772,
+     "lines": 331,
+     "score": 2199200,
+     "game_seconds": 185.8,
+     "decision_seconds": 184.439,
+     "stored_decision_seconds": 164.683
+    },
+    {
+     "seed": 4983,
+     "lines": 332,
+     "score": 1815680,
+     "game_seconds": 186.9,
+     "decision_seconds": 184.677,
+     "stored_decision_seconds": 173.638
+    },
+    {
+     "seed": 54274,
+     "lines": 329,
+     "score": 1613480,
+     "game_seconds": 192.2,
+     "decision_seconds": 191.517,
+     "stored_decision_seconds": 177.052
+    },
+    {
+     "seed": 16318,
+     "lines": 340,
+     "score": 2158900,
+     "game_seconds": 195.3,
+     "decision_seconds": 194.601,
+     "stored_decision_seconds": 182.825
+    },
+    {
+     "seed": 30036,
+     "lines": 337,
+     "score": 1779900,
+     "game_seconds": 191.5,
+     "decision_seconds": 190.865,
+     "stored_decision_seconds": 178.045
+    },
+    {
+     "seed": 18968,
+     "lines": 337,
+     "score": 2096240,
+     "game_seconds": 192.4,
+     "decision_seconds": 191.688,
+     "stored_decision_seconds": 185.208
+    },
+    {
+     "seed": 53684,
+     "lines": 334,
+     "score": 2029940,
+     "game_seconds": 190.1,
+     "decision_seconds": 189.436,
+     "stored_decision_seconds": 181.529
+    },
+    {
+     "seed": 27087,
+     "lines": 338,
+     "score": 2177140,
+     "game_seconds": 191.7,
+     "decision_seconds": 191.065,
+     "stored_decision_seconds": 180.28
+    },
+    {
+     "seed": 6013,
+     "lines": 329,
+     "score": 2002180,
+     "game_seconds": 193.0,
+     "decision_seconds": 192.267,
+     "stored_decision_seconds": 185.029
+    },
+    {
+     "seed": 8702,
+     "lines": 335,
+     "score": 2063140,
+     "game_seconds": 192.6,
+     "decision_seconds": 191.919,
+     "stored_decision_seconds": 172.425
+    },
+    {
+     "seed": 54503,
+     "lines": 331,
+     "score": 2097180,
+     "game_seconds": 190.5,
+     "decision_seconds": 189.805,
+     "stored_decision_seconds": 179.926
+    },
+    {
+     "seed": 10636,
+     "lines": 335,
+     "score": 2034480,
+     "game_seconds": 193.0,
+     "decision_seconds": 192.322,
+     "stored_decision_seconds": 179.429
+    }
+   ]
+  },
+  "v39r": {
+   "agent": "v39r",
+   "stored": "experiments/031-v39-retuned-cap/games/heldout-v39r.json.gz",
+   "games": 28,
+   "matched": 28,
+   "mismatched_seeds": [],
+   "jobs": 28,
+   "wall_seconds": 77.3,
+   "per_game": [
+    {
+     "seed": 61737,
+     "lines": 433,
+     "score": 2596660,
+     "game_seconds": 74.1,
+     "decision_seconds": 73.214,
+     "stored_decision_seconds": 248.289
+    },
+    {
+     "seed": 24534,
+     "lines": 429,
+     "score": 2413860,
+     "game_seconds": 74.7,
+     "decision_seconds": 73.848,
+     "stored_decision_seconds": 252.544
+    },
+    {
+     "seed": 27806,
+     "lines": 433,
+     "score": 2526220,
+     "game_seconds": 75.5,
+     "decision_seconds": 74.762,
+     "stored_decision_seconds": 254.648
+    },
+    {
+     "seed": 55213,
+     "lines": 433,
+     "score": 2834560,
+     "game_seconds": 73.9,
+     "decision_seconds": 71.919,
+     "stored_decision_seconds": 257.633
+    },
+    {
+     "seed": 2912,
+     "lines": 337,
+     "score": 2135020,
+     "game_seconds": 54.6,
+     "decision_seconds": 52.133,
+     "stored_decision_seconds": 182.262
+    },
+    {
+     "seed": 21349,
+     "lines": 428,
+     "score": 2679220,
+     "game_seconds": 73.5,
+     "decision_seconds": 72.591,
+     "stored_decision_seconds": 253.012
+    },
+    {
+     "seed": 29349,
+     "lines": 432,
+     "score": 2900700,
+     "game_seconds": 72.5,
+     "decision_seconds": 71.252,
+     "stored_decision_seconds": 255.323
+    },
+    {
+     "seed": 38448,
+     "lines": 422,
+     "score": 2458440,
+     "game_seconds": 74.1,
+     "decision_seconds": 73.126,
+     "stored_decision_seconds": 248.754
+    },
+    {
+     "seed": 17212,
+     "lines": 432,
+     "score": 2494320,
+     "game_seconds": 75.3,
+     "decision_seconds": 74.595,
+     "stored_decision_seconds": 248.591
+    },
+    {
+     "seed": 56873,
+     "lines": 429,
+     "score": 2351380,
+     "game_seconds": 73.9,
+     "decision_seconds": 72.796,
+     "stored_decision_seconds": 246.818
+    },
+    {
+     "seed": 6468,
+     "lines": 429,
+     "score": 2726500,
+     "game_seconds": 75.7,
+     "decision_seconds": 74.948,
+     "stored_decision_seconds": 254.508
+    },
+    {
+     "seed": 41269,
+     "lines": 433,
+     "score": 2614800,
+     "game_seconds": 72.7,
+     "decision_seconds": 71.666,
+     "stored_decision_seconds": 246.1
+    },
+    {
+     "seed": 64579,
+     "lines": 431,
+     "score": 2639000,
+     "game_seconds": 75.7,
+     "decision_seconds": 74.915,
+     "stored_decision_seconds": 254.894
+    },
+    {
+     "seed": 18639,
+     "lines": 428,
+     "score": 2696320,
+     "game_seconds": 74.5,
+     "decision_seconds": 73.616,
+     "stored_decision_seconds": 252.757
+    },
+    {
+     "seed": 14991,
+     "lines": 433,
+     "score": 2604560,
+     "game_seconds": 75.5,
+     "decision_seconds": 74.709,
+     "stored_decision_seconds": 246.017
+    },
+    {
+     "seed": 65207,
+     "lines": 429,
+     "score": 2297280,
+     "game_seconds": 74.6,
+     "decision_seconds": 73.036,
+     "stored_decision_seconds": 250.496
+    },
+    {
+     "seed": 15772,
+     "lines": 336,
+     "score": 1869540,
+     "game_seconds": 58.2,
+     "decision_seconds": 56.33,
+     "stored_decision_seconds": 184.383
+    },
+    {
+     "seed": 4983,
+     "lines": 433,
+     "score": 2479600,
+     "game_seconds": 77.2,
+     "decision_seconds": 76.476,
+     "stored_decision_seconds": 254.411
+    },
+    {
+     "seed": 54274,
+     "lines": 338,
+     "score": 1901820,
+     "game_seconds": 58.5,
+     "decision_seconds": 56.708,
+     "stored_decision_seconds": 182.209
+    },
+    {
+     "seed": 16318,
+     "lines": 331,
+     "score": 1915920,
+     "game_seconds": 58.0,
+     "decision_seconds": 55.667,
+     "stored_decision_seconds": 171.989
+    },
+    {
+     "seed": 30036,
+     "lines": 411,
+     "score": 2502520,
+     "game_seconds": 72.7,
+     "decision_seconds": 71.452,
+     "stored_decision_seconds": 239.093
+    },
+    {
+     "seed": 18968,
+     "lines": 430,
+     "score": 2490620,
+     "game_seconds": 76.3,
+     "decision_seconds": 75.522,
+     "stored_decision_seconds": 256.216
+    },
+    {
+     "seed": 53684,
+     "lines": 433,
+     "score": 2523600,
+     "game_seconds": 73.3,
+     "decision_seconds": 71.412,
+     "stored_decision_seconds": 248.625
+    },
+    {
+     "seed": 27087,
+     "lines": 405,
+     "score": 2382280,
+     "game_seconds": 73.0,
+     "decision_seconds": 70.836,
+     "stored_decision_seconds": 235.178
+    },
+    {
+     "seed": 6013,
+     "lines": 417,
+     "score": 2469000,
+     "game_seconds": 69.2,
+     "decision_seconds": 68.134,
+     "stored_decision_seconds": 239.804
+    },
+    {
+     "seed": 8702,
+     "lines": 430,
+     "score": 2609240,
+     "game_seconds": 73.5,
+     "decision_seconds": 72.534,
+     "stored_decision_seconds": 253.044
+    },
+    {
+     "seed": 54503,
+     "lines": 430,
+     "score": 2579420,
+     "game_seconds": 75.5,
+     "decision_seconds": 74.732,
+     "stored_decision_seconds": 255.591
+    },
+    {
+     "seed": 10636,
+     "lines": 420,
+     "score": 2611680,
+     "game_seconds": 75.8,
+     "decision_seconds": 75.015,
+     "stored_decision_seconds": 250.744
+    }
+   ]
+  }
+ },
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "9fb0a8d6d7b61cc01c31da64c24f5c3d2f32df0a",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ }
+}
