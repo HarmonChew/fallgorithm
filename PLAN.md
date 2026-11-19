@@ -17,14 +17,25 @@ and tells the owner afterwards with the reason, rather than proposing first and 
 Small adjustments inside a step are made and mentioned. 012's held-out 1,000 stay untouched
 for anything but measuring records. CPU work and workers are the lead's to start; questions
 to the owner are rare and come only where the lead's own judgement cannot settle them.
-Still the owner's, and still asked for first: any GPU job (both cards belong to other
-projects), anything irreversible, and any change to what "best" means.
+GPUs are the lead's to use as well (owner, 2026-11-19): check `machine_status` and
+`projects_status`, share the two cards with the chess leads, and never preempt a run that
+is already on a card. Still the owner's, and asked for first: work expected to take over
+7 days, anything irreversible, a push, and any change to what "best" means.
 
 Owner decisions behind this plan (2026-11-19): the order in section 3; the goal is to beat
-BetaTetris clearly at both 20 Hz and 30 Hz, not to match it; CPU only; commit on main; push
-only with the owner's OK.
+BetaTetris clearly at both 20 Hz and 30 Hz, not to match it; commit on main; push only with
+the owner's OK. The same day the owner allowed GPUs and any RL that trains our own search
+agent, and set the ask-first list above.
 
 ## 1. The goal and what "done" means
+
+**The owner's goal (2026-11-19).** The strongest NES Tetris agent we can build: clearly
+beat BetaTetris on its own benchmark at 20 Hz and 30 Hz, by our own route. The current
+route - deep expectimax with a value taught from deeper search - is ours; keep building on
+it. RL is allowed where it helps as a way to train our own search agent (search-guided
+self-play / expert iteration, TD or risk-aware value targets). Hard rule: no rebuilding
+BetaTetris - no policy network trained by actor-critic RL that plays with little search -
+and no copying StackRabbit's hand evaluation.
 
 End goal: an NES Tetris agent that clearly beats BetaTetris on its own benchmark format
 (level 18 start, 300 ms reaction, level-39 double killscreen, 430-line cap), at 20 Hz
@@ -130,7 +141,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 
 ## 3. The order
 
-| step | experiment | question | kind | cost (CPU only) |
+| step | experiment | question | kind | cost |
 |---|---|---|---|---|
 | 0 | housekeeping | - | docs | 1 hour |
 | 1 | 039 like-for-like comparison | how far are `v36` and `v39r` from BetaTetris, measured properly, and in which band? | audit + one evaluation | ~1 day; ~8 h of games |
@@ -188,7 +199,7 @@ from BetaTetris's best setting, and in which level band is the difference?
    resamples, as the repo's other intervals), the percentile table, reach 130/230/330, and
    points by band, ours against each BetaTetris setting.
 
-**Compute.** CPU only. Measured 2026-11-19 at 28 jobs (28 games each): `v36` 186.2 s a
+**Compute.** CPU work (this step needs no card). Measured 2026-11-19 at 28 jobs (28 games each): `v36` 186.2 s a
 game, `v39r` 71.9 s, so 2,000 games are ~3.69 h and ~1.43 h - the plan's earlier 173 s and
 238 s are stale. Check the machine's load before starting (section 5).
 
@@ -215,7 +226,10 @@ the README index row; the register's new set and its two uses.
 * One experiment at a time. Each gets `plan.md`, a free look where one helps (no games,
   or a named handful), and `predeclared.md` committed before any game with every bar and
   rule fixed. A stopped experiment is written up with what it measured.
-* CPU games are the lead's to start once `predeclared.md` is committed; GPU jobs, irreversible steps and any change to what "best" means still come to the owner first (working rule above).
+* Games are the lead's to start once `predeclared.md` is committed, on CPU or (from
+  2026-11-19) on a GPU card that is free; irreversible steps, pushes, work expected to take
+  over 7 days and any change to what "best" means come to the owner first (working rule
+  above).
 * Commit on main; push only with the owner's OK. (The chains of 035 and 036 pushed each
   step with `--push`; do not use it without that OK.)
 * Long runs are handed over: `runs/NEXT-AGENT-0NN.md` (what is running, how to check it,
@@ -224,11 +238,14 @@ the README index row; the register's new set and its two uses.
   setting replays stored games input for input.
 
 **Compute.**
-* CPU only. Zero GPU-hours are budgeted. The RTX 3090 (GPU 0) belongs to chess-model and
-  the 3090 Ti (GPU 1) to chess-qwen. Any GPU job needs the owner's OK first.
+* Two GPU cards are shared with other projects: the RTX 3090 (GPU 0) with chess-model and
+  the 3090 Ti (GPU 1) with chess-qwen. GPUs are allowed (owner, 2026-11-19). Check
+  `machine_status` and `projects_status` before taking one; never preempt a run that is
+  already on a card; when a card frees, take it and say which. If both are busy, queue the
+  GPU work behind a watch instead of waiting idle.
 * The training code defaults to `--device cuda:0` (`experiment036.py`, stage command).
-  Always pass `--device cpu`, and time one fit on CPU before a training chain (036's fits
-  took seconds on the GPU).
+  Pass the device explicitly every time, and time one fit on the device a chain will use
+  (036's fits took seconds on the GPU and minutes on CPU).
 * Runs may take up to 28 of the 32 threads for 1-2 days. Other projects share the CPU
   (chess-qwen builds use ~16 processes; hchess serves moves on CPU). Check `uptime` and
   `nvidia-smi` (read-only) before a long run; if the load is already high, use fewer
@@ -358,10 +375,11 @@ says otherwise. Each option runs its cheap offline test first, with the bar fixe
 | 20 Hz record still `v36` after 040 | B, then C |
 | 039's band table shows the gap to the target sits at 29-38 and 040 showed the survival trade is priced | C first (the Tetris share at 29-38 is a value question) |
 | A's V18 stage fails its guards | B |
+| a GPU card is free for a day or more and the value networks are the limit | D |
 
 **A. One more re-teach cycle** (the networks play under a search they were not taught
 with). One network at a time from the top down: V29 on the new games, then V18. 036's
-recipe and targets, `--device cpu`. At most 2 sweeps each. Guards on every probe, a
+recipe and targets, on CPU or a free GPU card. At most 2 sweeps each. Guards on every probe, a
 failing sweep not eligible: games with 40 or more singles at level 18 at most the warm
 start's + 3 of 500; deaths at 230-319 at most the base's + 10; the garbage-board gap (a
 20-hole board against a clean one at line 0) no weaker than the warm start's, checked
@@ -386,8 +404,18 @@ with 036's targets. Bar: on a later round, the one-piece choice agrees with the 
 three-piece search's choice 2 points more often than the present network's. Error alone
 does not count (024). Then speed: the network is ~90% of the search's time, so a passing
 network plays 4 seeds; over 350 s a game it needs SIMD work on the wider layer first
-(CPU; a GPU evaluator is a replan trigger). Then one band taught (V29@20, 036's stage 3
+(a GPU evaluator is allowed since 2026-11-19 and would lift the 350 s ceiling). Then one band taught (V29@20, 036's stage 3
 recipe) against the same recipe with the present network on the same seeds.
+
+**D. GPU expert iteration** (the owner's RL permission, 2026-11-19: RL as a way to teach
+our own search agent, not to replace it). The value networks are taught by our own deeper
+search - search-guided self-play, TD or risk-aware value targets - fitted on a GPU card
+when one is free. Offline bar first, on stored rounds: the new network's one-piece choice
+agrees with the stored three-piece search's at least 2 points more often than the present
+network's, and on the 3,000 fixed boards its choices match `v36`'s V18 at least 86% of the
+time. Then 4 seeds for speed, then one band taught against the same recipe with the present
+network on the same seeds. Hard rule: what comes out is a value for a deep search, never a
+policy that plays on its own.
 
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
@@ -395,7 +423,7 @@ before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust 
 
 ## 7. Replan triggers
 
-When any of these happens, change the plan (or stop the step) and tell the owner afterwards with the reason and what the plan is now. Bring it to them first only if the change is irreversible, needs a GPU, or changes what "best" means:
+When any of these happens, change the plan (or stop the step) and tell the owner afterwards with the reason and what the plan is now. Bring it to them first only if the change is irreversible, is expected to take over 7 days, needs a push, or changes what "best" means:
 
 1. **A target is met** on `comparison` at either format (the format is done; where should
    the effort go?).
@@ -403,8 +431,9 @@ When any of these happens, change the plan (or stop the step) and tell the owner
    be sized without playing games.
 3. **`v36` or `v39r` on `comparison` is more than ~25k from its held-out mean** (the
    held-out set has hosted every record attempt since 012).
-4. **Any step would need a GPU**, or a game setting over 350 s at 20 Hz (600 s at 30 Hz),
-   or a run over 2 days on 28 threads.
+4. **A step would need more GPU time than the cards can spare** (both are other projects';
+   a day or two on a card when it frees is fine), or a game setting over 350 s at 20 Hz
+   (600 s at 30 Hz), or a run over 2 days on 28 threads.
 5. **The gate or a wiring check fails** (stored games do not replay on the current build),
    or `../block-stack` moves to a new commit.
 6. **Two experiments in a row at one format end without a record** (after 037 and 038,
