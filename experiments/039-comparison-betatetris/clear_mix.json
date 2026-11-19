@@ -1448,9 +1448,312 @@
   }
  },
  "ours": {
+  "20hz": {
+   "meta": {
+    "records": "runs/039/v36-comparison.jsonl",
+    "bytes_read": 2591539,
+    "sha256_of_bytes_read": "572268bdc360bfbd76002ff95df8c2ee4f4b61f740da9cbb1d094f819a445899",
+    "rows": 2000,
+    "partial_trailing_line_ignored": false,
+    "distinct_seeds": 2000,
+    "agents": [
+     "v36"
+    ],
+    "tap_hz": [
+     20
+    ],
+    "seeds_file_sha256": [
+     "cdf86c0ab54435a52f73a34ec94577dc678da723f41038115c778c9305fe89a8"
+    ],
+    "versions": [
+     "{\"engine\": {\"commit\": \"4d467820deb842bad3a1310b24fcfe9947f80292\", \"dirty\": false, \"kind\": \"committed\"}, \"fallgorithm\": {\"commit\": \"5a3951c54206294114e602d51d38bb3cf696599b\", \"dirty\": false, \"kind\": \"committed\"}}"
+    ],
+    "tap_check_failed": 0,
+    "rows_failing_checks": 0,
+    "failures": {}
+   },
+   "bands": {
+    "18": {
+     "reach": 1.0,
+     "points": 654020.42,
+     "points_se": 1059.8487768671118,
+     "lines": 131.0435,
+     "lines_se": 0.06980859900648073,
+     "clears": {
+      "single": 11.843,
+      "double": 2.7375,
+      "triple": 0.8245,
+      "tetris": 27.813
+     },
+     "lines_by_type": {
+      "single": 11.843,
+      "double": 5.475,
+      "triple": 2.4735,
+      "tetris": 111.252
+     },
+     "tetris_share_of_clears": 0.6435512980702486,
+     "tetris_share_of_lines": 0.8489699985119445,
+     "points_per_line": 4990.865018104676
+    },
+    "19-28": {
+     "reach": 0.997,
+     "points": 622909.77,
+     "points_se": 1708.5666405956274,
+     "lines": 99.833,
+     "lines_se": 0.18906196792019522,
+     "clears": {
+      "single": 10.989,
+      "double": 2.914,
+      "triple": 0.968,
+      "tetris": 20.028
+     },
+     "lines_by_type": {
+      "single": 10.989,
+      "double": 5.828,
+      "triple": 2.904,
+      "tetris": 80.112
+     },
+     "tetris_share_of_clears": 0.5738846385283245,
+     "tetris_share_of_lines": 0.8024601083809962,
+     "points_per_line": 6239.517694549899
+    },
+    "29-38": {
+     "reach": 0.988,
+     "points": 646124.39,
+     "points_se": 3809.7125982552284,
+     "lines": 93.9315,
+     "lines_se": 0.4434165231263836,
+     "clears": {
+      "single": 21.046,
+      "double": 6.4905,
+      "triple": 1.6055,
+      "tetris": 13.772
+     },
+     "lines_by_type": {
+      "single": 21.046,
+      "double": 12.981,
+      "triple": 4.8165,
+      "tetris": 55.088
+     },
+     "tetris_share_of_clears": 0.3209209115906231,
+     "tetris_share_of_lines": 0.5864699275535896,
+     "points_per_line": 6878.67637586965
+    },
+    "39+": {
+     "reach": 0.831,
+     "points": 5582.21,
+     "points_se": 218.40626388911787,
+     "lines": 2.324,
+     "lines_se": 0.051844536143782614,
+     "clears": {
+      "single": 1.389,
+      "double": 0.344,
+      "triple": 0.041,
+      "tetris": 0.031
+     },
+     "lines_by_type": {
+      "single": 1.389,
+      "double": 0.688,
+      "triple": 0.123,
+      "tetris": 0.124
+     },
+     "tetris_share_of_clears": 0.017174515235457065,
+     "tetris_share_of_lines": 0.05335628227194492,
+     "points_per_line": 2401.9836488812393
+    },
+    "overall": {
+     "reach": 1.0,
+     "points": 1928636.79,
+     "points_se": 4994.471247857053,
+     "lines": 327.132,
+     "lines_se": 0.5962042584206183,
+     "clears": {
+      "single": 45.267,
+      "double": 12.486,
+      "triple": 3.439,
+      "tetris": 61.644
+     },
+     "lines_by_type": {
+      "single": 45.267,
+      "double": 24.972,
+      "triple": 10.317,
+      "tetris": 246.576
+     },
+     "tetris_share_of_clears": 0.5018398515093295,
+     "tetris_share_of_lines": 0.7537507795018524,
+     "points_per_line": 5895.591962877371
+    }
+   },
+   "vs": {
+    "20hz/normal/high": {
+     "18": {
+      "points": 9455.520979804103,
+      "lines": -0.04928144371126564,
+      "clears": {
+       "single": -1.3119690061987601,
+       "double": -0.3640796840631877,
+       "triple": 0.01366216756648675,
+       "tetris": 0.487465106978604
+      },
+      "reach": 0.0,
+      "tetris_share_of_clears": 0.0280131892548402,
+      "tetris_share_of_lines": 0.015193047803046533,
+      "points_per_line": 74.00466987139225,
+      "lines_part": -242.30997648761254,
+      "points_per_line_part": 9697.83095629179
+     },
+     "19-28": {
+      "points": 3595.0929354128893,
+      "lines": 1.064353729254151,
+      "clears": {
+       "single": -0.7276566686662651,
+       "double": 0.15795120975804844,
+       "triple": 0.4778980203959208,
+       "tetris": 0.010603479304137409
+      },
+      "reach": 0.0013991201759647742,
+      "tetris_share_of_clears": 0.001635358791735153,
+      "tetris_share_of_lines": -0.008218068408991308,
+      "points_per_line": -30.83935141906204,
+      "lines_part": 6673.8779056321055,
+      "points_per_line_part": -3078.7849702192207
+     },
+     "29-38": {
+      "points": 36513.90409718058,
+      "lines": 3.3356191761647693,
+      "clears": {
+       "single": -1.0455816836632685,
+       "double": 0.04618886222755414,
+       "triple": 0.4485313937212556,
+       "tetris": 0.7358072385522902
+      },
+      "reach": 0.00519656068786245,
+      "tetris_share_of_clears": 0.015831248156083055,
+      "tetris_share_of_lines": 0.010894409421733586,
+      "points_per_line": 149.77788336297272,
+      "lines_part": 22445.04284607148,
+      "points_per_line_part": 14068.861251109072
+     },
+     "39+": {
+      "points": -769.4116756648673,
+      "lines": -0.8767598480303942,
+      "clears": {
+       "single": -0.8497522495500898,
+       "double": -0.04992121575684866,
+       "triple": 0.0032075584883023422,
+       "tetris": 0.015803039392121576
+      },
+      "reach": 0.08214977004599078,
+      "tetris_share_of_clears": 0.011515964122360497,
+      "tetris_share_of_lines": 0.034364591136816544,
+      "points_per_line": 417.57307850577854,
+      "lines_part": -1739.8515101122969,
+      "points_per_line_part": 970.4398344474292
+     },
+     "overall": {
+      "points": 48795.10633673263,
+      "lines": 3.47393161367728,
+      "clears": {
+       "single": -3.9349596080783797,
+       "double": -0.20986082783443294,
+       "triple": 0.9432991401719657,
+       "tetris": 1.2496788642271497
+      },
+      "reach": 0.0,
+      "tetris_share_of_clears": 0.017863849048043445,
+      "tetris_share_of_lines": 0.007354171045481639,
+      "points_per_line": 87.48190081192479,
+      "lines_part": 20176.977160326263,
+      "points_per_line_part": 28618.12917640658
+     }
+    },
+    "20hz/normal/mid": {
+     "18": {
+      "points": 41697.95249350136,
+      "lines": -0.2828347330533916,
+      "clears": {
+       "single": -3.3243665266946607,
+       "double": -1.683415816836633,
+       "triple": -0.9589433113377324,
+       "tetris": 2.321298340331932
+      },
+      "reach": 0.0,
+      "tetris_share_of_clears": 0.09959403500936892,
+      "tetris_share_of_lines": 0.07253161815251497,
+      "points_per_line": 328.2627399617231,
+      "lines_part": -1318.7458706726975,
+      "points_per_line_part": 43016.698364174066
+     },
+     "19-28": {
+      "points": 9847.642425514874,
+      "lines": 0.45507558488301925,
+      "clears": {
+       "single": -1.8978226354729042,
+       "double": 0.0347758448310338,
+       "triple": 0.3865162967406518,
+       "tetris": 0.2809494101179766
+      },
+      "reach": -0.002600079984003245,
+      "tetris_share_of_clears": 0.026792803772162754,
+      "tetris_share_of_lines": 0.0076336635301041955,
+      "points_per_line": 70.52059401044971,
+      "lines_part": 2807.3599636696395,
+      "points_per_line_part": 7040.282461845226
+     },
+     "29-38": {
+      "points": 25826.849508098443,
+      "lines": 0.144857328534286,
+      "clears": {
+       "single": -2.167557288542291,
+       "double": -0.4633092381523696,
+       "triple": 0.22337642471505692,
+       "tetris": 0.6422259548090388
+      },
+      "reach": -0.002201959608078341,
+      "tetris_share_of_clears": 0.027053626714526047,
+      "tetris_share_of_lines": 0.026485107916340622,
+      "points_per_line": 264.7543628512103,
+      "lines_part": 958.0750739399583,
+      "points_per_line_part": 24868.774434158462
+     },
+     "39+": {
+      "points": -2397.230111977605,
+      "lines": -1.68979724055189,
+      "clears": {
+       "single": -1.4392343531293743,
+       "double": -0.1453021395720856,
+       "triple": -0.0007916416716656632,
+       "tetris": 0.010604079184163166
+      },
+      "reach": -0.0040329934013197954,
+      "tetris_share_of_clears": 0.01113972645306445,
+      "tetris_share_of_lines": 0.03303047148133066,
+      "points_per_line": 413.9808590640721,
+      "lines_part": -3359.321628442508,
+      "points_per_line_part": 962.0915164649035
+     },
+     "overall": {
+      "points": 74975.2143151369,
+      "lines": -1.3726990601879834,
+      "clears": {
+       "single": -8.82898080383923,
+       "double": -2.257251349730053,
+       "triple": -0.3498422315536893,
+       "tetris": 3.2550777844431096
+      },
+      "reach": 0.0,
+      "tetris_share_of_clears": 0.05618071009642145,
+      "tetris_share_of_lines": 0.042784727782038456,
+      "points_per_line": 252.867274347911,
+      "lines_part": -7745.762876843921,
+      "points_per_line_part": 82720.97719198083
+     }
+    }
+   }
+  },
   "30hz": {
    "meta": {
-    "records": "/home/harmon-chew/projects/code/fallgorithm/runs/039/v39r-comparison.jsonl",
+    "records": "runs/039/v39r-comparison.jsonl",
     "bytes_read": 2598707,
     "sha256_of_bytes_read": "c84d3d82d2caebfd371379b15c9eb5383b6fc232df4bd04397a287c375654fa3",
     "rows": 2000,
@@ -1747,309 +2050,6 @@
       "points_per_line": -7.8353346583153325,
       "lines_part": -24654.01624876878,
       "points_per_line_part": -3176.5191061602895
-     }
-    }
-   }
-  },
-  "20hz": {
-   "meta": {
-    "records": "/home/harmon-chew/projects/code/fallgorithm/runs/039/v36-comparison.jsonl",
-    "bytes_read": 104929,
-    "sha256_of_bytes_read": "53af61ba2d9358c503315ca660423d3cd16b44a7f5c90a0bdd2e5d8a14ddfabf",
-    "rows": 81,
-    "partial_trailing_line_ignored": false,
-    "distinct_seeds": 81,
-    "agents": [
-     "v36"
-    ],
-    "tap_hz": [
-     20
-    ],
-    "seeds_file_sha256": [
-     "cdf86c0ab54435a52f73a34ec94577dc678da723f41038115c778c9305fe89a8"
-    ],
-    "versions": [
-     "{\"engine\": {\"commit\": \"4d467820deb842bad3a1310b24fcfe9947f80292\", \"dirty\": false, \"kind\": \"committed\"}, \"fallgorithm\": {\"commit\": \"5a3951c54206294114e602d51d38bb3cf696599b\", \"dirty\": false, \"kind\": \"committed\"}}"
-    ],
-    "tap_check_failed": 0,
-    "rows_failing_checks": 0,
-    "failures": {}
-   },
-   "bands": {
-    "18": {
-     "reach": 1.0,
-     "points": 655237.0370370371,
-     "points_se": 5806.266709352678,
-     "lines": 131.30864197530863,
-     "lines_se": 0.13221985911595346,
-     "clears": {
-      "single": 12.469135802469136,
-      "double": 2.691358024691358,
-      "triple": 0.6172839506172839,
-      "tetris": 27.901234567901234
-     },
-     "lines_by_type": {
-      "single": 12.469135802469136,
-      "double": 5.382716049382716,
-      "triple": 1.8518518518518516,
-      "tetris": 111.60493827160494
-     },
-     "tetris_share_of_clears": 0.6387789711701526,
-     "tetris_share_of_lines": 0.849943587814968,
-     "points_per_line": 4990.052651372697
-    },
-    "19-28": {
-     "reach": 1.0,
-     "points": 612614.3209876543,
-     "points_se": 11534.976147366626,
-     "lines": 98.35802469135803,
-     "lines_se": 1.582534753970112,
-     "clears": {
-      "single": 10.987654320987655,
-      "double": 2.814814814814815,
-      "triple": 1.0246913580246915,
-      "tetris": 19.666666666666668
-     },
-     "lines_by_type": {
-      "single": 10.987654320987655,
-      "double": 5.62962962962963,
-      "triple": 3.0740740740740744,
-      "tetris": 78.66666666666667
-     },
-     "tetris_share_of_clears": 0.5701503221188261,
-     "tetris_share_of_lines": 0.799799171582779,
-     "points_per_line": 6228.412200326346
-    },
-    "29-38": {
-     "reach": 0.9753086419753086,
-     "points": 648649.3827160494,
-     "points_se": 19670.00680388774,
-     "lines": 93.18518518518519,
-     "lines_se": 2.3500795305107554,
-     "clears": {
-      "single": 20.45679012345679,
-      "double": 6.432098765432099,
-      "triple": 1.4197530864197532,
-      "tetris": 13.901234567901234
-     },
-     "lines_by_type": {
-      "single": 20.45679012345679,
-      "double": 12.864197530864198,
-      "triple": 4.2592592592592595,
-      "tetris": 55.60493827160494
-     },
-     "tetris_share_of_clears": 0.3293360631763673,
-     "tetris_share_of_lines": 0.5967143614202437,
-     "points_per_line": 6960.863804981453
-    },
-    "39+": {
-     "reach": 0.7901234567901234,
-     "points": 3358.0246913580245,
-     "points_se": 405.9847964279584,
-     "lines": 1.876543209876543,
-     "lines_se": 0.214722557171927,
-     "clears": {
-      "single": 1.1728395061728396,
-      "double": 0.3333333333333333,
-      "triple": 0.012345679012345678,
-      "tetris": 0.0
-     },
-     "lines_by_type": {
-      "single": 1.1728395061728396,
-      "double": 0.6666666666666666,
-      "triple": 0.037037037037037035,
-      "tetris": 0.0
-     },
-     "tetris_share_of_clears": 0.0,
-     "tetris_share_of_lines": 0.0,
-     "points_per_line": 1789.4736842105262
-    },
-    "overall": {
-     "reach": 1.0,
-     "points": 1919858.7654320989,
-     "points_se": 29594.21665921073,
-     "lines": 324.7283950617284,
-     "lines_se": 3.6897427201986526,
-     "clears": {
-      "single": 45.08641975308642,
-      "double": 12.271604938271604,
-      "triple": 3.074074074074074,
-      "tetris": 61.46913580246913
-     },
-     "lines_by_type": {
-      "single": 45.08641975308642,
-      "double": 24.54320987654321,
-      "triple": 9.222222222222221,
-      "tetris": 245.87654320987653
-     },
-     "tetris_share_of_clears": 0.50425359530079,
-     "tetris_share_of_lines": 0.7571759875299395,
-     "points_per_line": 5912.198608523743
-    }
-   },
-   "vs": {
-    "20hz/normal/high": {
-     "18": {
-      "points": 10672.138016841142,
-      "lines": 0.21586053159737162,
-      "clears": {
-       "single": -0.685833203729624,
-       "double": -0.41022165937182953,
-       "triple": -0.19355388181622935,
-       "tetris": 0.5756996748798393
-      },
-      "reach": 0.0,
-      "tetris_share_of_clears": 0.023240862354744207,
-      "tetris_share_of_lines": 0.016166637106070025,
-      "points_per_line": 73.19230313941353,
-      "lines_part": 1061.3560885596744,
-      "points_per_line_part": 9610.781928281509
-     },
-     "19-28": {
-      "points": -6700.3560769328615,
-      "lines": -0.41062157938782207,
-      "clears": {
-       "single": -0.7290023476786107,
-       "double": 0.058766024572863174,
-       "triple": 0.5345893784206123,
-       "tetris": -0.35072985402919343
-      },
-      "reach": 0.004399120175964777,
-      "tetris_share_of_clears": -0.002098957617763242,
-      "tetris_share_of_lines": -0.010879005207208525,
-      "points_per_line": -41.94484564261529,
-      "lines_part": -2574.7439135413333,
-      "points_per_line_part": -4125.612163391556
-     },
-     "29-38": {
-      "points": 39038.89681323001,
-      "lines": 2.58930436134996,
-      "clears": {
-       "single": -1.6347915602064766,
-       "double": -0.012212372340346889,
-       "triple": 0.26278448014100886,
-       "tetris": 0.8650418064535241
-      },
-      "reach": -0.007494797336828896,
-      "tetris_share_of_clears": 0.024246399741827296,
-      "tetris_share_of_lines": 0.021138843288387665,
-      "points_per_line": 231.9653124747756,
-      "lines_part": 17423.16621372871,
-      "points_per_line_part": 21615.730599501312
-     },
-     "39+": {
-      "points": -2993.596984306843,
-      "lines": -1.324216638153851,
-      "clears": {
-       "single": -1.0659127433772502,
-       "double": -0.060587882423515316,
-       "triple": -0.02544676249935198,
-       "tetris": -0.015196960607878424
-      },
-      "reach": 0.04127322683611423,
-      "tetris_share_of_clears": -0.005658551113096568,
-      "tetris_share_of_lines": -0.01899169113512838,
-      "points_per_line": -194.93688616493455,
-      "lines_part": -2627.7894942195585,
-      "points_per_line_part": -365.8074900872846
-     },
-     "overall": {
-      "points": 40017.08176883147,
-      "lines": 1.0703266754056813,
-      "clears": {
-       "single": -4.115539854991965,
-       "double": -0.4242558895628292,
-       "triple": 0.5783732142460396,
-       "tetris": 1.074814666696284
-      },
-      "reach": 0.0,
-      "tetris_share_of_clears": 0.020277592839503866,
-      "tetris_share_of_lines": 0.01077937907356874,
-      "points_per_line": 104.08854645829706,
-      "lines_part": 6216.575133120794,
-      "points_per_line_part": 33800.50663571096
-     }
-    },
-    "20hz/normal/mid": {
-     "18": {
-      "points": 42914.5695305384,
-      "lines": -0.017692757744754317,
-      "clears": {
-       "single": -2.6982307242255246,
-       "double": -1.729557792145275,
-       "triple": -1.1661593607204486,
-       "tetris": 2.4095329082331673
-      },
-      "reach": 0.0,
-      "tetris_share_of_clears": 0.09482170810927293,
-      "tetris_share_of_lines": 0.07350520745553846,
-      "points_per_line": 327.4503732297444,
-      "lines_part": -82.49429256732286,
-      "points_per_line_part": 42997.063823105695
-     },
-     "19-28": {
-      "points": -447.80658683087677,
-      "lines": -1.0198997237589538,
-      "clears": {
-       "single": -1.8991683144852498,
-       "double": -0.06440934035415147,
-       "triple": 0.4432076547653433,
-       "tetris": -0.08038392321535426
-      },
-      "reach": 0.00039992001599675753,
-      "tetris_share_of_clears": 0.02305848736266436,
-      "tetris_share_of_lines": 0.004972726731886978,
-      "points_per_line": 59.41509978689646,
-      "lines_part": -6291.7584387099705,
-      "points_per_line_part": 5843.951851879063
-     },
-     "29-38": {
-      "points": 28351.84222414787,
-      "lines": -0.6014574862805233,
-      "clears": {
-       "single": -2.756767165085499,
-       "double": -0.5217104727202706,
-       "triple": 0.03762951113481017,
-       "tetris": 0.7714605227102727
-      },
-      "reach": -0.014893317632769687,
-      "tetris_share_of_clears": 0.03546877830027029,
-      "tetris_share_of_lines": 0.0367295417829947,
-      "points_per_line": 346.9417919630132,
-      "lines_part": -3977.9929084054893,
-      "points_per_line_part": 32329.83513255338
-     },
-     "39+": {
-      "points": -4621.41542061958,
-      "lines": -2.1372540306753467,
-      "clears": {
-       "single": -1.6553948469565347,
-       "double": -0.15596880623875226,
-       "triple": -0.029445962659319987,
-       "tetris": -0.020395920815836834
-      },
-      "reach": -0.04490953661119634,
-      "tetris_share_of_clears": -0.006034788782392616,
-      "tetris_share_of_lines": -0.020325810790614258,
-      "points_per_line": -198.529105606641,
-      "lines_part": -4248.866975530575,
-      "points_per_line_part": -372.5484450890053
-     },
-     "overall": {
-      "points": 66197.18974723574,
-      "lines": -3.776303998459582,
-      "clears": {
-       "single": -9.009561050752815,
-       "double": -2.4716464114584493,
-       "triple": -0.7147681574796154,
-       "tetris": 3.080213586912244
-      },
-      "reach": 0.0,
-      "tetris_share_of_clears": 0.05859445388788187,
-      "tetris_share_of_lines": 0.04620993581012556,
-      "points_per_line": 269.4739199942833,
-      "lines_part": -21308.6438035004,
-      "points_per_line_part": 87505.83355073622
      }
     }
    }

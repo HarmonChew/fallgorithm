@@ -63,8 +63,8 @@ plan's proposal; the owner asked for a clear margin and has not yet confirmed th
 
 | format | agent | held-out mean (012's 1,000 seeds) | against BetaTetris's best | source |
 |---|---|---|---|---|
-| 20 Hz / 300 ms | `v36` | 1,915,044 | +35k (not yet like for like) | [036 notes](experiments/036-20hz-full-reteach/notes.md) |
-| 30 Hz / 300 ms | `v39r` | 2,409,955 | -52k (not yet like for like) | [031 row](experiments/README.md) |
+| 20 Hz / 300 ms | `v36` | 1,915,044 | +35k held-out; **+48,795 like for like** (039) | [036 notes](experiments/036-20hz-full-reteach/notes.md) |
+| 30 Hz / 300 ms | `v39r` | 2,409,955 | -52k held-out; **-61,036 like for like** (039) | [031 row](experiments/README.md) |
 
 `v36` = three value networks by line band (`036/stage2/value_sweep2.bin` below 230 lines,
 `036/stage3/value_sweep1.bin` at 230-319, 031b's V39' from 320) under 035's search: commit
@@ -82,8 +82,12 @@ From the stored held-out games (`experiments/036-20hz-full-reteach/games/heldout
 | `v39r`, 30 Hz | 2,409,955 | 306,627 | 1,228,580 | 1,916,720 | 2,038,780 | 2,472,360 | 2,711,840 | 2,866,640 | 406.0 | 99.1% | 96.7% |
 | BetaTetris Normal/high, 30 Hz | 2,462,239 | 343,692 | 1,173,840 | 1,897,580 | 2,083,880 | 2,533,200 | 2,796,900 | 2,977,080 | 401.7 | 98.94% | 94.48% |
 
-These are different seeds and a different randomiser implementation, and the two formats
-have not been audited against each other. Step 1 does that.
+These are different seeds and a different randomiser implementation. Step 1 (039) has
+now measured both like for like on 2,000 `comparison` games each: `v36` 1,928,637
+(+48,795, 95% +36,860..+60,725) and `v39r` 2,401,203 (-61,036, 95% -78,181..-44,016)
+([039 notes](experiments/039-comparison-betatetris/notes.md), section 9; the audit found
+no rule difference worth ~20k, and left the randomiser unsized - section 8 and
+trigger 2).
 
 ### Where `v36`'s points are (036 notes, "Room left"; ROADMAP-after-037 section 1)
 
@@ -145,18 +149,34 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 |---|---|---|---|---|
 | 0 | housekeeping | - | docs | 1 hour |
 | 1 | 039 like-for-like comparison | how far are `v36` and `v39r` from BetaTetris, measured properly, and in which band? | audit + one evaluation | ~1 day; ~8 h of games |
-| 2 | 040 search at 230-319 (20 Hz) | can more search win back the 230-319 deaths without losing Tetrises? | free look, then probe | ~1.5 days code, ~0.5 day games |
-| 3 | 041 035's search at 30 Hz | does the deeper search lift `v39r` as it lifted `v29r20`? | probe, then record attempt | ~1 day code, ~1-1.5 days games |
+| 2 | 041 035's search at 30 Hz | does the deeper search lift `v39r` as it lifted `v29r20`? | probe, then record attempt | ~1 day code, ~1-1.5 days games |
+| 3 | 040 search at 230-319 (20 Hz) | can more search win back the 230-319 deaths without losing Tetrises? | free look, then probe | ~1.5 days code, ~0.5 day games |
 | 4 | 042 chosen by 039-041 (section 6) | - | - | - |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
 
 Why this order. The comparison first because every later choice depends on the true gap
-and on which band holds it, and it is cheap. 040 next because it is the cheapest probe at
-the owner's main format and its base games already exist. 041 third because it is the
-largest sure gain available (the same change was worth +145k at 20 Hz) at the format where
-we are behind.
+and on which band holds it, and it is cheap. **039 changed the rest (lead, 2026-11-19,
+after the comparison ran): 041 is now second and 040 third; the experiment numbers stay
+with their content, so section 6 is in run order and its headings carry the numbers.** A
+band here and in 039 is set by the level at a piece's spawn: 18 = lines 0-129, 19-28 =
+130-229, 29-38 = 230-329, 39+ = 330+. At 20 Hz `v36` is +48,795 (+36,860, +60,725) ahead
+of BetaTetris's best setting and leads in bands 18, 19-28 and 29-38 - no 20 Hz band is
+behind by more than 769 - so the 51,205 points 20 Hz still needs must be won inside bands
+we already lead, not from a 230-319 survival fix. At 30 Hz `v39r` is 61,036 behind: bands
+18 and 19-28 lose 35,208 and 62,453, the two later bands give back 36,625, and the net
+loss is points a line in the two early bands (tetris share of lines 78.9% / 72.2% against
+their 84.5% / 82.4%, on identical lines). Our own 20 Hz agent holds 84.9% / 80.2%, level
+with them, under 035's deeper search. Caveat from the 039 docs review: the two records
+share only the 320+ network (031's value_sweep5) - `v36`'s below-230 and 230-319 networks
+are 036's stage2 and stage3, `v39r`'s are 023's value_sweep15 and 030's V29 - so the
+clear-mix difference is consistent with the search and may be partly the networks; 041's
+`v18` arm is the test that separates them. Porting 035's search is still the surest large
+gain the comparison points at, and the only next step aimed at the format where we trail.
+040's 230-319 question stays open - the deaths are real - but it is a survival trade 037
+and 038 already found expensive, the comparison puts no target-sized gap in that band at
+20 Hz, and at 30 Hz that band is one we already lead.
 
 ### Step 0 - housekeeping (no games)
 
@@ -273,7 +293,55 @@ the README index row; the register's new set and its two uses.
 
 ## 6. Steps 2 to 4
 
-### Step 2 - Experiment 040: wider and selective search at 230-319 (20 Hz, networks frozen)
+### Step 2 - Experiment 041: 035's search at 30 Hz
+
+Base: `v39r` (2,409,955). Its search is 027's: deep commit and second unknown piece from
+level 29 only, no third unknown piece.
+
+**Question.** Does `v39r` score more at 30 Hz with the deeper commit and second unknown
+piece from level 18 and a third unknown piece from 29, networks unchanged?
+
+**Intermediate metric from 039 (measured on the 20 Hz agent, whose below-230 and
+230-319 networks differ from `v39r`'s; only the 320+ network is shared).** Tetris share of
+lines and points a line at bands 18 and 19-28: 78.9% -> toward 84.9% and 4,704 -> toward
+4,991 at band 18; 72.2% -> toward 80.2% and 5,734 -> toward 6,240 at 19-28. Raising the
+30 Hz mix to the 20 Hz agent's on the same lines is worth at most about +88k by arithmetic
+on 039's rows - an upper bound on the search alone, because that agent's networks are not
+`v39r`'s. Report those four numbers for every arm beside the score; `v18`'s numbers are
+the test of how much of the mix is the network.
+
+**Method.** 035's, at 30 Hz. No new native code is expected (the options exist since ABI
+29); the code is a small experiment module, its tests and the wiring check.
+* Base games: `v39r` on probe A at 30 Hz (new; 500 games).
+* Arms on probe A, paired against the base: `c18_d18` (commit and second unknown piece
+  from 18), `d3` (third unknown piece from 29), and `v18`: `c18_d18` with 032's V18
+  (032's `value_sweep9.bin`) below 230 lines in place of the present network. (032's V18
+  lost at 30 Hz by handing over taller boards, +13.3k on screening; under the deeper
+  search at 20 Hz the same network was worth +75.3k on 036's probe A. This arm asks
+  whether that holds at 30 Hz, for no training.)
+* Combined setting (every gaining arm) on probe B, once.
+* Record attempt as 035b: gate, development, held-out against `v39r`'s stored games; then
+  the new record on `comparison` at 30 Hz.
+
+**Rules.** An arm gains at +15k or more with its interval above 0 (035's rule). Time each
+arm on 4 seeds first; a setting over 600 s a game needs the owner's OK before a record
+attempt (it would take over a day).
+
+**Compute.** CPU. Seconds a game at 30 Hz on the float32 network are not measured yet:
+measure on 4 seeds, then write the budget into `predeclared.md`. Estimate from 20 Hz
+(base 173 s before the float32 network, 173 s for the full search after it): ~1 h an arm
+on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
+
+**What each result leads to.**
+
+| result | next |
+|---|---|
+| a new 30 Hz record that meets the target on `comparison` | 30 Hz is done; tell the owner; all effort to 20 Hz |
+| a new record short of the target | 042 option A at 30 Hz (the networks were not taught under this search), if 20 Hz is done or stuck; else by the owner's priority |
+| `v18` gains on top of `c18_d18` | it joins the combined setting; it also says 30 Hz re-teaching below 230 can start from 032's V18 |
+| under +15k for every arm | the search port does not transfer; replan trigger (30 Hz then needs teaching or a new idea, and the owner should choose how much to spend there) |
+
+### Step 3 - Experiment 040: wider and selective search at 230-319 (20 Hz, networks frozen)
 
 Base: `v36`. This is ROADMAP-after-037's section 4 with one gate added.
 
@@ -319,50 +387,11 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 | result | meaning | next |
 |---|---|---|
-| an arm gains and holds on held-out | a new 20 Hz record from search alone | play it on `comparison`; if the target is met 20 Hz is done; else 042 option A; step 3 goes ahead either way |
+| an arm gains and holds on held-out | a new 20 Hz record from search alone | play it on `comparison`; if the target is met 20 Hz is done; else 042 option A |
 | deaths fall but the total does not | the trade is priced: survival bought costs as many Tetrises | stop working on survival at 230-319; the room at 29-38 is the Tetris share; 042 option B or C |
 | `safe` gains as much as `d4x` | the gain is knowing the exact reach, not depth | keep `safe` (cheaper); note it for training targets |
 | `d3e` gains | depth below 29 is not exhausted | 042 option A with it in the search |
 | nothing gains | search is exhausted at this band with these networks | 042 option B, then C |
-
-### Step 3 - Experiment 041: 035's search at 30 Hz
-
-Base: `v39r` (2,409,955). Its search is 027's: deep commit and second unknown piece from
-level 29 only, no third unknown piece.
-
-**Question.** Does `v39r` score more at 30 Hz with the deeper commit and second unknown
-piece from level 18 and a third unknown piece from 29, networks unchanged?
-
-**Method.** 035's, at 30 Hz. No new native code is expected (the options exist since ABI
-29); the code is a small experiment module, its tests and the wiring check.
-* Base games: `v39r` on probe A at 30 Hz (new; 500 games).
-* Arms on probe A, paired against the base: `c18_d18` (commit and second unknown piece
-  from 18), `d3` (third unknown piece from 29), and `v18`: `c18_d18` with 032's V18
-  (032's `value_sweep9.bin`) below 230 lines in place of the present network. (032's V18
-  lost at 30 Hz by handing over taller boards, +13.3k on screening; under the deeper
-  search at 20 Hz the same network was worth +75.3k on 036's probe A. This arm asks
-  whether that holds at 30 Hz, for no training.)
-* Combined setting (every gaining arm) on probe B, once.
-* Record attempt as 035b: gate, development, held-out against `v39r`'s stored games; then
-  the new record on `comparison` at 30 Hz.
-
-**Rules.** An arm gains at +15k or more with its interval above 0 (035's rule). Time each
-arm on 4 seeds first; a setting over 600 s a game needs the owner's OK before a record
-attempt (it would take over a day).
-
-**Compute.** CPU. Seconds a game at 30 Hz on the float32 network are not measured yet:
-measure on 4 seeds, then write the budget into `predeclared.md`. Estimate from 20 Hz
-(base 173 s before the float32 network, 173 s for the full search after it): ~1 h an arm
-on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
-
-**What each result leads to.**
-
-| result | next |
-|---|---|
-| a new 30 Hz record that meets the target on `comparison` | 30 Hz is done; tell the owner; all effort to 20 Hz |
-| a new record short of the target | 042 option A at 30 Hz (the networks were not taught under this search), if 20 Hz is done or stuck; else by the owner's priority |
-| `v18` gains on top of `c18_d18` | it joins the combined setting; it also says 30 Hz re-teaching below 230 can start from 032's V18 |
-| under +15k for every arm | the search port does not transfer; replan trigger (30 Hz then needs teaching or a new idea, and the owner should choose how much to spend there) |
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
@@ -437,8 +466,8 @@ When any of these happens, change the plan (or stop the step) and tell the owner
 5. **The gate or a wiring check fails** (stored games do not replay on the current build),
    or `../block-stack` moves to a new commit.
 6. **Two experiments in a row at one format end without a record** (after 037 and 038,
-   040 failing at 20 Hz counts: propose whether 20 Hz effort goes to B/C or waits behind
-   30 Hz).
+   040 failing at 20 Hz counts: decide whether 20 Hz effort goes to B/C or waits behind
+   30 Hz, and say why).
 7. **A re-teach sweep collapses** (a probe 100k or more below its warm start) or a guard
    fails on the first sweep.
 8. **041's arms all gain under +15k** at 30 Hz.

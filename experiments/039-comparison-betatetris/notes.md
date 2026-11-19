@@ -1,4 +1,4 @@
-# Experiment 039 - notes: like-for-like comparison with BetaTetris (parts 0-4 of PLAN.md section 4; the `comparison` set was not drawn)
+# Experiment 039 - notes: like-for-like comparison with BetaTetris (PLAN.md section 4; the `comparison` set was drawn at 6ac7b02 and used once per record agent per format - section 9)
 
 Work of 2026-11-19, CPU only. No new seed was played: the only games are replays of stored
 held-out record games (the gate and the 4-seed timing). `plan.md` and `predeclared.md` are
@@ -402,7 +402,7 @@ their points/line) and a points-per-line part (our lines x points/line diff):
 | Normal/mid | 39+ | +20,897 | -3.28 | +4.2 pp | +493 | -17,063 | +37,960 |
 | Normal/mid | overall | -27,831 | -4.16 | -0.9 pp | -8 | -24,654 | -3,177 |
 
-### 20 Hz (v36 partial: 81 games)
+### 20 Hz (an 81-game partial read at the time; the full 2,000 rows are section 9)
 
 | who | band | reach | points | lines | singles | doubles | triples | tetrises | T/lines | points/line |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -448,3 +448,100 @@ of games against 94.48%) and half points per line. Normal/mid's early bands show
 direction at about half the size. At 20 Hz the first 81 v36 games show no early-band
 points-per-line deficit (85.0% / 80.0% tetris share of lines at 18 / 19-28 against
 Normal/high's 83.4% / 81.1%), but 81 games are too few to say more; the full run decides.
+
+## 9. The like-for-like comparison (`comparison`, 2,000 games each)
+
+**What was played.** `v36` at 20 Hz and `v39r` at 30 Hz, 2,000 games each on the
+`comparison` set (`experiments/register/comparison-seeds.json`, sha256 `cdf86c0a...`),
+28 jobs, both detached and logged in `runs/039/` (v39r 2026-11-19 13:19, 82 min; v36
+14:45, 3.65 h). Both row sets gated by `gate_comparison.py` (this directory) on the
+committed seeds sha, a clean committed fallgorithm and engine, the format's tap interval
+with `tap_check.passed`, and clears and band_clears each weighting back to `lines`:
+**0 of 2,000 rows rejected in either set**. The runs record different fallgorithm commits
+(`v36` 5a3951c, `v39r` 1af49b9) because main moved between them; engine 4d46782 and
+library sha 67d501e3 are the same in both.
+
+| format | agent | mean | sd | BetaTetris best | difference | 95% interval |
+|---|---|---|---|---|---|---|
+| 20 Hz / 300 ms | `v36` | 1,928,637 | 223,360 | 1,879,842 | **+48,795** | +36,860 .. +60,725 |
+| 30 Hz / 300 ms | `v39r` | 2,401,203 | 329,110 | 2,462,239 | **-61,036** | -78,181 .. -44,016 |
+
+Against every setting (difference of means, 95% hybrid bootstrap; theirs = mean plus or
+minus an SE normal draw, ours = resampled rows):
+
+| setting | 20 Hz | 30 Hz |
+|---|---|---|
+| normal / high | +48,795 (+36,860, +60,725) | -61,036 (-78,181, -44,016) |
+| normal / mid | +74,975 (+63,724, +86,264) | -27,831 (-44,126, -11,797) |
+| normal / low | +118,245 (+107,364, +129,211) | +306,211 (+291,399, +320,704) |
+| aggro / low | +214,530 | +177,082 |
+| aggro / mid | +504,115 | +515,423 |
+| aggro / high | +1,149,569 | +1,443,080 |
+
+**Distance to the bar** (section 1: mean +100,000, lower end above +50,000). At 20 Hz the
+target mean is 1,979,842, so **51,205 points are still needed**; at 30 Hz the target is
+2,562,239, so **161,036 are still needed**. Only the 20 Hz one has its lower end within
+reach of the 50k floor: +48,795 (+36,860, +60,725) is 13k short on the lower end too.
+
+**Bands** (set by the level at a piece's spawn: 18 = lines 0-129, 19-28 = 130-229,
+29-38 = 230-329, 39+ = 330+; points are the mean score won inside each band):
+
+| band | ours 20 Hz | theirs 20 Hz | diff | ours 30 Hz | theirs 30 Hz | diff |
+|---|---|---|---|---|---|---|
+| 18 | 654,020 | 644,565 | +9,456 | 616,799 | 652,008 | -35,208 |
+| 19-28 | 622,910 | 619,315 | +3,595 | 569,116 | 631,569 | -62,453 |
+| 29-38 | 646,124 | 609,610 | +36,514 | 776,695 | 772,235 | +4,460 |
+| 39+ | 5,582 | 6,352 | -769 | 438,592 | 406,427 | +32,165 |
+| total | 1,928,637 | 1,879,842 | +48,795 | 2,401,203 | 2,462,239 | -61,036 |
+
+Lines and clear mix in the two bands that carry the 30 Hz loss (`clear_mix.json`, section 8):
+
+| | lines | points a line | tetris share of lines |
+|---|---|---|---|
+| ours 20 Hz, band 18 | 131.04 | 4,991 | 84.9% |
+| theirs 20 Hz, band 18 | 131.09 | 4,917 | 83.4% |
+| ours 30 Hz, band 18 | 131.13 | 4,704 | 78.9% |
+| theirs 30 Hz, band 18 | 131.19 | 4,970 | 84.5% |
+| ours 20 Hz, band 19-28 | 99.83 | 6,240 | 80.2% |
+| theirs 20 Hz, band 19-28 | 98.77 | 6,270 | 81.1% |
+| ours 30 Hz, band 19-28 | 99.25 | 5,734 | 72.2% |
+| theirs 30 Hz, band 19-28 | 99.37 | 6,356 | 82.4% |
+
+**What it says.**
+
+1. **At 20 Hz we are ahead of BetaTetris's best setting, not behind** - +48,795 with the
+   whole interval above +36k. We lead in bands 18, 19-28 and 29-38; the only band behind
+   is 39+, by 769 points on 0.9 fewer lines. No 20 Hz band is behind by more than that,
+   so the 51,205 still needed cannot come from closing a deficit: it has to be won inside
+   bands we already lead - more lines, or a better clear mix, everywhere.
+2. **At 30 Hz the two early bands carry the loss, and it is clear quality, not lines.**
+   They lose 97,661 (-35,208 and -62,453) and the two later bands give back 36,625
+   (+4,460, +32,165), for the net -61,036: the loss is not only early, but early is where
+   it is made. Lines are identical (131.13 against 131.19, 99.25 against 99.37); the difference is 266
+   and 621 points a line. That reproduces the band-deficit worker's finding (7f4bede).
+3. **Our own 20 Hz agent already plays their clear mix; our 30 Hz agent does not.** The
+   two records do **not** share all three value networks, only the 320+ one: `v36`'s
+   below-230 and 230-319 networks are 036's `stage2/value_sweep2` and
+   `stage3/value_sweep1` (036's `decision.json`); `v39r`'s are 023's `value_sweep15`
+   (frozen since 030) and 030's V29. Under 035's deeper search at 20 Hz the tetris share
+   of lines is 84.9% / 80.2% at bands 18 and 19-28, level with their 83.4% / 81.1%; under
+   027's shallower search at 30 Hz it is 78.9% / 72.2% against their 84.5% / 82.4%. That
+   is consistent with the search `v39r` runs - 035's search has never been played at
+   30 Hz - but the early and mid networks differ too, so it does not prove the search is
+   the cause. 041's `v18` arm is the test.
+4. **What closing that would be worth - an upper bound.** If the 30 Hz agent's points a line at band 18
+   rose to our own 20 Hz agent's (4,704 -> 4,991 over 131 lines) that is about +37k; at
+   19-28 (5,734 -> 6,240 over 99 lines) about +50k: ~+88k of the 161,036 still needed,
+   before any gain in lines. Arithmetic on the measured rows, not a forecast, and an
+   upper bound on the search alone: the two agents' early and mid networks differ.
+5. **Consistency with the record sets.** `v36`'s 1,928,637 is 13,593 above its 1,915,044
+   on 012's held-out seeds, and `v39r`'s 2,401,203 is 8,752 below its 2,409,955 - both
+   inside the ~25k PLAN.md section 4 allows the two standard errors. No sign that the
+   fresh states shift the measurement; the randomiser stays unsized (section 1: only
+   playing both randomisers would size it), so a shift from it cannot be ruled out here.
+
+**What it changed in the plan.** Steps 2 and 3 are swapped: 041 (035's search at 30 Hz)
+runs next and 040 (search at 230-319 at 20 Hz) after it, because the band table puts the
+30 Hz gap in points a line in the bands whose clear mix our 20 Hz agent already matches
+(consistent with the search, though its networks differ too; 041's arms and its `v18`
+control measure which), while no 20 Hz band shows a target-sized gap. Written into PLAN.md section 3 with the reason.
