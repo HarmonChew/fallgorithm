@@ -71,6 +71,8 @@ appears.
 3. `v36`'s mean on `comparison` is within its interval of 1,915,044. The two standard errors
    add to ~9k; a gap over ~25k means the set measures something different from 012's
    held-out and is reported as such before any comparison is quoted.
+4. `v39r`'s mean is within its interval of its 30 Hz held-out figure (2,410k, the register's
+   record for it); the same ~25k rule applies. 3 and 4 are PLAN.md section 7's trigger 3.
 
 ## Not a bar
 

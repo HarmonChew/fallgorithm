@@ -19,13 +19,14 @@ best setting, and in which level band is the difference?
 | training overlap | of the 7,744 candidates, 4,637 were fitted by both `v36` and `v39r`, 3,107 by neither | `training_overlap.json` |
 | clean pool | 2,406 of the 3,107 were also never checked, never developed on and not in 012's held-out | `unseen_pool.json` |
 | gate | 56 of 56 stored held-out games (the first 28 of each agent) replay input for input at 28 jobs | `wiring_check.json` |
-| timing | at 28 jobs a game: `v36` 186.2 s, `v39r` 71.9 s (means of 28 games) | `timing.json` |
+| timing | at 28 jobs a game: `v36` 186.2 s, `v39r` 71.9 s (means of 28 games); at 4 jobs 97.6 s and 41.5 s | `wiring_check.json`, `timing.json` |
 
 ## The comparison set
 
 PLAN.md section 4 asked for 2,000 fresh states "from the 7,944 no list uses". That premise
-was wrong: under the register's rule only 3 start states are free, and every one of the
-7,944 is in an 008-024 list. Replan trigger 9; the owner decided on 2026-11-19: take the
+was wrong: the 7,944 are free only of the handful of lists 037's rule names, and under the
+register's own rule (no seed in any `experiments/*/seeds*.json` has that start state) only 3
+start states are free. Replan trigger 9; the owner decided on 2026-11-19: take the
 2,000 from the 2,406 clean states, with the reuse written down.
 
 `draw_comparison.py` draws it, outcome-blind, before any game: all 2,406 clean states; one

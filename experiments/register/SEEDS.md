@@ -22,9 +22,12 @@ representative seed per state (the smallest), ordered by
 `SHA256("fallgorithm-register/comparison/v1/<seed>")`, first 2,000, 406 left over
 (`../039-comparison-betatetris/draw_comparison.py`; sha256 `cdf86c0a...`). No probe
 exclusion is made: every seed list in 035's and 036's `seeds.json` is disjoint from the
-2,406 states (14,200-15,199 are positions in 029's list, not seed values). Every state in
-the set is in an 008-024 list, so it is fresh for these agents but not fresh in this
-register's sense.
+2,406 states (14,200-15,199 are positions in 029's list, not seed values). Not fresh in
+this register's sense: 1,123 of the 2,000 are also named by an 008-024 seed list, so those
+states were played in those older experiments, and the other 877 are named by no seed list
+at all. What matters for 039 is that `v36` and `v39r` saw none of them. The register's
+`used_seeds()` globs `experiments/*/seeds*.json`, so a set filed as
+`comparison-seeds.json` is not counted by it as used; the table row above is the record.
 
 ## Sets and their uses
 
