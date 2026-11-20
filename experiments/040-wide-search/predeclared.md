@@ -22,8 +22,9 @@ attempt (PLAN section 5): a gaining arm is a screening result, never the record.
 ## 2. Gate (from the free look; independent review pending)
 
 PLAN's gate, fixed: if fewer than a third of the 176 deaths had a decision, within 4 pieces
-of the death, at which another of the search's own top 8 placements kept every next piece a
-place to go, `d4x` and `safe` are dropped.
+of what the search already sees, at which another of the search's own top 8 placements kept
+every next piece a place to go, `d4x` and `safe` are dropped. The free look reads the same
+span from the death's side and counts pieces before the death (`GATE_PIECES` 4).
 
 Free look (branch `HarmonChew/lw-f3d00c1ca6`, commit 42eae3d,
 `experiments/040-wide-search-230-319/`), **from the free look; independent review pending**:
@@ -31,7 +32,7 @@ Free look (branch `HarmonChew/lw-f3d00c1ca6`, commit 42eae3d,
 * danger share at 230-319 = 96,083 / 207,529 = **46.3%** (danger = max height 9 or more, or
   an I drought of 8 or more; the thresholds were not moved);
 * deaths: **176 per 1,000** (102 at 230-319, 74 at 320-329);
-* deaths with such a decision within 0 / 2 / 4 pieces: **0 / 118 / 176 of 176** (all 7 piece
+* deaths with such a decision within 0 / 2 / 4 pieces before the death: **0 / 118 / 176 of 176** (all 7 piece
   types a reachable place; stricter two-ply version 0 / 71 / 163).
 
 **Gate result: 176/176 (two-ply 163/176) is above a third, so `d4x` and `safe` stay in
@@ -53,12 +54,13 @@ process a game, `timing.json`). Over **350 s a game** (4-seed mean):
 * `d3e` is dropped;
 * `d4x` is narrowed (how is fixed when its native code is written, before its timing).
 
-Draft choice for the lead: the 4-seed timing runs at 4 processes, and 041 measured its
-record setting at 119 s a game that way against 253-260 s at 28 jobs (~2.1-2.2x). Read
-literally, PLAN's 350 s is compared with the 4-process timing; a 28-job run of an arm timed
-at 200 s could take ~430 s a game. Either keep the literal rule (and expect up to ~2x the
-time in the 500), or compare 2.2 x the 4-process mean with 350 s. Fill in which, and the
-measured seconds:
+Lead decision (2026-11-20): the timing is taken at the load the 500 games run at. The 4
+seeds are played 7 times each at 28 jobs (28 games at once) and the mean over those 28 game
+times is compared with 350 s. PLAN's 350 s is a per-game budget at 28 jobs, and a 4-process
+timing reads ~2.1-2.2x low (041: 119 s at 4 processes against 253-260 s at 28 jobs).
+Fallback if the copies cannot be run: compare 2.2 x the 4-process mean with 350 s. The
+timing runs only on an otherwise idle machine, after 041's runs have ended. Measured
+seconds are filled in from `timing.json` when it has run:
 
 | setting | deep3 played | 4-seed mean (s a game) | decision |
 |---|---|---|---|

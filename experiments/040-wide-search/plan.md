@@ -39,9 +39,11 @@ How the two no-code arms map onto the existing native option (`NetSearcher::set_
 | `d3w` | [29, 1000, 4, 4, 2] | cut to [34, 38, 4, 4, 2] |
 | `d3e` | [18, 1000, 2, 2, 2] | dropped |
 
-`d3w`'s 4 roots are all of the second unknown piece's k 4 roots (deep3 rescores the best
-`roots` of those), so `d3w` drops the pre-selection to 2 and widens each of the third piece's
-7 types from 2 to 4 placements. `d4x` and `safe` need a danger test (max height 9 or more, or
+`d3w` widens the three-ply step in two places, `roots` and `k`. `roots` 2 -> 4 makes the
+three-ply rescoring cover all four of the two-ply roots the base search keeps (`deep2_k` 4),
+where the base rescored only its best 2. `k` 2 -> 4 is the number of placements kept for the
+first unknown piece inside `backup3` (2 -> 4); `k2` stays 2, the second unknown piece inside
+`backup3`. `d4x` and `safe` need a danger test (max height 9 or more, or
 an I drought of 8 or more) inside the native search and, respectively, a fourth unknown piece
 and a per-piece reachability penalty; neither exists in `native/` today. The module declares
 them and refuses to resolve them (`NativeCodeRequired`).
@@ -68,8 +70,9 @@ review pending**:
 * The last decision at which another of the search's own top 8 placements left every one
   of the 7 piece types a reachable place: within 0 / 2 / 4 pieces of the death in
   0 / 118 / 176 of 176 deaths (stricter two-ply version: 0 / 71 / 163).
-* Gate (PLAN, fixed): fewer than a third within 4 pieces would drop `d4x` and `safe`.
-  176/176 is above a third: **the native arms stay in scope.**
+* Gate (PLAN, fixed; independent review pending): fewer than a third within 4 pieces would
+  drop `d4x` and `safe`. 176/176 is above a third: **the native arms stay in scope, if the
+  review confirms the numbers.**
 
 Its caveats, kept as written there: the engine's piece RNG advances every frame, so "next
 pieces" are the 7 types, not the stored sequence; a one-ply save only says the next piece
