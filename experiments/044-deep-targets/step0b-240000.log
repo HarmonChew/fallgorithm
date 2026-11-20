@@ -1,0 +1,28 @@
+{'step': 35, 'loss': 0.27, 'seconds': 0.4}
+{'step': 70, 'loss': 0.3898, 'seconds': 0.7}
+{'step': 105, 'loss': 0.3085, 'seconds': 1.1}
+{'step': 140, 'loss': 0.3656, 'seconds': 1.4}
+{'step': 175, 'loss': 0.5636, 'seconds': 1.7}
+control: fitted in 2.3 s
+{'step': 35, 'loss': 0.1001, 'seconds': 0.3}
+{'step': 70, 'loss': 0.1158, 'seconds': 0.6}
+{'step': 105, 'loss': 0.0929, 'seconds': 1.0}
+{'step': 140, 'loss': 0.1169, 'seconds': 1.3}
+{'step': 175, 'loss': 0.1, 'seconds': 1.7}
+treatment: fitted in 1.7 s
+round 3: primary -1.70 pts, secondary -0.70 pts, 207.6 s
+round 4: primary -1.35 pts, secondary -0.85 pts, 218.2 s
+round 5: primary -0.55 pts, secondary -0.05 pts, 199.1 s
+| round | votes | measure | control | treatment | treatment-only | control-only | diff (pts) | McNemar p | 95% CI (pts) |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 2,000 | primary | 80.85% | 79.15% | 66 | 100 | -1.70 | 0.0102 | [-2.90, -0.40] |
+| 3 | 2,000 | secondary | 72.80% | 72.10% | 66 | 80 | -0.70 | 0.282 | [-1.85, +0.45] |
+| 4 | 2,000 | primary | 82.35% | 81.00% | 62 | 89 | -1.35 | 0.034 | [-2.55, -0.15] |
+| 4 | 2,000 | secondary | 73.90% | 73.05% | 59 | 76 | -0.85 | 0.168 | [-2.05, +0.30] |
+| 5 | 2,000 | primary | 79.40% | 78.85% | 74 | 85 | -0.55 | 0.428 | [-1.75, +0.60] |
+| 5 | 2,000 | secondary | 70.50% | 70.45% | 71 | 72 | -0.05 | 1 | [-1.20, +1.05] |
+| pooled | 6,000 | primary | 80.87% | 79.67% | 202 | 274 | -1.20 | 0.00111 | [-1.92, -0.53] |
+| pooled | 6,000 | secondary | 72.40% | 71.87% | 196 | 228 | -0.53 | 0.132 | [-1.20, +0.12] |
+
+guard (v36 V18, 3,000 boards): control 91.11%, treatment 92.28%; verdict fail
+wall 631.8 s; wrote experiments/044-deep-targets/step0b-240000.json

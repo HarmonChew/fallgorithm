@@ -529,6 +529,30 @@ A caveat to keep in view when reading it: the deep search moves only about 5% of
 and its own value advantage on those boards is 0.09-0.15 Tetrises, so a near-null result would
 not be a surprise; C's doubled width bought 0.42-0.51 points against the same 2-point bar.
 
+**Status: step 0b fails at 240,000 rows (2026-11-21), and fails negative.** Run
+`lw-d5e6d0273be2` (631.8 s wall, CPU, ABI 29; 036/043's fit recipe and torch seed 226; both
+arms 175 steps from `stage2/value_sweep2.bin`) fits 036's stored targets against the
+relabelled deep targets on the same 240,000 rows (71,955 played, 168,045 child, relabel seed
+45; teacher `d3_18` with each round's own network). Pooled primary (agreement with `d3_18`'s
+own choice, 6,000 votes): control 80.87%, treatment 79.67%, **-1.20 points** (95% -1.92..-0.53,
+exact McNemar p 0.00111), and every round is below control (-1.70 p 0.0102, -1.35 p 0.034,
+-0.55 p 0.428), so neither the 2-point margin nor the no-round-down condition holds. The
+plan's stored-choice bar is also negative (-0.53 points, p 0.132). The guard passes (treatment
+92.28%, control 91.11% agreement with v36's V18 on 3,000 boards; minimum 86%). Step 0a's
+disagreement counts were reproduced exactly (197 / 185 / 217 boards a round) before judging.
+A read-only worker re-derived every count, both bar flags, the guard and the verdict with
+`experiment044`'s own paired code and confirmed the json; it could not rebuild the bootstrap
+intervals exactly (the json keeps no vote order) but bounded them over 40 random orderings,
+and every recorded interval falls inside. Record:
+`experiments/044-deep-targets/step0b-240000.{json,md}`.
+
+**The fit length is the one open confound, and it is being tested.** 240,000 rows gives
+3 x 240,000 // 4,096 = 175 steps where 036's full set gives about 1,094, so this run compared
+two target sets after a short fit and may be under-fitting the new targets rather than the
+targets being wrong. A full-set relabel (all 1,494,152 rows, `relabel --rows 1494152 --jobs
+12`, run `lw-5f940cd57db2`, about 5.4 wall h) started 07:46; `step0b --rows 1494152` then gives
+both arms 1,094 steps and the same ~11 min of votes. D's verdict waits on that run.
+
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
 929 of 1,000 games identical). More than 2 re-teach sweeps (036).

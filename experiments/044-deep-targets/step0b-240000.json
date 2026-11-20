@@ -1,0 +1,415 @@
+{
+ "experiment": "044-deep-targets",
+ "step": "0b",
+ "created_at": "2026-11-20T23:31:41.270549+00:00",
+ "device": "cpu",
+ "jobs": 2,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "da76602ac3a0ddac545ce8b2ae5e74ba01b22bd2",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ },
+ "torch": "2.14.0+cu130",
+ "targets": {
+  "path": "experiments/044-deep-targets/deep-targets-240000.npz",
+  "sha256": "6d589bbe6fc1571dd9bd7c6e6a8bf82fe415942ee9a6effb267863f41204f5c0",
+  "rows": 240000,
+  "played_rows": 71955,
+  "child_rows": 168045,
+  "relabel": {
+   "seed": 45,
+   "teacher": "d3_18",
+   "networks": {
+    "0": {
+     "path": "experiments/032-v18-search-taught/value_sweep9.bin",
+     "sha256": "33fc13e7ce19e9e7c0a666fff7fb2571f2df0d540d2a951b900cdb62f9ca36ef"
+    },
+    "1": {
+     "path": "experiments/036-20hz-full-reteach/stage2/value_sweep1.bin",
+     "sha256": "74790606cf9648c639af01a63c400a4a4d9719a5c67740ade0ea2f40cdf2edd1"
+    },
+    "2": {
+     "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+     "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+    }
+   },
+   "target_cache": {
+    "path": "runs/036-data/stage2/targets3.npz",
+    "sha256": "929b37dfaa24dcbd4475c66a303556a79079a1524b766dcf7d3dd907cca175c9"
+   }
+  }
+ },
+ "warm_start": {
+  "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+  "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+ },
+ "fit_settings": {
+  "batch": 4096,
+  "epochs": 3,
+  "lr": 0.0003,
+  "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+  "torch_seed": 23
+ },
+ "fit_settings_036": {
+  "batch": 4096,
+  "epochs": 3,
+  "lr": 0.0003,
+  "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+  "torch_seed": 23
+ },
+ "torch_seed": 226,
+ "steps": 175,
+ "fits": {
+  "control": {
+   "weights": {
+    "path": "experiments/044-deep-targets/step0b-240000-control.bin",
+    "sha256": "de24b9c9a540a6c4416372f65a78a868ddf42ea5771ce18f365364615466f1b9"
+   },
+   "native_check": {
+    "boards": 1000,
+    "max_abs_difference": 2.288818359375e-05,
+    "header": [
+     808595526,
+     231,
+     256,
+     128
+    ]
+   },
+   "training_log": [
+    {
+     "step": 35,
+     "loss": 0.27,
+     "seconds": 0.4
+    },
+    {
+     "step": 70,
+     "loss": 0.3898,
+     "seconds": 0.7
+    },
+    {
+     "step": 105,
+     "loss": 0.3085,
+     "seconds": 1.1
+    },
+    {
+     "step": 140,
+     "loss": 0.3656,
+     "seconds": 1.4
+    },
+    {
+     "step": 175,
+     "loss": 0.5636,
+     "seconds": 1.7
+    }
+   ],
+   "seconds": 2.3
+  },
+  "treatment": {
+   "weights": {
+    "path": "experiments/044-deep-targets/step0b-240000-treatment.bin",
+    "sha256": "baefb29a8592e11ad2b830179cf02b8e45a175999bdcf17989c739ed8d43e2ca"
+   },
+   "native_check": {
+    "boards": 1000,
+    "max_abs_difference": 1.9073486328125e-05,
+    "header": [
+     808595526,
+     231,
+     256,
+     128
+    ]
+   },
+   "training_log": [
+    {
+     "step": 35,
+     "loss": 0.1001,
+     "seconds": 0.3
+    },
+    {
+     "step": 70,
+     "loss": 0.1158,
+     "seconds": 0.6
+    },
+    {
+     "step": 105,
+     "loss": 0.0929,
+     "seconds": 1.0
+    },
+    {
+     "step": 140,
+     "loss": 0.1169,
+     "seconds": 1.3
+    },
+    {
+     "step": 175,
+     "loss": 0.1,
+     "seconds": 1.7
+    }
+   ],
+   "seconds": 1.7
+  }
+ },
+ "votes": {
+  "rounds": [
+   3,
+   4,
+   5
+  ],
+  "sample_seed": 44,
+  "boards": 2000,
+  "d3_18": "recomputed (step0a.json keeps no per-board choices), checked against step0a.json's first 1,000 boards a round"
+ },
+ "rounds": {
+  "3": {
+   "votes_in_round": 116057,
+   "boards": 2000,
+   "no_d3_18_choice": 0,
+   "d3_18_differs_from_stored": 407,
+   "self_check_step0a": {
+    "boards": 1000,
+    "d3_18_differs": 197,
+    "step0a": 197,
+    "passed": true
+   },
+   "d3_18_seconds": 202.0,
+   "primary": {
+    "votes": 2000,
+    "control_matching": 1617,
+    "treatment_matching": 1583,
+    "control_agreement": 0.8085,
+    "treatment_agreement": 0.7915,
+    "treatment_only": 66,
+    "control_only": 100,
+    "difference_points": -1.7,
+    "mcnemar_exact_p": 0.010212663152631526,
+    "bootstrap_95_points": [
+     -2.9000000000000004,
+     -0.4
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "secondary": {
+    "votes": 2000,
+    "control_matching": 1456,
+    "treatment_matching": 1442,
+    "control_agreement": 0.728,
+    "treatment_agreement": 0.721,
+    "treatment_only": 66,
+    "control_only": 80,
+    "difference_points": -0.7,
+    "mcnemar_exact_p": 0.2819365341298728,
+    "bootstrap_95_points": [
+     -1.8499999999999999,
+     0.44999999999999996
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "seconds": 207.6
+  },
+  "4": {
+   "votes_in_round": 116661,
+   "boards": 2000,
+   "no_d3_18_choice": 0,
+   "d3_18_differs_from_stored": 373,
+   "self_check_step0a": {
+    "boards": 1000,
+    "d3_18_differs": 185,
+    "step0a": 185,
+    "passed": true
+   },
+   "d3_18_seconds": 212.5,
+   "primary": {
+    "votes": 2000,
+    "control_matching": 1647,
+    "treatment_matching": 1620,
+    "control_agreement": 0.8235,
+    "treatment_agreement": 0.81,
+    "treatment_only": 62,
+    "control_only": 89,
+    "difference_points": -1.35,
+    "mcnemar_exact_p": 0.03401054230206999,
+    "bootstrap_95_points": [
+     -2.55,
+     -0.15
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "secondary": {
+    "votes": 2000,
+    "control_matching": 1478,
+    "treatment_matching": 1461,
+    "control_agreement": 0.739,
+    "treatment_agreement": 0.7305,
+    "treatment_only": 59,
+    "control_only": 76,
+    "difference_points": -0.85,
+    "mcnemar_exact_p": 0.16825920465992442,
+    "bootstrap_95_points": [
+     -2.0500000000000003,
+     0.3
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "seconds": 218.2
+  },
+  "5": {
+   "votes_in_round": 117189,
+   "boards": 2000,
+   "no_d3_18_choice": 0,
+   "d3_18_differs_from_stored": 434,
+   "self_check_step0a": {
+    "boards": 1000,
+    "d3_18_differs": 217,
+    "step0a": 217,
+    "passed": true
+   },
+   "d3_18_seconds": 193.5,
+   "primary": {
+    "votes": 2000,
+    "control_matching": 1588,
+    "treatment_matching": 1577,
+    "control_agreement": 0.794,
+    "treatment_agreement": 0.7885,
+    "treatment_only": 74,
+    "control_only": 85,
+    "difference_points": -0.55,
+    "mcnemar_exact_p": 0.42783981112503255,
+    "bootstrap_95_points": [
+     -1.7500000000000002,
+     0.6012499999999932
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "secondary": {
+    "votes": 2000,
+    "control_matching": 1410,
+    "treatment_matching": 1409,
+    "control_agreement": 0.705,
+    "treatment_agreement": 0.7045,
+    "treatment_only": 71,
+    "control_only": 72,
+    "difference_points": -0.05,
+    "mcnemar_exact_p": 1.0,
+    "bootstrap_95_points": [
+     -1.20125,
+     1.0512499999999931
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43
+    }
+   },
+   "seconds": 199.1
+  }
+ },
+ "pooled": {
+  "primary": {
+   "votes": 6000,
+   "control_matching": 4852,
+   "treatment_matching": 4780,
+   "control_agreement": 0.8086666666666666,
+   "treatment_agreement": 0.7966666666666666,
+   "treatment_only": 202,
+   "control_only": 274,
+   "difference_points": -1.2,
+   "mcnemar_exact_p": 0.0011149573094415039,
+   "bootstrap_95_points": [
+    -1.9166666666666665,
+    -0.5329166666666689
+   ],
+   "bootstrap": {
+    "resamples": 2000,
+    "seed": 43
+   }
+  },
+  "secondary": {
+   "votes": 6000,
+   "control_matching": 4344,
+   "treatment_matching": 4312,
+   "control_agreement": 0.724,
+   "treatment_agreement": 0.7186666666666667,
+   "treatment_only": 196,
+   "control_only": 228,
+   "difference_points": -0.5333333333333333,
+   "mcnemar_exact_p": 0.13210112584887512,
+   "bootstrap_95_points": [
+    -1.2,
+    0.11666666666666668
+   ],
+   "bootstrap": {
+    "resamples": 2000,
+    "seed": 43
+   }
+  }
+ },
+ "bars": {
+  "primary": {
+   "votes": 6000,
+   "control_matching": 4852,
+   "treatment_matching": 4780,
+   "difference_points": -1.2,
+   "pooled_margin_met": false,
+   "rounds_below_control": [
+    "3",
+    "4",
+    "5"
+   ],
+   "passed": false,
+   "margin_points": 2
+  },
+  "secondary": {
+   "votes": 6000,
+   "difference_points": -0.5333333333333333,
+   "passed": false,
+   "margin_points": 2,
+   "deciding": false
+  },
+  "guard": {
+   "agreement_min": 0.86,
+   "v36_V18": {
+    "control": {
+     "boards": 3000,
+     "matching_choices": 19133,
+     "legal_choices": 21000,
+     "agreement": 0.9110952380952381
+    },
+    "treatment": {
+     "boards": 3000,
+     "matching_choices": 19379,
+     "legal_choices": 21000,
+     "agreement": 0.9228095238095239
+    }
+   },
+   "passed": true
+  }
+ },
+ "verdict": "fail",
+ "seconds": 631.8
+}
