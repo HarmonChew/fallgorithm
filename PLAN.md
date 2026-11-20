@@ -411,13 +411,14 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
-**Status: in progress. Option B's step 0 is done (2026-11-21): all three target recipes fail
-all three bar parts (risk bias 34.6 / 42.2 / 30.0 against a 13.895 limit; one-piece
-agreement 65.6%% / 29.2%% / 49.5%% against 86%%; garbage gap -11.14 / -3.28 / -15.62 against
--3.0), none marginal, and the baseline refit reproduces 036 within seed noise. Real-outcome
-targets are ~98%% luck at this sample (between-prefix sd 1.645 against within-prefix 11.276
-Tetrises), so V18's calibration is closed with this network and these data; option C is
-running its step 0. Numbers in .**
+**Status: in progress. Option B is closed (2026-11-21): all three target recipes fail all
+three bar parts (risk bias 34.6 / 42.2 / 30.0 against a 13.895 limit; one-piece agreement
+65.6% / 29.2% / 49.5% against 86%; garbage gap -11.14 / -3.28 / -15.62 against -3.0), none
+marginal, and the baseline refit reproduces 036 within seed noise. Real-outcome targets are
+~98% luck at this sample (between-prefix sd 1.645 against within-prefix 11.276 Tetrises), so
+V18's calibration is closed with this network and these data. Option C asked a different
+question and is closed too (see C below). Numbers in
+`experiments/042-v18-targets/notes.md` and `experiments/043-value-net/step0b.md`.**
 
 Choose by this table, at the format that is further from its target unless the owner
 says otherwise. Each option runs its cheap offline test first, with the bar fixed before.
@@ -459,6 +460,30 @@ does not count (024). Then speed: the network is ~90% of the search's time, so a
 network plays 4 seeds; over 350 s a game it needs SIMD work on the wider layer first
 (a GPU evaluator is allowed since 2026-11-19 and would lift the 350 s ceiling). Then one band taught (V29@20, 036's stage 3
 recipe) against the same recipe with the present network on the same seeds.
+
+**Status: closed 2026-11-21, width alone does not reach the bar.** `043` fitted 036's
+stage-2 sweep-3 targets twice, the same 231-256-128 net (baseline, 74.14% agreement with
+round 3's stored three-piece search) and a Net2Net-widened 231-512-256 net (wide, 74.56%).
+On round 3 alone that is +0.42 points against a 2-point bar; step 0b then judged the same
+two exports without a refit on rounds 4 and 5, paired on the same votes: +0.51 (95%
++0.38..+0.64) and +0.50 (+0.37..+0.63), each McNemar p at or below 3e-14. The gain is real
+and about a quarter of what the bar asks; every interval excludes +2. Rounds 4 and 5 are
+out of sample for both fits, and on round 5 the round's own player (`value_sweep5`, 74.11%)
+still beats wide by 0.57 points, so widening did not close the distance to a later search.
+Wide also evaluates about 2.5x slower than narrow, which matters given the network is ~90%
+of the search's time. Decision rule, written before step 0b landed: a paired gain under 2
+points on every round with intervals well under 0.5 points closes C on width alone; it did.
+Commits `a151553` (code), `03614d1` (step 0), `6ea124f` (step 0b), `54fce27` (wording from
+step 0's review). Step 0b is under an independent read-only reproduction (review worker
+ses_71b5848c493ec2cecd93) - this paragraph's numbers are not independently checked until
+that lands.
+
+**The all-band half of C is not fitted and is a plan-shaped gap.** A single all-band network
+(lines as an input) needs training rows with 320+ lines; 036's stages 1 and 3 both teach
+230-319 and no 320+ rows exist in the stored targets. It would need 031's 30 Hz games
+rescaled to one value scale (034's c) or new games at 320+, and a native change to the input
+layout - not a join of stored targets. Not started; it is recorded here so a later step can
+pick it up deliberately rather than by accident.
 
 **D. GPU expert iteration** (the owner's RL permission, 2026-11-19: RL as a way to teach
 our own search agent, not to replace it). The value networks are taught by our own deeper
