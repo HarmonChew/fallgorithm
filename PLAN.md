@@ -495,6 +495,40 @@ time. Then 4 seeds for speed, then one band taught against the same recipe with 
 network on the same seeds. Hard rule: what comes out is a value for a deep search, never a
 policy that plays on its own.
 
+**Status: step 0a measured (2026-11-21), and its numbers change the bar.** `044` step 0a ran
+our own deeper commit search on each round's own network, on below-230 votes of rounds 3-5
+(2,000 calibration / 1,000 deep / 400 four-root boards a round; every requested board ran;
+774 s on 2 CPUs; commits `6633de6`, `5973284`). The calibration arm (036's own setting as a
+single-board commit) differs from the stored choice on 17.98% of boards (n 6,000) - the
+preview and the reaction-frame flight state that no single-board entry reproduces, so this is
+a floor, not a depth effect. The deep arm (third unknown piece from level 18) differs from the
+stored choice on 19.97% (n 3,000) and from the calibration arm on 5.17% [4.43, 6.02]; four
+roots instead of two moves it 5.08% [3.98, 6.48] (n 1,200, cannot separate the two). Cost:
+0.206 s a board for the deep arm against 0.052 for the calibration; so a full round of 116.6k
+votes is 3.3 wall h on 2 processes and searching all 1,494,152 training rows is about 86 core
+hours (7-8 wall h on 12 processes). The relabel is CPU work; the fits are seconds on CPU, so
+the open GPU question blocks nothing in D's offline stage.
+
+**D's offline bar as written is unreachable, so step 0b decides on a different one (methodology
+change, mine, reported).** The plan asks the new network to agree with the *stored* three-piece
+search 2 points more often than the present network does. Our deep search differs from that
+stored choice on 18-20% of boards, so a network taught from it can agree with the stored choice
+no better than ~80%, whatever its quality. Step 0b therefore reports the plan's bar for
+continuity and decides on: **the fitted network's one-piece choice agrees with `d3_18`'s own
+choice at least 2 points more often than the control's does**, paired on the same votes with the
+exact McNemar and paired bootstrap 043 step 0b used, control = 043's baseline refit (same fit
+recipe and rows, targets = 036's stored values), so the only difference is the targets. The
+plan's 86%-agreement-with-`v36` part stays as a guard that the net has not left v36's
+calibration: failing it while the deciding bar passes makes the candidate marginal, not a pass.
+
+**Step 0b (next): relabel with the deep search, refit, judge.** Relabel the 1,494,152 stage-2
+training rows (rounds 0-2) with `d3_18`'s values, using each round's own network; refit V18 with
+036/043's settings and seed on those targets; then the bar above on rounds 3-5. The relabel is
+one detached CPU run (~7-8 wall h on 12 processes) that the lead launches with a progress watch.
+A caveat to keep in view when reading it: the deep search moves only about 5% of commit choices
+and its own value advantage on those boards is 0.09-0.15 Tetrises, so a near-null result would
+not be a surprise; C's doubled width bought 0.42-0.51 points against the same 2-point bar.
+
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
 929 of 1,000 games identical). More than 2 re-teach sweeps (036).
