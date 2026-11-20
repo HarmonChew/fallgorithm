@@ -62,7 +62,7 @@ branch `HarmonChew/lw-f3d00c1ca6`, commit 42eae3d, folder
 `experiments/040-wide-search-230-319/` (`free_look.py`, `free_look.json`, `notes.md`). It is
 not merged into this branch; the two folders are one experiment and should be joined when
 both land (a merge decision, left to review). Its numbers, **from the free look; independent
-review pending**:
+reviewed 08:33, FIT TO COMMIT**:
 
 * Danger share at 230-319: 96,083 / 207,529 decisions = 46.3% (230-329, where `d4x` acts:
   46.7%). An arm that acts only at danger decisions acts at about half of the band.
@@ -70,7 +70,7 @@ review pending**:
 * The last decision at which another of the search's own top 8 placements left every one
   of the 7 piece types a reachable place: within 0 / 2 / 4 pieces of the death in
   0 / 118 / 176 of 176 deaths (stricter two-ply version: 0 / 71 / 163).
-* Gate (PLAN, fixed; independent review pending): fewer than a third within 4 pieces would
+* Gate (PLAN, fixed; rereview FIT TO COMMIT 08:33): fewer than a third within 4 pieces would
   drop `d4x` and `safe`. 176/176 is above a third: **the native arms stay in scope, if the
   review confirms the numbers.**
 

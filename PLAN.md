@@ -64,7 +64,9 @@ plan's proposal; the owner asked for a clear margin and has not yet confirmed th
 | format | agent | held-out mean (012's 1,000 seeds) | against BetaTetris's best | source |
 |---|---|---|---|---|
 | 20 Hz / 300 ms | `v36` | 1,915,044 | +35k held-out; **+48,795 like for like** (039) | [036 notes](experiments/036-20hz-full-reteach/notes.md) |
-| 30 Hz / 300 ms | `v39r` | 2,409,955 | -52k held-out; **-61,036 like for like** (039) | [031 row](experiments/README.md) |
+| 30 Hz / 300 ms | `d3v18` | 2,567,392 | +105,153 held-out; **+118,546 like for like** (95% +103,835..+132,829) - **target met** (041) | [041 notes](experiments/041-30hz-deeper-search/notes.md) |
+
+`d3v18` (041, 2026-11-20) is `v39r` with 035's search from level 18 (commit and second unknown piece from 18, k 4; third unknown piece from 29, `deep3` [29, 1000, 2, 2, 2]) and 032's V18 (`value_sweep9.bin`) below 230 lines in place of 023's v15; 030's V29 at 230-319 and 031b's V39' from 320 are unchanged. 2,580,785 on the 2,000 `comparison` games (0 rows rejected, 28 jobs, 286 s a game) and 2,567,392 on 012's 1,000 held-out seeds (paired +157,437 over `v39r`, 95% +132,633..+182,997). `v39r` stays the 30 Hz base in 039's tables and in 041's stored games.
 
 `v36` = three value networks by line band (`036/stage2/value_sweep2.bin` below 230 lines,
 `036/stage3/value_sweep1.bin` at 230-319, 031b's V39' from 320) under 035's search: commit
@@ -294,6 +296,8 @@ the README index row; the register's new set and its two uses.
 ## 6. Steps 2 to 4
 
 ### Step 2 - Experiment 041: 035's search at 30 Hz
+
+**Status: done 2026-11-20 - the target is met at 30 Hz on `comparison` (+118,546 over BetaTetris's best, 95% +103,835..+132,829); trigger 1 applies and all effort moves to 20 Hz, which is 51,205 short of the same bar (039).**
 
 Base: `v39r` (2,409,955). Its search is 027's: deep commit and second unknown piece from
 level 29 only, no third unknown piece.

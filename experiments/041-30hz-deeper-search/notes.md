@@ -106,3 +106,32 @@ standing 30 Hz record `v39r`'s stored games, modelled on `experiment036eval`.
 - **Timing check** (4 development seeds, 4 processes, rows kept outside the repository and not
   read for anything): 119 s a game. Probe A's `d3` ran at 281 s a game in its 500-game set, so
   plan on roughly 1-1.5 h for development and 2.5-3 h for held-out at 28 jobs.
+
+## 2026-11-20 - the goal bar at 30 Hz: met
+
+`comparison`, 2,000 games of `d3v18` at 30 Hz on fresh states
+(`experiments/register/comparison-seeds.json`), 28 jobs, run lw-8d94db3efe4a, exit 0, 20,422 s
+wall (286 s a game). `experiments/039-comparison-betatetris/gate_comparison.py ... 30`:
+**2,000 rows, mean 2,580,785, sd 254,736, min 1,251,660, max 3,122,160, rejected 0**, one variant
+(fallgorithm `e7007b8`, engine `4d46782`, library `67d501e3...` ABI 29, tap 30 Hz), seeds sha
+`cdf86c0a...`.
+
+| reference (30 Hz) | `d3v18` - reference | 95% interval |
+|---|---|---|
+| BetaTetris normal/high, their best (2,462,239) | **+118,546** | +103,835..+132,829 |
+| BetaTetris normal/mid | +151,752 | +138,060..+165,032 |
+| BetaTetris normal/low | +485,793 | +473,928..+497,334 |
+| `v39r`, 039's 30 Hz record (2,401,203) | +179,582 | not computed (difference of means) |
+
+Table: `runs/041eval/table_goal.json` (runs/ is gitignored).
+
+**Goal bar (PLAN section 8, the owner): mean at least +100,000 over their best setting with the
+95% interval's lower end above +50,000. Met at 30 Hz: +118,546, lower end +103,835.**
+
+`comparison` sits +13,393 above the held-out mean (2,567,392), inside trigger 3's ~25k.
+Development was kept (+152,708, 2,571,689 vs 2,418,981) and held-out is the new record
+(+157,437, 2,567,392 vs 2,409,955).
+
+**What follows (PLAN trigger 1 and step 2's table): 30 Hz is done; all effort goes to 20 Hz.**
+At 20 Hz `v36` is 1,928,637 against their 1,879,842 - +48,795, i.e. 51,205 short of the same bar
+(039). Next by PLAN's order is step 3 (040) at 20 Hz.

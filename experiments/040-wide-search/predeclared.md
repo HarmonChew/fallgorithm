@@ -19,7 +19,7 @@ Applied to complete 500-game sets only (`experiment040 table`; a partial set is 
 no verdict). No multiplicity correction across arms; the guard is probe B and the record
 attempt (PLAN section 5): a gaining arm is a screening result, never the record.
 
-## 2. Gate (from the free look; independent review pending)
+## 2. Gate (from the free look; rereview FIT TO COMMIT 2026-11-20 08:33)
 
 PLAN's gate, fixed: if fewer than a third of the 176 deaths had a decision, within 4 pieces
 of what the search already sees, at which another of the search's own top 8 placements kept
@@ -27,7 +27,7 @@ every next piece a place to go, `d4x` and `safe` are dropped. The free look read
 span from the death's side and counts pieces before the death (`GATE_PIECES` 4).
 
 Free look (branch `HarmonChew/lw-f3d00c1ca6`, commit 42eae3d,
-`experiments/040-wide-search-230-319/`), **from the free look; independent review pending**:
+`experiments/040-wide-search-230-319/`), **from the free look; rereview FIT TO COMMIT 08:33**:
 
 * danger share at 230-319 = 96,083 / 207,529 = **46.3%** (danger = max height 9 or more, or
   an I drought of 8 or more; the thresholds were not moved);
