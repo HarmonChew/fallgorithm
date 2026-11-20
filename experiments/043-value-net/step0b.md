@@ -19,6 +19,19 @@ Record: [step0b.json](step0b.json). CPU, `--jobs 2`, wall 384 s (about 2 min per
   wide 86,532, v36 V18 85,304, round-3 player 86,460 of 116,057 votes; failed rows
   48,577, 88,919, 88,922). It did.
 
+## Limits of this reproduction
+
+* The native library in `.build/` is not the one that played 036's rounds (036's records
+  name 83c9b125…, the current `.so` is 67d501e3…, same ABI 29), so a from-scratch rerun
+  cannot be byte-identical to 036's own runs. The counts above were reproduced exactly
+  against `step0.json`, which is the comparison that matters.
+* 036 recorded npz hashes only for round 3; rounds 4 and 5 are corroborated by row counts
+  and the round players' records, not by a hash.
+* Independent check: a read-only rerun from a clean checkout of 6ea124f reproduced every
+  count, both `.bin` sha256s, the round→player mapping, the out-of-sample claim (both fits
+  used rounds 0-2 only) and the intervals; a game-level bootstrap is no wider
+  ([0.29, 0.54], [0.37, 0.65], [0.38, 0.61] on rounds 3-5).
+
 ## Result
 
 | round | votes | failed reach | baseline | wide | v36 V18 | round's player |
@@ -37,8 +50,8 @@ round 4: 37,996, 63,791, 96,757; round 5: none.
 | 5 | 3,249 | 2,665 | +0.50 pts | 3.3e-14 | [+0.37, +0.63] | fail |
 
 The wide network's gain over the baseline is real and consistent (about +0.4 to +0.5
-points on every round, each interval well above 0) but about a quarter of the 2-point
-bar; every interval excludes +2. Rounds 4 and 5 are out of sample for both fits as well
+points on every round, each interval well above 0) but a fifth to a quarter of the
+2-point bar (21% on round 3, 26% and 25% on rounds 4 and 5); every interval excludes +2. Rounds 4 and 5 are out of sample for both fits as well
 as round 3 (both were fitted on rounds 0-2).
 
 ## Command
