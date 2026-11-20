@@ -73,3 +73,39 @@ built or touched, `../block-stack` was not used, and the timing was not run.
    runs/040/d3e.jsonl --out experiments/040-wide-search/arms.json`.
 6. In parallel or after: the `d4x` and `safe` native code, its review, a wiring check that
    each with its change off replays `v36`, their timing, their 500 games each.
+
+## Arms result (2026-11-20, run lw-5b7eea1e7121, both arms 500 probe A seeds)
+
+Neither arm gains. `experiment040 table --rows runs/040/d3w.jsonl runs/040/d3e.jsonl`
+on main a8ffe40 (engine 4d46782, library 67d501e3 abi 29, clean):
+`arms.json` is the unchanged tool output.
+
+| arm | mean | paired vs `v36` | 95% | wins/losses/ties | s a game | bar |
+|---|---|---|---|---|---|---|
+| `d3w` [29,1000,4,4,2] | 1,926,562 | -8,297 | -22,911..+6,632 | 216/261/23 | 382.3 | FAIL |
+| `d3e` [18,1000,2,2,2] | 1,935,852 | +993 | -23,696..+25,966 | 248/252/0 | 372.6 | FAIL |
+| `v36` (stored) | 1,934,860 | - | - | - | - | - |
+
+Deaths: `v36` 44 at 230-319 and 38 at 320-329; `d3w` 44 / 39; `d3e` 41 / 34.
+P(39) 0.822 / 0.820 / 0.838. Tetrises 61.97 / 61.74 / 61.96 a game.
+By band: at 29-38 `d3w` -8,869 (95% -23,374..+5,951), `d3e` -1,484 (95% -20,696..+18,025);
+at 39+ +572 and -69; bands 18 and 19-28 unmoved by construction (`d3w`) or by +3,125 /
+-580 (`d3e`, both intervals spanning 0). Lines 0.04 / 0.94 a game, intervals spanning 0.
+Tetris share of lines 0.503 / 0.505 against 0.507.
+
+Reading. The arms bought no survival: the 230-319 deaths move 44 -> 44 (wider) and 44 -> 41
+(deeper, interval covering 0) and the games end a tenth of a level later. The totals are
+flat, so the trade the plan feared did not happen either. What did happen is that this band
+is saturated for these networks: a wider root set (4 roots, k 4) and a deep look from
+level 18 both leave the corpus where `v36` had it, 6.5 h of CPU later. That is PLAN step 3's
+"nothing gains" row: search is exhausted at this band with these networks -> 042 option B,
+then C.
+
+Lead change to step 3 (made now, reported): `d4x` and `safe` are not built. They are more of
+the same kind of search at the same band (`d4x` a fourth unknown piece at danger decisions,
+`safe` a reach penalty there), and the two playable arms - the wider root set and the deep
+look from 18 - just showed that extra search at 230-319 with these networks buys nothing.
+Spending ~1.5 days of native code and a shared-library rebuild on that premise, after the
+free look's own caveat that its gate passes partly because the measure is weak, is not
+worth it. The gate kept them in scope when it was written; the arms have now answered the
+question the gate was only a proxy for.

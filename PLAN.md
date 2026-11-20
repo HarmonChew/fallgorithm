@@ -354,6 +354,11 @@ on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
 
 ### Step 3 - Experiment 040: wider and selective search at 230-319 (20 Hz, networks frozen)
 
+**Status: done 2026-11-20 - nothing gained (`d3w` -8,297, `d3e` +993, both intervals
+spanning 0; 230-319 deaths 44 -> 44 / 41). Step 3's "nothing gains" row applies: `d4x`
+and `safe` are not built (lead decision, reported), 042 option B starts. Numbers in
+`experiments/040-wide-search/notes.md` and `arms.json`.**
+
 Base: `v36`. This is ROADMAP-after-037's section 4 with one gate added.
 
 **Question.** 102 of 1,000 games die at 230-319 and 74 at 320-329. Can more search at
