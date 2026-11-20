@@ -1,0 +1,280 @@
+{
+ "experiment": "043-value-net",
+ "step": 0,
+ "created_at": "2026-11-20T21:23:33.080763+00:00",
+ "device": "cpu",
+ "jobs": 2,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "a151553575c4eb3fd415b05efb6e06f80d0d0d92",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ },
+ "torch": "2.14.0+cu130",
+ "test_round": {
+  "path": "runs/036-data/stage2/round3.npz",
+  "sha256": "344a8d0903e3087711bab31396f8898891ee4d33075eca97ae335744f9872820"
+ },
+ "target_cache_sha256": "929b37dfaa24dcbd4475c66a303556a79079a1524b766dcf7d3dd907cca175c9",
+ "reference_sha256": {
+  "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580",
+  "experiments/036-20hz-full-reteach/stage2/value_sweep3.bin": "942cde29ca9fe281c2b6e6a6d133971807dfad61c987b33aefe969757006fc2b"
+ },
+ "fit_settings": {
+  "batch": 4096,
+  "epochs": 3,
+  "lr": 0.0003,
+  "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+  "torch_seed": 23
+ },
+ "torch_seed": 226,
+ "widen": {
+  "noise": 0.01,
+  "seed": 43,
+  "shape": [
+   512,
+   256
+  ]
+ },
+ "played_rows": 448387,
+ "child_rows": 1045765,
+ "reconstruction": {
+  "rows": 116260,
+  "games": 200,
+  "boards_below_230": 116067,
+  "pairs": 116060,
+  "dropped_last_board_of_game": 7,
+  "dropped_child_without_piece": 0,
+  "rows_past_230_with_successor": 0,
+  "failed_reach_check": 3,
+  "failed_rows": [
+   48577,
+   88919,
+   88922
+  ],
+  "votes": 116057,
+  "seconds": 4.5
+ },
+ "bar": {
+  "margin_points": 2,
+  "rule": "100 x (wide matching - baseline matching) >= 2 x votes"
+ },
+ "arms": {
+  "baseline": {
+   "shape": [
+    231,
+    256,
+    128,
+    1
+   ],
+   "weights": {
+    "path": "experiments/043-value-net/baseline.bin",
+    "sha256": "136b3a82e624f42ff3119199b14dade1efeb1559897e725f2d78ca9cf3e998d0"
+   },
+   "native_check": {
+    "boards": 1000,
+    "max_abs_difference": 2.288818359375e-05,
+    "header": [
+     808595526,
+     231,
+     256,
+     128
+    ]
+   },
+   "search_agreement": {
+    "votes": 116057,
+    "matching": 86049,
+    "no_network_choice": 0,
+    "agreement": 0.74143739714106
+   },
+   "context_042": {
+    "calibration": {
+     "boards": 67117,
+     "risky_boards": 1584,
+     "safe_boards": 54601,
+     "mean_error_risky": 22.74,
+     "mean_error_safe": -18.945,
+     "risk_bias": 41.685,
+     "rms": 22.056,
+     "mean_error": -17.817,
+     "mean_error_by_10_lines": {
+      "0-9": -21.493,
+      "10-19": -20.639,
+      "20-29": -19.745,
+      "30-39": -19.427,
+      "40-49": -19.442,
+      "50-59": -18.235,
+      "60-69": -18.175,
+      "70-79": -17.199,
+      "80-89": -16.51,
+      "90-99": -15.782,
+      "100-109": -14.91,
+      "110-119": -14.385,
+      "120-129": -13.169
+     }
+    },
+    "one_piece_choices_vs_v36": {
+     "boards": 3000,
+     "matching_choices": 18543,
+     "legal_choices": 21000,
+     "agreement": 0.883
+    },
+    "garbage_gap": -3.902
+   },
+   "training_log": [
+    {
+     "step": 218,
+     "loss": 0.5121,
+     "seconds": 2.1
+    },
+    {
+     "step": 436,
+     "loss": 0.4913,
+     "seconds": 4.2
+    },
+    {
+     "step": 654,
+     "loss": 0.2946,
+     "seconds": 6.2
+    },
+    {
+     "step": 872,
+     "loss": 0.2084,
+     "seconds": 8.2
+    },
+    {
+     "step": 1090,
+     "loss": 0.4233,
+     "seconds": 10.3
+    }
+   ],
+   "fit_seconds": 10.9,
+   "seconds": 61.3
+  },
+  "wide": {
+   "shape": [
+    231,
+    512,
+    256,
+    1
+   ],
+   "weights": {
+    "path": "experiments/043-value-net/wide.bin",
+    "sha256": "a54aacb9f5ab88fd56f3ce61e1cf5947dc746e76ee549542dfc64fa265ee2aa5"
+   },
+   "native_check": {
+    "boards": 1000,
+    "max_abs_difference": 3.814697265625e-05,
+    "header": [
+     808595526,
+     231,
+     512,
+     256
+    ]
+   },
+   "search_agreement": {
+    "votes": 116057,
+    "matching": 86532,
+    "no_network_choice": 0,
+    "agreement": 0.7455991452475939
+   },
+   "context_042": {
+    "calibration": {
+     "boards": 67117,
+     "risky_boards": 1584,
+     "safe_boards": 54601,
+     "mean_error_risky": 22.856,
+     "mean_error_safe": -18.944,
+     "risk_bias": 41.8,
+     "rms": 22.061,
+     "mean_error": -17.813,
+     "mean_error_by_10_lines": {
+      "0-9": -21.491,
+      "10-19": -20.644,
+      "20-29": -19.753,
+      "30-39": -19.427,
+      "40-49": -19.431,
+      "50-59": -18.236,
+      "60-69": -18.169,
+      "70-79": -17.195,
+      "80-89": -16.51,
+      "90-99": -15.775,
+      "100-109": -14.896,
+      "110-119": -14.375,
+      "120-129": -13.161
+     }
+    },
+    "one_piece_choices_vs_v36": {
+     "boards": 3000,
+     "matching_choices": 18367,
+     "legal_choices": 21000,
+     "agreement": 0.8746190476190476
+    },
+    "garbage_gap": -3.791,
+    "bar_042": {
+     "risk_bias": false,
+     "choice_agreement": true,
+     "garbage_gap": false
+    }
+   },
+   "training_log": [
+    {
+     "step": 218,
+     "loss": 0.5122,
+     "seconds": 5.2
+    },
+    {
+     "step": 436,
+     "loss": 0.4926,
+     "seconds": 10.5
+    },
+    {
+     "step": 654,
+     "loss": 0.2995,
+     "seconds": 15.9
+    },
+    {
+     "step": 872,
+     "loss": 0.2061,
+     "seconds": 21.2
+    },
+    {
+     "step": 1090,
+     "loss": 0.4191,
+     "seconds": 26.5
+    }
+   ],
+   "fit_seconds": 26.6,
+   "seconds": 138.3,
+   "passed": false
+  }
+ },
+ "present_networks": {
+  "v36_V18": {
+   "votes": 116057,
+   "matching": 85304,
+   "no_network_choice": 0,
+   "agreement": 0.7350181376392635
+  },
+  "round3_player_sweep3": {
+   "votes": 116057,
+   "matching": 86460,
+   "no_network_choice": 0,
+   "agreement": 0.744978760436682
+  }
+ },
+ "allband": "not fitted: 036 stages 1 and 3 both teach 230-319; no 320+ training rows",
+ "passed": false,
+ "seconds": 281.3
+}
