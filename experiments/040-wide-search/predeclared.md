@@ -45,31 +45,31 @@ below 59 of 176.
 
 ## 3. Timing rule
 
-Each arm is timed on the first 4 probe A seeds before its 500 (`experiment040 time`, one
-process a game, `timing.json`). Over **350 s a game** (4-seed mean):
+Each arm is timed at the load the 500 games run at: the first 4 probe A seeds played 7 times
+each at 28 jobs, the mean over the 28 game times (`experiment040 time`, `timing.json`). The
+budget is **350 s a game** - a per-game budget at 28 jobs, since a 4-process timing reads
+~2.1-2.2x low (041: 119 s at 4 processes against 253-260 s at 28 jobs). The timing runs only
+on an otherwise idle machine, after 041's runs have ended.
 
-* `d3w` is cut to levels 34-38 (`deep3` [34, 38, 4, 4, 2]); the cut is timed on the same 4
-  seeds, and if it is still over 350 s `d3w` is dropped (draft choice: PLAN does not say
-  what follows a slow cut);
-* `d3e` is dropped;
-* `d4x` is narrowed (how is fixed when its native code is written, before its timing).
+Measured 2026-11-20 (run lw-900675b37a7c, 28 games a setting; fallgorithm 704b7f0, engine
+4d46782, library 67d501e3 abi 29):
 
-Lead decision (2026-11-20): the timing is taken at the load the 500 games run at. The 4
-seeds are played 7 times each at 28 jobs (28 games at once) and the mean over those 28 game
-times is compared with 350 s. PLAN's 350 s is a per-game budget at 28 jobs, and a 4-process
-timing reads ~2.1-2.2x low (041: 119 s at 4 processes against 253-260 s at 28 jobs).
-Fallback if the copies cannot be run: compare 2.2 x the 4-process mean with 350 s. The
-timing runs only on an otherwise idle machine, after 041's runs have ended. Measured
-seconds are filled in from `timing.json` when it has run:
-
-| setting | deep3 played | 4-seed mean (s a game) | decision |
+| setting | deep3 played | mean (s a game) | 500 games at 28 jobs |
 |---|---|---|---|
-| base | [29, 1000, 2, 2, 2] | _to fill_ | reference |
-| d3w | [29, 1000, 4, 4, 2] | _to fill_ | _full / cut / dropped_ |
-| d3w cut (only if timed) | [34, 38, 4, 4, 2] | _to fill_ | |
-| d3e | [18, 1000, 2, 2, 2] | _to fill_ | _kept / dropped_ |
+| base | [29, 1000, 2, 2, 2] | v36's stored games (the check replayed 28/28) | - |
+| d3w | [29, 1000, 4, 4, 2] | 398.9 | ~2.0 h |
+| d3w cut (timed in turn) | [34, 38, 4, 4, 2] | 272.5 | ~1.4 h |
+| d3e | [18, 1000, 2, 2, 2] | 381.9 | ~1.9 h |
 | d4x | native, not written | - | - |
 | safe | native, not written | - | - |
+
+Lead decision (2026-11-20, after this measurement, before any game): both arms are played at
+full breadth, over the 350 s budget. The budget is a throughput guard, not a resource - each
+arm is about 2 h on an otherwise idle CPU - and the 34-38 cut removes the deep look from
+levels 29-33, so a failure of the cut would say nothing about the arm that matches the search
+which lifted 30 Hz. `d3e` is 9% over and is the arm aimed at bands 18 and 19-28, where 039
+located the 30 Hz deficit in points a line. `d4x` and `safe` could not be timed: their native
+code is unwritten.
 
 ## 4. Combination and record attempt
 

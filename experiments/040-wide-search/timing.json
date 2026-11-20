@@ -1,0 +1,209 @@
+{
+ "experiment": "040-wide-search",
+ "seeds": [
+  41904,
+  57415,
+  42011,
+  24811
+ ],
+ "jobs": 28,
+ "copies": 7,
+ "games_a_setting": 28,
+ "rule": "measured at 28 jobs: the first 4 probe A seeds played 7 times each, mean of the 28 game times. Budget 350 s a game. Lead amendment 2026-11-20 (predeclared.md s3), made after this measurement and before any game: both arms are played at full breadth - d3w 398.9 s and d3e 381.9 s a game, ~2.0 h and ~1.9 h for 500 games at 28 jobs - because the 34-38 cut drops the deep look from levels 29-33 and would test an arm weaker than the one that lifted 30 Hz. d4x and safe need native code and are not timed here.",
+ "timed": {
+  "d3w": {
+   "search": {
+    "commit_level": 18,
+    "adjust_k": 8,
+    "adjust_max_level": 28,
+    "deep2_level": 18,
+    "deep2_k": 4,
+    "deep3": [
+     29,
+     1000,
+     4,
+     4,
+     2
+    ]
+   },
+   "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/040/timing-d3w28.jsonl",
+   "games": 28,
+   "seconds_a_game": [
+    411.8,
+    416.8,
+    406.8,
+    356.1,
+    413.8,
+    415.4,
+    403.5,
+    364.9,
+    416.3,
+    416.5,
+    405.5,
+    355.7,
+    411.7,
+    416.6,
+    412.3,
+    360.5,
+    413.3,
+    417.2,
+    411.2,
+    359.6,
+    413.5,
+    413.7,
+    403.5,
+    358.8,
+    412.7,
+    415.3,
+    409.4,
+    357.2
+   ],
+   "mean_seconds_a_game": 398.9142857142857,
+   "mean_score": 1963770.0,
+   "wall_seconds": 417.3
+  },
+  "d3e": {
+   "search": {
+    "commit_level": 18,
+    "adjust_k": 8,
+    "adjust_max_level": 28,
+    "deep2_level": 18,
+    "deep2_k": 4,
+    "deep3": [
+     18,
+     1000,
+     2,
+     2,
+     2
+    ]
+   },
+   "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/040/timing-d3e28.jsonl",
+   "games": 28,
+   "seconds_a_game": [
+    384.9,
+    377.0,
+    381.5,
+    382.2,
+    380.1,
+    381.6,
+    382.0,
+    381.2,
+    382.2,
+    381.5,
+    377.2,
+    383.3,
+    381.9,
+    383.7,
+    383.9,
+    385.7,
+    385.4,
+    380.4,
+    381.5,
+    379.4,
+    382.3,
+    380.5,
+    381.3,
+    382.5,
+    386.6,
+    381.2,
+    382.3,
+    378.6
+   ],
+   "mean_seconds_a_game": 381.85357142857146,
+   "mean_score": 1951100.0,
+   "wall_seconds": 386.7
+  },
+  "d3w_cut": {
+   "search": {
+    "commit_level": 18,
+    "adjust_k": 8,
+    "adjust_max_level": 28,
+    "deep2_level": 18,
+    "deep2_k": 4,
+    "deep3": [
+     34,
+     38,
+     4,
+     4,
+     2
+    ]
+   },
+   "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/040/timing-d3w_cut28.jsonl",
+   "games": 28,
+   "seconds_a_game": [
+    281.5,
+    278.3,
+    257.1,
+    278.1,
+    283.0,
+    277.9,
+    252.5,
+    281.5,
+    279.4,
+    276.7,
+    254.0,
+    278.3,
+    278.9,
+    277.6,
+    251.5,
+    281.7,
+    275.9,
+    272.7,
+    255.6,
+    281.7,
+    279.7,
+    273.8,
+    256.3,
+    280.6,
+    274.9,
+    275.0,
+    255.8,
+    279.0
+   ],
+   "mean_seconds_a_game": 272.4642857142857,
+   "mean_score": 1900675.0,
+   "wall_seconds": 283.1
+  }
+ },
+ "decision": {
+  "d3w": {
+   "deep3": [
+    29,
+    1000,
+    4,
+    4,
+    2
+   ],
+   "dropped": false,
+   "reason": "398.9 s a game, over 350: the 34-38 cut (272.5 s) drops the deep look from levels 29-33; lead kept full breadth, predeclared.md s3"
+  },
+  "d3e": {
+   "deep3": [
+    18,
+    1000,
+    2,
+    2,
+    2
+   ],
+   "dropped": false,
+   "reason": "381.9 s a game, 9% over 350: kept, aimed at bands 18 and 19-28 where 039 located the 30 Hz deficit in points a line; predeclared.md s3"
+  }
+ },
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "704b7f0d0fe38a4a88b972a3aa58ae7e3f4f0d7d",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
