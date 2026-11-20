@@ -411,6 +411,14 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
+**Status: in progress. Option B's step 0 is done (2026-11-21): all three target recipes fail
+all three bar parts (risk bias 34.6 / 42.2 / 30.0 against a 13.895 limit; one-piece
+agreement 65.6%% / 29.2%% / 49.5%% against 86%%; garbage gap -11.14 / -3.28 / -15.62 against
+-3.0), none marginal, and the baseline refit reproduces 036 within seed noise. Real-outcome
+targets are ~98%% luck at this sample (between-prefix sd 1.645 against within-prefix 11.276
+Tetrises), so V18's calibration is closed with this network and these data; option C is
+running its step 0. Numbers in .**
+
 Choose by this table, at the format that is further from its target unless the owner
 says otherwise. Each option runs its cheap offline test first, with the bar fixed before.
 
