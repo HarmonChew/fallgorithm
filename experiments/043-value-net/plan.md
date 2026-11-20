@@ -13,9 +13,11 @@ The owner runs step 0 after reviewing the draft.
   (`runs/036-data/stage2/targets3.npz`) with 036's fit settings and seed. This is the
   "present network" of the bar.
 * `wide`: 231 -> 512 -> 256 -> 1. To keep everything else identical, including the warm
-  start, v36's V18 is widened function-preservingly (Net2Net: every hidden unit copied,
-  its outgoing weights halved), the copies' incoming weights get 1% noise (torch
-  generator seed 43) to break the symmetry, and the fit is the baseline's: the same
+  start, v36's V18 is widened by Net2Net (every hidden unit copied, its outgoing weights
+  shared out; the noiseless widening is function-preserving), the copies' incoming weights
+  get 1% noise (torch generator seed 43) to break the symmetry - so the wide arm's actual
+  start is not the narrow function, it can differ by up to ~1.4 Tetrises - and the fit is
+  the baseline's: the same
   targets, settings, seed and batch draws.
 * `allband` (one network for the whole game, lines as an input): **not fitted**. 036's
   stage 1 and stage 3 both teach 230-319; the only stored boards at 320 or more are the

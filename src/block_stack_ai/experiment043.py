@@ -102,7 +102,9 @@ def widen(model: e20.ValueNet, hidden: int, hidden2: int, noise: float,
     """Net2Net widening of a folded (mean 0, std 1) network to ``hidden`` x ``hidden2``:
     each unit is copied (round robin), the copies' outgoing weights shared out so the
     function is unchanged, then the copies' incoming weights get Gaussian noise of
-    ``noise`` x that layer's weight std to break the symmetry. The global torch RNG is
+    ``noise`` x that layer's weight std to break the symmetry. Only the noiseless widening
+    is function-preserving: with noise > 0 the start differs from the narrow network by up
+    to a few Tetrises (1.42 at noise 0.01 in the step-0 look). The global torch RNG is
     left as it was, so the fit draws the same batches as the narrow network's."""
     first, _, second, _, third = model.layers
     n1, n2 = first.out_features, second.out_features
