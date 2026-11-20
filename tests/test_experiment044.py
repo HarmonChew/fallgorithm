@@ -138,3 +138,111 @@ def test_board_job_on_an_empty_board_agrees_with_its_own_choice():
                           e44._settled_row(columns, cleared, 1, piece), arms)["c036"]
     assert again["same"] and "deep_value" not in again
     assert math.isfinite(again["search_seconds"])
+
+
+# ---------------------------------------------------------------- step 0b: relabel sample
+
+def test_relabel_networks_are_rounds_0_to_2_only():
+    assert e44.relabel_network(0) == "experiments/032-v18-search-taught/value_sweep9.bin"
+    assert e44.relabel_network(1).endswith("stage2/value_sweep1.bin")
+    assert e44.relabel_network(2).endswith("stage2/value_sweep2.bin")
+    for index in (3, 4, 5, -1):
+        with pytest.raises(ValueError):
+            e44.relabel_network(index)
+
+
+def test_sample_rows_is_seeded_below_230_and_never_rounds_3_to_5():
+    kind = np.array([0, 0, 1, 1, 2, 0, 1, 2, 1, 0] * 20, np.int8)
+    rounds = np.array([0, 1, 2] * 66 + [0, 1], np.int8)
+    first = e44.sample_rows(kind, rounds, 50, seed=45)
+    np.testing.assert_array_equal(first, e44.sample_rows(kind, rounds, 50, seed=45))
+    assert not np.array_equal(first, e44.sample_rows(kind, rounds, 50, seed=46))
+    assert len(set(first)) == 50 and np.all(kind[first] < 2)
+    # a prefix of a larger draw, and all the eligible rows when more are asked
+    np.testing.assert_array_equal(e44.sample_rows(kind, rounds, 20, seed=45), first[:20])
+    assert sorted(e44.sample_rows(kind, rounds, 10_000, seed=45)) == list(np.flatnonzero(kind < 2))
+    for later in (3, 4, 5):
+        bad = rounds.copy()
+        bad[7] = later
+        with pytest.raises(ValueError):
+            e44.sample_rows(kind, bad, 50, seed=45)
+
+
+def test_rounds_of_cache_rows_follow_036s_layout():
+    below = [np.array([True, False, True]), np.array([True, True]), np.array([False, True])]
+    played, local = e44.played_origin(below)
+    np.testing.assert_array_equal(played, [0, 0, 1, 1, 2])
+    np.testing.assert_array_equal(local, [0, 2, 0, 1, 1])
+    # children per part (their lines); split 230: below first in part order, then the rest
+    low, high = e44.child_origin([np.array([10, 240]), np.array([229]),
+                                  np.array([230, 5, 7])], 230)
+    np.testing.assert_array_equal(low, [0, 1, 2, 2])
+    np.testing.assert_array_equal(high, [0, 2])
+    kind = np.array([0] * 5 + [1] * 4 + [2] * 2, np.int8)
+    np.testing.assert_array_equal(e44.row_rounds(kind, played, low, high),
+                                  [0, 0, 1, 1, 2, 0, 1, 2, 2, 0, 2])
+    with pytest.raises(ValueError):
+        e44.row_rounds(kind[::-1], played, low, high)
+
+
+def test_deep_target_join_takes_stored_from_the_cache_and_checks_it():
+    goal = np.array([1.0, 2.0, 3.0, 4.0, 5.0], np.float32)
+    kind = np.array([0, 1, 0, 1, 2], np.int8)
+    record = {"rows": np.array([3, 0, 2]), "kind": np.array([1, 0, 0], np.int8),
+              "stored": np.array([4.0, 1.0, 3.0]), "deep": np.array([4.5, 0.5, 3.0])}
+    rows, control, treatment = e44.join_targets(goal, kind, record)
+    np.testing.assert_array_equal(rows, [3, 0, 2])
+    np.testing.assert_array_equal(control, [4.0, 1.0, 3.0])
+    np.testing.assert_array_equal(treatment, [4.5, 0.5, 3.0])
+    for change in ({"stored": np.array([4.0, 1.0, 3.5])},
+                   {"kind": np.array([1, 0, 1], np.int8)},
+                   {"rows": np.array([3, 0, 3])},
+                   {"deep": np.array([4.5, np.nan, 3.0])}):
+        with pytest.raises(ValueError):
+            e44.join_targets(goal, kind, record | change)
+
+
+# ---------------------------------------------------------------- step 0b: statistics
+
+def test_paired_statistics_on_synthetic_counts():
+    # 100 votes: 60 both, 20 treatment only, 5 control only, 15 neither
+    control = np.array([True] * 60 + [False] * 20 + [True] * 5 + [False] * 15)
+    treatment = np.array([True] * 60 + [True] * 20 + [False] * 5 + [False] * 15)
+    found = e44.paired_arms(control, treatment)
+    assert found["votes"] == 100
+    assert (found["control_matching"], found["treatment_matching"]) == (65, 80)
+    assert (found["treatment_only"], found["control_only"]) == (20, 5)
+    assert found["difference_points"] == pytest.approx(15.0)
+    # exact two-sided McNemar on 20 vs 5: 2 * P(Binomial(25, 1/2) <= 5)
+    want = 2 * sum(math.comb(25, i) for i in range(6)) / 2 ** 25
+    assert found["mcnemar_exact_p"] == pytest.approx(want)
+    low, high = found["bootstrap_95_points"]
+    assert low < 15.0 < high and low > 0
+    # the bootstrap is seeded
+    assert e44.paired_arms(control, treatment)["bootstrap_95_points"] == [low, high]
+    same = e44.paired_arms(control, control)
+    assert same["mcnemar_exact_p"] == 1.0 and same["bootstrap_95_points"] == [0.0, 0.0]
+    with pytest.raises(ValueError):
+        e44.paired_arms(control, treatment[:-1])
+
+
+def test_primary_bar_arithmetic():
+    def r(c, t, v=2000):
+        return {"votes": v, "control_matching": c, "treatment_matching": t}
+
+    # pooled 6,000 votes: +120 matches is exactly 2 points
+    exact = e44.primary_bar({"3": r(1500, 1540), "4": r(1500, 1540), "5": r(1500, 1540)})
+    assert exact["votes"] == 6000 and exact["difference_points"] == pytest.approx(2.0)
+    assert exact["passed"] and exact["rounds_below_control"] == []
+    short = e44.primary_bar({"3": r(1500, 1540), "4": r(1500, 1540), "5": r(1500, 1539)})
+    assert not short["pooled_margin_met"] and not short["passed"]
+    # the pooled margin met but one round below control: not passed
+    dip = e44.primary_bar({"3": r(1500, 1700), "4": r(1500, 1499), "5": r(1500, 1500)})
+    assert dip["pooled_margin_met"] and dip["rounds_below_control"] == ["4"]
+    assert not dip["passed"]
+    assert e44.margin_met(100, 102, 100, 2) and not e44.margin_met(100, 101, 100, 2)
+    assert e44.secondary_bar({"3": r(1000, 1040), "4": r(1000, 1040),
+                              "5": r(1000, 1040)})["passed"]
+    assert e44.verdict(True, True) == "pass"
+    assert e44.verdict(True, False) == "marginal"
+    assert e44.verdict(False, True) == e44.verdict(False, False) == "fail"
