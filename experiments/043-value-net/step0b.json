@@ -1,0 +1,290 @@
+{
+ "experiment": "043-value-net",
+ "step": "0b",
+ "created_at": "2026-11-20T21:44:58.666815+00:00",
+ "device": "cpu",
+ "jobs": 2,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "a151553575c4eb3fd415b05efb6e06f80d0d0d92",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ },
+ "torch": "2.14.0+cu130",
+ "purpose": "step 0's two networks judged on 036 stage 2 rounds 3-5 with a paired test; no refit, no games",
+ "step0_record_sha256": "378a92184109c48533ce2853af03871f05aad750e2a6ed5b848f8a670ac0939e",
+ "networks": {
+  "baseline": {
+   "path": "experiments/043-value-net/baseline.bin",
+   "sha256": "136b3a82e624f42ff3119199b14dade1efeb1559897e725f2d78ca9cf3e998d0"
+  },
+  "wide": {
+   "path": "experiments/043-value-net/wide.bin",
+   "sha256": "a54aacb9f5ab88fd56f3ce61e1cf5947dc746e76ee549542dfc64fa265ee2aa5"
+  },
+  "v36_V18": {
+   "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+  }
+ },
+ "self_check_round3": {
+  "expected": {
+   "baseline": 86049,
+   "wide": 86532,
+   "v36_V18": 85304,
+   "round_player": 86460,
+   "votes": 116057,
+   "failed_rows": [
+    48577,
+    88919,
+    88922
+   ]
+  },
+  "passed": true
+ },
+ "bar": {
+  "margin_points": 2,
+  "rule": "100 x (wide matching - baseline matching) >= 2 x votes"
+ },
+ "rounds": {
+  "3": {
+   "path": "runs/036-data/stage2/round3.npz",
+   "sha256": "344a8d0903e3087711bab31396f8898891ee4d33075eca97ae335744f9872820",
+   "player": {
+    "path": "experiments/036-20hz-full-reteach/stage2/value_sweep3.bin",
+    "sha256": "942cde29ca9fe281c2b6e6a6d133971807dfad61c987b33aefe969757006fc2b"
+   },
+   "reconstruction": {
+    "rows": 116260,
+    "games": 200,
+    "boards_below_230": 116067,
+    "pairs": 116060,
+    "dropped_last_board_of_game": 7,
+    "dropped_child_without_piece": 0,
+    "rows_past_230_with_successor": 0,
+    "failed_reach_check": 3,
+    "failed_rows": [
+     48577,
+     88919,
+     88922
+    ],
+    "votes": 116057,
+    "seconds": 4.4
+   },
+   "agreement": {
+    "baseline": {
+     "votes": 116057,
+     "matching": 86049,
+     "no_network_choice": 0,
+     "agreement": 0.74143739714106
+    },
+    "wide": {
+     "votes": 116057,
+     "matching": 86532,
+     "no_network_choice": 0,
+     "agreement": 0.7455991452475939
+    },
+    "v36_V18": {
+     "votes": 116057,
+     "matching": 85304,
+     "no_network_choice": 0,
+     "agreement": 0.7350181376392635
+    },
+    "round_player": {
+     "votes": 116057,
+     "matching": 86460,
+     "no_network_choice": 0,
+     "agreement": 0.744978760436682
+    }
+   },
+   "choice_seconds": {
+    "baseline": 43.3,
+    "wide": 97.8,
+    "v36_V18": 43.4,
+    "round_player": 39.3
+   },
+   "paired_baseline_vs_wide": {
+    "votes": 116057,
+    "both_match": 83316,
+    "neither_match": 26792,
+    "wide_only": 3216,
+    "baseline_only": 2733,
+    "difference_points": 0.41617481065338585,
+    "mcnemar_exact_p": 4.03809449945903e-10,
+    "bootstrap_95_points": [
+     0.2808533737732321,
+     0.5471449374014493
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43,
+     "rng": "numpy default_rng, percentile interval"
+    },
+    "bar_passed": false
+   },
+   "seconds": 131.5
+  },
+  "4": {
+   "path": "runs/036-data/stage2/round4.npz",
+   "sha256": "ae66240d1a018a9db507394a137f7416e9b4499d0f8cc8f9a63c8349c86e3d81",
+   "player": {
+    "path": "experiments/036-20hz-full-reteach/stage2/value_sweep4.bin",
+    "sha256": "7f7310ecb4b5082d8f4072999289b48e6180e2f392306ea88772b0394a35da78"
+   },
+   "reconstruction": {
+    "rows": 116864,
+    "games": 200,
+    "boards_below_230": 116671,
+    "pairs": 116664,
+    "dropped_last_board_of_game": 7,
+    "dropped_child_without_piece": 0,
+    "rows_past_230_with_successor": 0,
+    "failed_reach_check": 3,
+    "failed_rows": [
+     37996,
+     63791,
+     96757
+    ],
+    "votes": 116661,
+    "seconds": 4.8
+   },
+   "agreement": {
+    "baseline": {
+     "votes": 116661,
+     "matching": 86325,
+     "no_network_choice": 0,
+     "agreement": 0.7399645125620388
+    },
+    "wide": {
+     "votes": 116661,
+     "matching": 86920,
+     "no_network_choice": 0,
+     "agreement": 0.7450647602883569
+    },
+    "v36_V18": {
+     "votes": 116661,
+     "matching": 85736,
+     "no_network_choice": 0,
+     "agreement": 0.7349156959052296
+    },
+    "round_player": {
+     "votes": 116661,
+     "matching": 86982,
+     "no_network_choice": 0,
+     "agreement": 0.7455962146732842
+    }
+   },
+   "choice_seconds": {
+    "baseline": 34.6,
+    "wide": 104.3,
+    "v36_V18": 37.7,
+    "round_player": 35.5
+   },
+   "paired_baseline_vs_wide": {
+    "votes": 116661,
+    "both_match": 83572,
+    "neither_match": 26988,
+    "wide_only": 3348,
+    "baseline_only": 2753,
+    "difference_points": 0.5100247726318136,
+    "mcnemar_exact_p": 2.7263438873570968e-14,
+    "bootstrap_95_points": [
+     0.3839972227222465,
+     0.6429097984759259
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43,
+     "rng": "numpy default_rng, percentile interval"
+    },
+    "bar_passed": false
+   },
+   "seconds": 113.8
+  },
+  "5": {
+   "path": "runs/036-data/stage2/round5.npz",
+   "sha256": "7573866ff2067d4c95393d48a91fd110a7591e28468e66dccd81b5fd2d1cd73b",
+   "player": {
+    "path": "experiments/036-20hz-full-reteach/stage2/value_sweep5.bin",
+    "sha256": "5da7ab4775a38abc8818275a50902b137c44a66bd0062ff74dfc80030fe4e13b"
+   },
+   "reconstruction": {
+    "rows": 117389,
+    "games": 200,
+    "boards_below_230": 117195,
+    "pairs": 117189,
+    "dropped_last_board_of_game": 6,
+    "dropped_child_without_piece": 0,
+    "rows_past_230_with_successor": 0,
+    "failed_reach_check": 0,
+    "failed_rows": [],
+    "votes": 117189,
+    "seconds": 4.9
+   },
+   "agreement": {
+    "baseline": {
+     "votes": 117189,
+     "matching": 85600,
+     "no_network_choice": 0,
+     "agreement": 0.7304439836503426
+    },
+    "wide": {
+     "votes": 117189,
+     "matching": 86184,
+     "no_network_choice": 0,
+     "agreement": 0.7354273865294524
+    },
+    "v36_V18": {
+     "votes": 117189,
+     "matching": 84768,
+     "no_network_choice": 0,
+     "agreement": 0.7233443411924327
+    },
+    "round_player": {
+     "votes": 117189,
+     "matching": 86848,
+     "no_network_choice": 0,
+     "agreement": 0.7410934473372074
+    }
+   },
+   "choice_seconds": {
+    "baseline": 43.5,
+    "wide": 120.1,
+    "v36_V18": 45.9,
+    "round_player": 43.7
+   },
+   "paired_baseline_vs_wide": {
+    "votes": 117189,
+    "both_match": 82935,
+    "neither_match": 28340,
+    "wide_only": 3249,
+    "baseline_only": 2665,
+    "difference_points": 0.4983402879109814,
+    "mcnemar_exact_p": 3.271998114475457e-14,
+    "bootstrap_95_points": [
+     0.3711952487008166,
+     0.6314585839967914
+    ],
+    "bootstrap": {
+     "resamples": 2000,
+     "seed": 43,
+     "rng": "numpy default_rng, percentile interval"
+    },
+    "bar_passed": false
+   },
+   "seconds": 139.0
+  }
+ },
+ "seconds": 384.3
+}

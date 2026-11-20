@@ -6,7 +6,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import time
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -27,6 +30,10 @@ WIDEN_NOISE, WIDEN_SEED = 0.01, 43
 MARGIN_POINTS = 2  # percentage points of agreement with the search over the baseline
 PLAYED_ROUND3 = "experiments/036-20hz-full-reteach/stage2/value_sweep3.bin"
 NATIVE_CHECK_BOARDS = 1000
+STEP0B_ROUNDS = (3, 4, 5)
+BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED = 2000, 43
+STEP0_ROUND3 = {"baseline": 86049, "wide": 86532, "v36_V18": 85304, "round_player": 86460,
+                "votes": 116057, "failed_rows": [48577, 88919, 88922]}
 
 
 # ---------------------------------------------------------------- the search's choices
@@ -253,13 +260,186 @@ def step0(jobs: int) -> dict[str, Any]:
     return report
 
 
+# ---------------------------------------------------------------- step 0b
+
+def round_player(index: int) -> str:
+    """The network that played 036 stage 2 round ``index`` (sweep ``index``'s V18)."""
+    if index < 1:
+        raise ValueError("round 0 was played by the stage 1 agent, not a sweep network")
+    return f"experiments/036-20hz-full-reteach/stage2/value_sweep{index}.bin"
+
+
+def vote_matches(choices: np.ndarray, d: dict[str, np.ndarray], parent: np.ndarray,
+                 child: np.ndarray, ok: np.ndarray) -> np.ndarray:
+    """Per validated vote (in ``parent[ok]`` order), whether the network's choice matched:
+    the per-board form of :func:`search_agreement`'s count."""
+    w = native.WIDTH
+    pick = choices[np.arange(len(parent)), d["last"][child].astype(int)]
+    same = ((pick[:, :w].astype(np.uint32) == d["columns"][child]).all(axis=1)
+            & (pick[:, w] == d["lines"][child]))
+    return same[ok]
+
+
+def mcnemar_exact(b: int, c: int) -> float:
+    """Exact two-sided McNemar p: 2 x P(X <= min(b, c)), X ~ Binomial(b + c, 1/2), capped
+    at 1 (computed in exact integers)."""
+    n, k = b + c, min(b, c)
+    if n == 0:
+        return 1.0
+    tail = Fraction(sum(math.comb(n, i) for i in range(k + 1)), 2 ** n)
+    return float(min(Fraction(1), 2 * tail))
+
+
+def paired_bootstrap(first: np.ndarray, second: np.ndarray,
+                     resamples: int = BOOTSTRAP_RESAMPLES,
+                     seed: int = BOOTSTRAP_SEED) -> tuple[float, float]:
+    """95% percentile interval, in percentage points, of mean(second) - mean(first) over
+    ``resamples`` resamples of the votes with replacement (both arrays resampled together)."""
+    if len(first) != len(second):
+        raise ValueError("a paired interval needs the same votes")
+    diff = second.astype(np.int8) - first.astype(np.int8)
+    n = len(diff)
+    rng = np.random.default_rng(seed)
+    means = np.empty(resamples)
+    chunk = max(1, 20_000_000 // max(1, n))
+    for start in range(0, resamples, chunk):
+        size = min(chunk, resamples - start)
+        index = rng.integers(0, n, (size, n))
+        means[start:start + size] = diff[index].mean(axis=1, dtype=np.float64)
+    low, high = np.percentile(means, [2.5, 97.5])
+    return float(100 * low), float(100 * high)
+
+
+def paired(baseline: np.ndarray, wide: np.ndarray) -> dict[str, Any]:
+    """baseline vs wide on the same votes: discordant counts, exact McNemar, bootstrap
+    interval for the agreement difference, and the 2-point bar by exact counts."""
+    b = int(np.count_nonzero(wide & ~baseline))
+    c = int(np.count_nonzero(baseline & ~wide))
+    votes = len(baseline)
+    low, high = paired_bootstrap(baseline, wide)
+    difference = int(wide.sum()) - int(baseline.sum())
+    return {"votes": votes, "both_match": int(np.count_nonzero(wide & baseline)),
+            "neither_match": int(np.count_nonzero(~wide & ~baseline)),
+            "wide_only": b, "baseline_only": c,
+            "difference_points": 100 * difference / votes,
+            "mcnemar_exact_p": mcnemar_exact(b, c),
+            "bootstrap_95_points": [low, high],
+            "bootstrap": {"resamples": BOOTSTRAP_RESAMPLES, "seed": BOOTSTRAP_SEED,
+                          "rng": "numpy default_rng, percentile interval"},
+            "bar_passed": 100 * difference >= MARGIN_POINTS * votes}
+
+
+def _self_check(found: dict[str, Any]) -> None:
+    want = STEP0_ROUND3
+    got = {name: found["agreement"][name]["matching"]
+           for name in ("baseline", "wide", "v36_V18", "round_player")}
+    got["votes"] = found["reconstruction"]["votes"]
+    got["failed_rows"] = found["reconstruction"]["failed_rows"]
+    wrong = {k: (got[k], v) for k, v in want.items() if got[k] != v}
+    if wrong:
+        raise RuntimeError(f"round 3 does not reproduce step0.json (found, expected): {wrong}")
+
+
+def step0b(jobs: int) -> dict[str, Any]:
+    if jobs not in (1, 2):
+        raise ValueError("jobs must be 1 or 2")
+    tick = time.monotonic()
+    created_at = datetime.now(timezone.utc).isoformat()
+    library = e36.library_record()
+    versions = runner._record_versions()
+    torch.set_num_threads(jobs)
+    networks = {"baseline": OUT / "baseline.bin", "wide": OUT / "wide.bin",
+                "v36_V18": e36._path(e37.V36_EARLY)}
+    step0_record = OUT / "step0.json"
+    rounds = {}
+    for index in STEP0B_ROUNDS:
+        started = time.monotonic()
+        path = e36._round_path(STAGE, index)
+        d = e23._load_npz(path)
+        parent, child, counts = search_pairs(d)
+        clock = time.monotonic()
+        ok = validate_pairs(d, parent, child)
+        reconstruction = counts | {"failed_reach_check": int(np.count_nonzero(~ok)),
+                                   "failed_rows": [int(i) for i in parent[~ok][:50]],
+                                   "votes": int(ok.sum()),
+                                   "seconds": round(time.monotonic() - clock, 1)}
+        parent_rows = e23._rows(e33._split(d, parent))
+        these = networks | {"round_player": e36._path(round_player(index))}
+
+        def judge(weights: Path) -> tuple[dict[str, Any], np.ndarray, float]:
+            clock = time.monotonic()
+            choices = e42.one_piece_choices(weights, parent_rows)
+            found = search_agreement(choices, d, parent, child, ok)
+            matches = vote_matches(choices, d, parent, child, ok)
+            if int(matches.sum()) != found["matching"]:
+                raise RuntimeError("per-vote matches disagree with search_agreement")
+            return found, matches, round(time.monotonic() - clock, 1)
+
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            judged = dict(zip(these, pool.map(judge, these.values())))
+        rounds[index] = {
+            "path": str(path.relative_to(runner.PROJECT_ROOT)), "sha256": e36._sha(path),
+            "player": {"path": round_player(index), "sha256": e36._sha(these["round_player"])},
+            "reconstruction": reconstruction,
+            "agreement": {k: v[0] for k, v in judged.items()},
+            "choice_seconds": {k: v[2] for k, v in judged.items()},
+            "paired_baseline_vs_wide": paired(judged["baseline"][1], judged["wide"][1]),
+            "seconds": round(time.monotonic() - started, 1)}
+        if index == 3:
+            _self_check(rounds[index])
+        print(f"round {index}: {reconstruction['votes']} votes, "
+              f"{rounds[index]['seconds']} s", flush=True)
+
+    report = {
+        "experiment": OUT.name, "step": "0b", "created_at": created_at, "device": "cpu",
+        "jobs": jobs, "library": library, "versions": versions, "torch": torch.__version__,
+        "purpose": "step 0's two networks judged on 036 stage 2 rounds 3-5 with a paired "
+                   "test; no refit, no games",
+        "step0_record_sha256": e36._sha(step0_record),
+        "networks": {k: {"path": e36._relative(p), "sha256": e36._sha(p)}
+                     for k, p in networks.items()},
+        "self_check_round3": {"expected": STEP0_ROUND3, "passed": True},
+        "bar": {"margin_points": MARGIN_POINTS,
+                "rule": "100 x (wide matching - baseline matching) >= 2 x votes"},
+        "rounds": {str(k): v for k, v in rounds.items()},
+        "seconds": round(time.monotonic() - tick, 1)}
+    e36._write(OUT / "step0b.json", report)
+    return report
+
+
+def step0b_table(report: dict[str, Any]) -> str:
+    names = ("baseline", "wide", "v36_V18", "round_player")
+    lines = ["| round | votes | failed reach | " + " | ".join(names)
+             + " | wide-only | baseline-only | diff (pts) | McNemar p | 95% CI (pts) | bar |",
+             "|---" * (11) + "|"]
+    for index, r in report["rounds"].items():
+        a, p = r["agreement"], r["paired_baseline_vs_wide"]
+        cells = [f"{a[n]['matching']:,} ({100 * a[n]['agreement']:.2f}%)" for n in names]
+        low, high = p["bootstrap_95_points"]
+        lines.append(
+            f"| {index} | {r['reconstruction']['votes']:,} | "
+            f"{r['reconstruction']['failed_reach_check']} | " + " | ".join(cells)
+            + f" | {p['wide_only']:,} | {p['baseline_only']:,} | "
+            f"{p['difference_points']:+.2f} | {p['mcnemar_exact_p']:.3g} | "
+            f"[{low:+.2f}, {high:+.2f}] | {'pass' if p['bar_passed'] else 'fail'} |")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     offline = commands.add_parser("step0", help="fit the wide V18 and compare search agreement")
     offline.add_argument("--jobs", type=int, choices=(1, 2), default=2,
                          help="CPU fit threads (uncached backups use one child process)")
+    again = commands.add_parser("step0b", help="judge step 0's networks on rounds 3-5, paired")
+    again.add_argument("--jobs", type=int, choices=(1, 2), default=2,
+                       help="networks judged at once (native one-piece backups)")
     args = parser.parse_args(argv)
+    if args.command == "step0b":
+        report = step0b(args.jobs)
+        print(step0b_table(report))
+        print(f"round 3 reproduces step0.json; wall {report['seconds']} s")
+        return 0
     print(json.dumps(step0(args.jobs), indent=1))
     return 0
 

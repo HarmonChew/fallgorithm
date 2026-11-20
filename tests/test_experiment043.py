@@ -108,3 +108,44 @@ def test_a_wide_export_loads_natively_with_the_same_values(tmp_path):
                                   for b in board["columns"]], np.int16)
     found = e43.native_check(model, weights, e23._rows(board))
     assert found["header"][2:] == list(e43.WIDE)
+
+
+def test_mcnemar_exact_on_known_cases():
+    assert e43.mcnemar_exact(100, 100) == 1.0
+    assert e43.mcnemar_exact(0, 0) == 1.0
+    # b=30, c=10: 2 x sum_{i<=10} C(40, i) / 2^40 = 2 x 1,221,246,132 / 1,099,511,627,776
+    assert e43.mcnemar_exact(30, 10) == pytest.approx(0.0022214337732293643, rel=1e-12)
+    assert e43.mcnemar_exact(10, 30) == e43.mcnemar_exact(30, 10)
+    assert e43.mcnemar_exact(5, 0) == pytest.approx(2 / 32)
+
+
+def test_round_player_paths():
+    assert e43.round_player(3) == e43.PLAYED_ROUND3
+    assert e43.round_player(5) == "experiments/036-20hz-full-reteach/stage2/value_sweep5.bin"
+    with pytest.raises(ValueError):
+        e43.round_player(0)
+
+
+def test_paired_bootstrap_is_seeded_and_brackets_the_difference():
+    rng = np.random.default_rng(0)
+    first = rng.random(5000) < 0.70
+    second = first.copy()
+    flip = rng.random(5000) < 0.10
+    second[flip] = rng.random(int(flip.sum())) < 0.75
+    low, high = e43.paired_bootstrap(first, second, resamples=500, seed=43)
+    assert (low, high) == e43.paired_bootstrap(first, second, resamples=500, seed=43)
+    assert (low, high) != e43.paired_bootstrap(first, second, resamples=500, seed=44)
+    diff = 100 * (second.mean() - first.mean())
+    assert low < diff < high and high - low < 2
+    same = e43.paired_bootstrap(first, first, resamples=50)
+    assert same == (0.0, 0.0)
+
+
+def test_paired_counts_and_bar():
+    base = np.array([1, 1, 0, 0, 1, 0, 0, 0, 0, 0], bool)
+    wide = np.array([1, 0, 1, 1, 1, 1, 0, 0, 0, 0], bool)
+    found = e43.paired(base, wide)
+    assert (found["wide_only"], found["baseline_only"], found["both_match"],
+            found["neither_match"]) == (3, 1, 2, 4)
+    assert found["mcnemar_exact_p"] == pytest.approx(2 * 5 / 16)
+    assert found["bar_passed"] and found["difference_points"] == pytest.approx(20.0)
