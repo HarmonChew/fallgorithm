@@ -46,12 +46,13 @@ every next piece a place to go.
   points + `NetSearcher::backup` under the band's network (V29@20 below 320, V39' from 320)
   through `native.backup_values`, as the agent sees the board. The played placement is the
   one whose board equals the next spawn's; it was found in all 491 walked decisions, always
-  within the top 8 (first in 328).
+  within the top 8 and never below 4th (ranks 1-4: 328/80/51/32, which matches v36's
+  deep2 k = 4).
 * *Every next piece a place to go* (primary, agreed with the lead): after the alternative,
   played on the real board (the engine's hidden rows included), **each of the 7 piece types**
   has a placement reachable from its spawn. The next pieces are the 7 types, not the stored
-  sequence: the engine's piece RNG advances every frame, so a different placement changes
-  which pieces follow. This is a property of the measurement, not corrected for.
+  sequence: the engine fixes the next piece at the spawn (the agent does not see it at commit),
+  and the pieces after it change with the timing (the piece RNG advances every frame). This is a property of the measurement, not corrected for.
 * *Two-ply* (stricter, labelled separately): every piece type has a reachable placement after
   which every piece type again has one.
 
@@ -81,3 +82,13 @@ Read with care: the gate is passed because the measure is weak. Every death had 
 somewhere; it does not show that the game would have lived longer (the two-ply version moves
 the distances out by under a piece). The gate cannot tell whether `d4x`/`safe` would win games
 back; only the arms' games can.
+
+Independent rereview (2026-11-20, read-only; all 176 deaths recomputed with independent code):
+at 94/176 of the found one-ply decisions the placement v36 actually played also left every
+piece type a place to go (two ply: 80/176), so the save is often the last point where the
+board still had room for every type, not a placement the search got wrong. Counting only
+decisions where the played placement fails the one-ply test gives at least 82/176 deaths
+within 4 pieces (46.6%, a lower bound), still above the bar of 59: the gate passes under
+every reading tried. `Within 4` is read as 4 pieces before the death (`GATE_PIECES = 4` in
+the script); the one-ply distances never exceed 4. Every headline number reproduced, 0
+per-game or per-death mismatches, the 3 tests pass. Fit to commit.
