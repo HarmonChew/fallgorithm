@@ -1,0 +1,9184 @@
+{
+ "source": {
+  "games": "experiments/036-20hz-full-reteach/games/heldout-v36.json.gz",
+  "sha256": "c479cbf47e3203d8ece53e66f1a16cffd09bf933317a4c5f824e30359a873d2e",
+  "arm": "v36",
+  "set": "heldout",
+  "episodes": 1000,
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "agent": {
+   "stage": 3,
+   "sweep": 1,
+   "early": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "mid": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+   "late": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "shas": [
+    "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580",
+    "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166",
+    "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+   ],
+   "v15_below_230": false
+  },
+  "search": {
+   "commit_level": 18,
+   "adjust_k": 8,
+   "adjust_max_level": 28,
+   "deep2_level": 18,
+   "deep2_k": 4,
+   "deep3": [
+    29,
+    1000,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "definitions": {
+  "decision": "one piece's spawn (first active frame); band by the lines at the spawn",
+  "max_height": "tallest of the ten columns in visible rows (top filled cell), read from the engine board at the spawn before the piece is placed (wellplan.visible_grid -> pathaware.grid_columns -> experiment035._heights)",
+  "drought": "engine stats.current_i_drought at the spawn (pieces since the last I, the current piece counted)",
+  "danger": "max_height >= 9 or drought >= 8",
+  "death": "game's final lines in 230-319 or 320-329; the death piece is the last piece spawned",
+  "top8": "commit search's first ranking at the spawn: every placement reachable from the spawn at 20 Hz (tap interval 3), points + NetSearcher::backup under the band's network (V29@20 at 230-319, V39' from 320), 8 highest; the played placement (settled board = next spawn's board) excluded",
+  "every_next_piece_a_place": "after the alternative, each of the 7 piece types has a placement reachable from its spawn (backup's children); the piece RNG advances every frame, so the stored next pieces do not carry over to an alternative",
+  "two_ply": "stricter: every first piece type has a reachable placement after which every second piece type has a reachable placement",
+  "pieces_before": "death piece index minus the decision's piece index (0 = the death piece's own decision); searched 60 pieces back"
+ },
+ "danger_230_319": {
+  "decisions": 207529,
+  "danger": 96083,
+  "share": 0.463,
+  "by_height": 73984,
+  "by_drought": 54166,
+  "games_reaching_230": 987,
+  "decisions_per_game_reaching": 210.26,
+  "danger_per_game_reaching": 97.35,
+  "danger_per_game_all_1000": 96.08,
+  "per_game_share": {
+   "n": 987,
+   "mean": 0.48,
+   "p10": 0.3571,
+   "p25": 0.40475,
+   "median": 0.4608,
+   "p75": 0.5256,
+   "p90": 0.5885199999999999,
+   "max": 1.0
+  },
+  "per_game_danger_count": {
+   "n": 987,
+   "mean": 97.35,
+   "p10": 72.0,
+   "p25": 85.0,
+   "median": 98.0,
+   "p75": 112.0,
+   "p90": 125.0,
+   "max": 163
+  }
+ },
+ "danger_230_329": {
+  "decisions": 231282,
+  "danger": 107995,
+  "share": 0.4669,
+  "danger_per_game_all_1000": 108.0
+ },
+ "deaths": {
+  "230-319": 102,
+  "320-329": 74,
+  "total": 176
+ },
+ "model_check": {
+  "deaths_where_the_death_piece_had_a_reachable_placement": 1,
+  "games_not_ending_in_game_over": 0
+ },
+ "played_rank_in_commit_ranking": {
+  "decisions_walked": 491,
+  "in_top8": 491,
+  "first": 328,
+  "not_matched": 0
+ },
+ "one_ply": {
+  "pieces_before": [
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   3,
+   1,
+   1,
+   4,
+   1,
+   2,
+   2,
+   2,
+   1,
+   3,
+   1,
+   1,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   3,
+   2,
+   1,
+   3,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   3,
+   2,
+   1,
+   2,
+   2,
+   4,
+   2,
+   3,
+   1,
+   3,
+   1,
+   2,
+   1,
+   4,
+   1,
+   1,
+   2,
+   2,
+   3,
+   4,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   2,
+   3,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   2,
+   4,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   1,
+   2,
+   3,
+   4,
+   3,
+   3,
+   1,
+   2,
+   2,
+   3,
+   4,
+   2,
+   2,
+   1,
+   3,
+   3,
+   1,
+   2,
+   1,
+   3,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   4,
+   4,
+   3,
+   1,
+   4,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   1,
+   1,
+   3,
+   2,
+   1,
+   3,
+   3,
+   2,
+   2,
+   3
+  ],
+  "seeds": [
+   55213,
+   64579,
+   18639,
+   27347,
+   44259,
+   19869,
+   33388,
+   36339,
+   14394,
+   3281,
+   46095,
+   61559,
+   41095,
+   57510,
+   61332,
+   25304,
+   58412,
+   19118,
+   38516,
+   5383,
+   773,
+   35689,
+   36659,
+   42535,
+   17319,
+   12383,
+   27057,
+   37640,
+   18865,
+   532,
+   11157,
+   59794,
+   19817,
+   38891,
+   23736,
+   28826,
+   27671,
+   20047,
+   18970,
+   54102,
+   24466,
+   9368,
+   62031,
+   40983,
+   62259,
+   10028,
+   12653,
+   15327,
+   19190,
+   20152,
+   40985,
+   26650,
+   6110,
+   43483,
+   47562,
+   58962,
+   5574,
+   29741,
+   196,
+   2298,
+   32798,
+   13118,
+   51893,
+   41460,
+   2618,
+   15124,
+   12612,
+   43895,
+   10054,
+   12759,
+   11035,
+   3243,
+   10431,
+   65370,
+   42518,
+   30858,
+   64897,
+   16332,
+   50701,
+   64878,
+   46336,
+   7230,
+   47582,
+   53827,
+   53196,
+   21195,
+   15140,
+   31866,
+   23400,
+   45130,
+   30053,
+   27715,
+   36234,
+   25406,
+   52990,
+   1392,
+   37226,
+   57515,
+   47697,
+   23328,
+   38487,
+   59682,
+   54274,
+   6013,
+   58640,
+   48273,
+   17298,
+   63559,
+   33982,
+   44413,
+   25878,
+   37372,
+   61079,
+   59883,
+   59097,
+   8789,
+   20227,
+   1965,
+   4031,
+   64551,
+   36468,
+   33801,
+   8956,
+   20311,
+   6909,
+   20098,
+   49333,
+   5876,
+   17129,
+   58993,
+   2891,
+   24315,
+   30081,
+   18490,
+   6695,
+   6881,
+   37523,
+   9002,
+   50552,
+   60341,
+   61869,
+   18399,
+   65168,
+   57744,
+   19579,
+   35054,
+   32279,
+   31478,
+   55427,
+   29605,
+   47545,
+   41761,
+   54989,
+   59519,
+   40421,
+   50159,
+   65394,
+   62015,
+   28383,
+   38035,
+   6223,
+   40347,
+   14619,
+   22288,
+   30731,
+   15343,
+   2235,
+   12983,
+   63568,
+   10395,
+   60710,
+   33218,
+   21934,
+   17050,
+   47655,
+   65232
+  ],
+  "found_within_lookback": 176,
+  "none_within_lookback": 0,
+  "summary_of_found": {
+   "n": 176,
+   "mean": 2.11,
+   "p10": 1.0,
+   "p25": 1.0,
+   "median": 2.0,
+   "p75": 3.0,
+   "p90": 3.0,
+   "max": 4
+  },
+  "histogram": {
+   "1": 49,
+   "2": 69,
+   "3": 48,
+   "4": 10
+  },
+  "within_0": 0,
+  "within_2": 118,
+  "within_4": 176,
+  "deaths": 176,
+  "fraction_within_4": 1.0,
+  "fraction_any": 1.0,
+  "by_band_within_4": {
+   "230-319": 102,
+   "320-329": 74
+  }
+ },
+ "two_ply": {
+  "pieces_before": [
+   2,
+   3,
+   1,
+   3,
+   1,
+   3,
+   2,
+   3,
+   4,
+   2,
+   1,
+   4,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   1,
+   2,
+   4,
+   6,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   5,
+   6,
+   1,
+   4,
+   1,
+   2,
+   1,
+   2,
+   3,
+   1,
+   4,
+   7,
+   2,
+   3,
+   2,
+   4,
+   2,
+   2,
+   1,
+   2,
+   2,
+   3,
+   3,
+   2,
+   1,
+   3,
+   2,
+   4,
+   2,
+   4,
+   2,
+   3,
+   1,
+   2,
+   3,
+   5,
+   1,
+   3,
+   4,
+   2,
+   3,
+   4,
+   4,
+   2,
+   2,
+   3,
+   2,
+   3,
+   1,
+   5,
+   3,
+   3,
+   3,
+   4,
+   2,
+   1,
+   3,
+   4,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   3,
+   5,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   3,
+   2,
+   4,
+   3,
+   3,
+   2,
+   1,
+   5,
+   3,
+   2,
+   5,
+   3,
+   3,
+   4,
+   3,
+   5,
+   3,
+   2,
+   3,
+   3,
+   5,
+   3,
+   4,
+   3,
+   3,
+   2,
+   4,
+   4,
+   2,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   5,
+   1,
+   2,
+   2,
+   4,
+   4,
+   3,
+   1,
+   4,
+   3,
+   4,
+   4,
+   4,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   7,
+   3,
+   1,
+   4,
+   4,
+   1,
+   4,
+   3,
+   3,
+   3,
+   3
+  ],
+  "seeds": [
+   55213,
+   64579,
+   18639,
+   27347,
+   44259,
+   19869,
+   33388,
+   36339,
+   14394,
+   3281,
+   46095,
+   61559,
+   41095,
+   57510,
+   61332,
+   25304,
+   58412,
+   19118,
+   38516,
+   5383,
+   773,
+   35689,
+   36659,
+   42535,
+   17319,
+   12383,
+   27057,
+   37640,
+   18865,
+   532,
+   11157,
+   59794,
+   19817,
+   38891,
+   23736,
+   28826,
+   27671,
+   20047,
+   18970,
+   54102,
+   24466,
+   9368,
+   62031,
+   40983,
+   62259,
+   10028,
+   12653,
+   15327,
+   19190,
+   20152,
+   40985,
+   26650,
+   6110,
+   43483,
+   47562,
+   58962,
+   5574,
+   29741,
+   196,
+   2298,
+   32798,
+   13118,
+   51893,
+   41460,
+   2618,
+   15124,
+   12612,
+   43895,
+   10054,
+   12759,
+   11035,
+   3243,
+   10431,
+   65370,
+   42518,
+   30858,
+   64897,
+   16332,
+   50701,
+   64878,
+   46336,
+   7230,
+   47582,
+   53827,
+   53196,
+   21195,
+   15140,
+   31866,
+   23400,
+   45130,
+   30053,
+   27715,
+   36234,
+   25406,
+   52990,
+   1392,
+   37226,
+   57515,
+   47697,
+   23328,
+   38487,
+   59682,
+   54274,
+   6013,
+   58640,
+   48273,
+   17298,
+   63559,
+   33982,
+   44413,
+   25878,
+   37372,
+   61079,
+   59883,
+   59097,
+   8789,
+   20227,
+   1965,
+   4031,
+   64551,
+   36468,
+   33801,
+   8956,
+   20311,
+   6909,
+   20098,
+   49333,
+   5876,
+   17129,
+   58993,
+   2891,
+   24315,
+   30081,
+   18490,
+   6695,
+   6881,
+   37523,
+   9002,
+   50552,
+   60341,
+   61869,
+   18399,
+   65168,
+   57744,
+   19579,
+   35054,
+   32279,
+   31478,
+   55427,
+   29605,
+   47545,
+   41761,
+   54989,
+   59519,
+   40421,
+   50159,
+   65394,
+   62015,
+   28383,
+   38035,
+   6223,
+   40347,
+   14619,
+   22288,
+   30731,
+   15343,
+   2235,
+   12983,
+   63568,
+   10395,
+   60710,
+   33218,
+   21934,
+   17050,
+   47655,
+   65232
+  ],
+  "found_within_lookback": 176,
+  "none_within_lookback": 0,
+  "summary_of_found": {
+   "n": 176,
+   "mean": 2.79,
+   "p10": 1.0,
+   "p25": 2.0,
+   "median": 3.0,
+   "p75": 3.0,
+   "p90": 4.0,
+   "max": 7
+  },
+  "histogram": {
+   "1": 25,
+   "2": 46,
+   "3": 65,
+   "4": 27,
+   "5": 9,
+   "6": 2,
+   "7": 2
+  },
+  "within_0": 0,
+  "within_2": 71,
+  "within_4": 163,
+  "deaths": 176,
+  "fraction_within_4": 0.9261,
+  "fraction_any": 1.0,
+  "by_band_within_4": {
+   "230-319": 95,
+   "320-329": 68
+  }
+ },
+ "gate": {
+  "rule": "fewer than a third of the deaths with such a decision within 4 pieces -> d4x and safe dropped, only the no-code arms (d3w, d3e) run",
+  "measure": "one_ply",
+  "fraction_within_4": 1.0,
+  "threshold": 0.3333,
+  "verdict": "native arms kept (d4x, safe may run)",
+  "two_ply_fraction_within_4": 0.9261
+ },
+ "per_game": [
+  {
+   "seed": 61737,
+   "lines": 331,
+   "decisions_230_319": 228,
+   "danger_230_319": 149
+  },
+  {
+   "seed": 24534,
+   "lines": 335,
+   "decisions_230_319": 226,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 27806,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 55213,
+   "lines": 296,
+   "decisions_230_319": 169,
+   "danger_230_319": 68
+  },
+  {
+   "seed": 2912,
+   "lines": 333,
+   "decisions_230_319": 208,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 21349,
+   "lines": 332,
+   "decisions_230_319": 212,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 29349,
+   "lines": 334,
+   "decisions_230_319": 203,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 38448,
+   "lines": 332,
+   "decisions_230_319": 224,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 17212,
+   "lines": 335,
+   "decisions_230_319": 216,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 56873,
+   "lines": 336,
+   "decisions_230_319": 224,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 6468,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 41269,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 64579,
+   "lines": 319,
+   "decisions_230_319": 237,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 18639,
+   "lines": 316,
+   "decisions_230_319": 225,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 14991,
+   "lines": 334,
+   "decisions_230_319": 225,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 65207,
+   "lines": 336,
+   "decisions_230_319": 201,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 15772,
+   "lines": 331,
+   "decisions_230_319": 229,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 4983,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 54274,
+   "lines": 329,
+   "decisions_230_319": 221,
+   "danger_230_319": 145
+  },
+  {
+   "seed": 16318,
+   "lines": 340,
+   "decisions_230_319": 217,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 30036,
+   "lines": 337,
+   "decisions_230_319": 227,
+   "danger_230_319": 161
+  },
+  {
+   "seed": 18968,
+   "lines": 337,
+   "decisions_230_319": 231,
+   "danger_230_319": 60
+  },
+  {
+   "seed": 53684,
+   "lines": 334,
+   "decisions_230_319": 215,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 27087,
+   "lines": 338,
+   "decisions_230_319": 214,
+   "danger_230_319": 68
+  },
+  {
+   "seed": 6013,
+   "lines": 329,
+   "decisions_230_319": 229,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 8702,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 54503,
+   "lines": 331,
+   "decisions_230_319": 228,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 10636,
+   "lines": 335,
+   "decisions_230_319": 219,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 12220,
+   "lines": 337,
+   "decisions_230_319": 221,
+   "danger_230_319": 77
+  },
+  {
+   "seed": 27347,
+   "lines": 260,
+   "decisions_230_319": 86,
+   "danger_230_319": 49
+  },
+  {
+   "seed": 23203,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 21013,
+   "lines": 337,
+   "decisions_230_319": 225,
+   "danger_230_319": 137
+  },
+  {
+   "seed": 30277,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 26711,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 98,
+   "lines": 336,
+   "decisions_230_319": 214,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 58640,
+   "lines": 322,
+   "decisions_230_319": 225,
+   "danger_230_319": 144
+  },
+  {
+   "seed": 12862,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 44259,
+   "lines": 316,
+   "decisions_230_319": 222,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 57936,
+   "lines": 330,
+   "decisions_230_319": 206,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 41212,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 25718,
+   "lines": 336,
+   "decisions_230_319": 228,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 19869,
+   "lines": 311,
+   "decisions_230_319": 216,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 33388,
+   "lines": 307,
+   "decisions_230_319": 204,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 36339,
+   "lines": 267,
+   "decisions_230_319": 111,
+   "danger_230_319": 57
+  },
+  {
+   "seed": 21672,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 27089,
+   "lines": 332,
+   "decisions_230_319": 228,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 14394,
+   "lines": 244,
+   "decisions_230_319": 41,
+   "danger_230_319": 41
+  },
+  {
+   "seed": 40162,
+   "lines": 335,
+   "decisions_230_319": 231,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 24017,
+   "lines": 333,
+   "decisions_230_319": 227,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 3281,
+   "lines": 309,
+   "decisions_230_319": 213,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 30986,
+   "lines": 339,
+   "decisions_230_319": 221,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 30815,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 4020,
+   "lines": 337,
+   "decisions_230_319": 210,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 27631,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 52272,
+   "lines": 331,
+   "decisions_230_319": 225,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 33630,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 57
+  },
+  {
+   "seed": 23173,
+   "lines": 331,
+   "decisions_230_319": 213,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 46095,
+   "lines": 317,
+   "decisions_230_319": 227,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 7166,
+   "lines": 334,
+   "decisions_230_319": 225,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 26581,
+   "lines": 331,
+   "decisions_230_319": 221,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 43327,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 61559,
+   "lines": 259,
+   "decisions_230_319": 88,
+   "danger_230_319": 53
+  },
+  {
+   "seed": 1429,
+   "lines": 334,
+   "decisions_230_319": 212,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 6317,
+   "lines": 339,
+   "decisions_230_319": 219,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 7616,
+   "lines": 340,
+   "decisions_230_319": 230,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 49894,
+   "lines": 336,
+   "decisions_230_319": 225,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 40111,
+   "lines": 339,
+   "decisions_230_319": 218,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 41095,
+   "lines": 236,
+   "decisions_230_319": 18,
+   "danger_230_319": 18
+  },
+  {
+   "seed": 62963,
+   "lines": 336,
+   "decisions_230_319": 222,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 10407,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 27292,
+   "lines": 339,
+   "decisions_230_319": 224,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 48273,
+   "lines": 329,
+   "decisions_230_319": 220,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 57510,
+   "lines": 260,
+   "decisions_230_319": 91,
+   "danger_230_319": 60
+  },
+  {
+   "seed": 46493,
+   "lines": 337,
+   "decisions_230_319": 221,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 29608,
+   "lines": 335,
+   "decisions_230_319": 210,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 32789,
+   "lines": 333,
+   "decisions_230_319": 230,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 50405,
+   "lines": 107,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 61332,
+   "lines": 296,
+   "decisions_230_319": 172,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 35111,
+   "lines": 331,
+   "decisions_230_319": 226,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 32106,
+   "lines": 333,
+   "decisions_230_319": 203,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 60109,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 27530,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 31934,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 5081,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 17298,
+   "lines": 329,
+   "decisions_230_319": 213,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 4746,
+   "lines": 332,
+   "decisions_230_319": 214,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 64948,
+   "lines": 339,
+   "decisions_230_319": 220,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 29621,
+   "lines": 338,
+   "decisions_230_319": 222,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 16732,
+   "lines": 332,
+   "decisions_230_319": 228,
+   "danger_230_319": 129
+  },
+  {
+   "seed": 25304,
+   "lines": 249,
+   "decisions_230_319": 72,
+   "danger_230_319": 36
+  },
+  {
+   "seed": 63730,
+   "lines": 332,
+   "decisions_230_319": 228,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 58412,
+   "lines": 253,
+   "decisions_230_319": 80,
+   "danger_230_319": 48
+  },
+  {
+   "seed": 55517,
+   "lines": 336,
+   "decisions_230_319": 214,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 12129,
+   "lines": 336,
+   "decisions_230_319": 222,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 7295,
+   "lines": 331,
+   "decisions_230_319": 224,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 54406,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 62980,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 29922,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 55216,
+   "lines": 332,
+   "decisions_230_319": 208,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 60800,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 8178,
+   "lines": 334,
+   "decisions_230_319": 231,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 19118,
+   "lines": 309,
+   "decisions_230_319": 212,
+   "danger_230_319": 63
+  },
+  {
+   "seed": 38516,
+   "lines": 286,
+   "decisions_230_319": 143,
+   "danger_230_319": 60
+  },
+  {
+   "seed": 53123,
+   "lines": 338,
+   "decisions_230_319": 208,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 36915,
+   "lines": 336,
+   "decisions_230_319": 222,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 32140,
+   "lines": 332,
+   "decisions_230_319": 212,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 29738,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 10095,
+   "lines": 338,
+   "decisions_230_319": 212,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 5193,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 11564,
+   "lines": 337,
+   "decisions_230_319": 220,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 65533,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 44261,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 5383,
+   "lines": 316,
+   "decisions_230_319": 216,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 63559,
+   "lines": 325,
+   "decisions_230_319": 226,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 34282,
+   "lines": 336,
+   "decisions_230_319": 222,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 17895,
+   "lines": 333,
+   "decisions_230_319": 228,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 33982,
+   "lines": 329,
+   "decisions_230_319": 218,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 39766,
+   "lines": 335,
+   "decisions_230_319": 230,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 63165,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 35522,
+   "lines": 341,
+   "decisions_230_319": 227,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 44413,
+   "lines": 326,
+   "decisions_230_319": 226,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 48261,
+   "lines": 333,
+   "decisions_230_319": 207,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 26664,
+   "lines": 337,
+   "decisions_230_319": 212,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 48564,
+   "lines": 332,
+   "decisions_230_319": 208,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 54602,
+   "lines": 336,
+   "decisions_230_319": 223,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 9179,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 8264,
+   "lines": 340,
+   "decisions_230_319": 219,
+   "danger_230_319": 134
+  },
+  {
+   "seed": 8332,
+   "lines": 339,
+   "decisions_230_319": 221,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 773,
+   "lines": 310,
+   "decisions_230_319": 207,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 11003,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 61338,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 3521,
+   "lines": 333,
+   "decisions_230_319": 238,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 25878,
+   "lines": 329,
+   "decisions_230_319": 216,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 64106,
+   "lines": 333,
+   "decisions_230_319": 210,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 37372,
+   "lines": 329,
+   "decisions_230_319": 221,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 33647,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 35689,
+   "lines": 233,
+   "decisions_230_319": 14,
+   "danger_230_319": 14
+  },
+  {
+   "seed": 61079,
+   "lines": 329,
+   "decisions_230_319": 224,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 43576,
+   "lines": 336,
+   "decisions_230_319": 221,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 25596,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 18693,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 32823,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 60
+  },
+  {
+   "seed": 65343,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 44565,
+   "lines": 330,
+   "decisions_230_319": 225,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 36659,
+   "lines": 316,
+   "decisions_230_319": 227,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 53550,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 30334,
+   "lines": 332,
+   "decisions_230_319": 220,
+   "danger_230_319": 67
+  },
+  {
+   "seed": 42535,
+   "lines": 303,
+   "decisions_230_319": 199,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 14963,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 47174,
+   "lines": 332,
+   "decisions_230_319": 204,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 59883,
+   "lines": 329,
+   "decisions_230_319": 217,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 38027,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 15918,
+   "lines": 335,
+   "decisions_230_319": 227,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 32987,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 67
+  },
+  {
+   "seed": 47388,
+   "lines": 335,
+   "decisions_230_319": 229,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 21647,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 3428,
+   "lines": 332,
+   "decisions_230_319": 224,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 57024,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 53728,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 59097,
+   "lines": 328,
+   "decisions_230_319": 225,
+   "danger_230_319": 132
+  },
+  {
+   "seed": 2703,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 136
+  },
+  {
+   "seed": 37636,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 8789,
+   "lines": 327,
+   "decisions_230_319": 222,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 2773,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 29091,
+   "lines": 333,
+   "decisions_230_319": 226,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 33598,
+   "lines": 331,
+   "decisions_230_319": 218,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 56503,
+   "lines": 338,
+   "decisions_230_319": 221,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 17319,
+   "lines": 298,
+   "decisions_230_319": 184,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 64775,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 45853,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 12320,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 46279,
+   "lines": 335,
+   "decisions_230_319": 219,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 46834,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 12334,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 8336,
+   "lines": 330,
+   "decisions_230_319": 230,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 42396,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 54724,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 48856,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 5772,
+   "lines": 336,
+   "decisions_230_319": 222,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 5655,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 60479,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 44581,
+   "lines": 335,
+   "decisions_230_319": 200,
+   "danger_230_319": 60
+  },
+  {
+   "seed": 43198,
+   "lines": 335,
+   "decisions_230_319": 210,
+   "danger_230_319": 139
+  },
+  {
+   "seed": 40059,
+   "lines": 336,
+   "decisions_230_319": 223,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 13913,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 11206,
+   "lines": 332,
+   "decisions_230_319": 214,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 55677,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 129
+  },
+  {
+   "seed": 11703,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 37293,
+   "lines": 333,
+   "decisions_230_319": 227,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 30828,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 31717,
+   "lines": 336,
+   "decisions_230_319": 210,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 12383,
+   "lines": 296,
+   "decisions_230_319": 169,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 28361,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 2149,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 27057,
+   "lines": 289,
+   "decisions_230_319": 165,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 24867,
+   "lines": 336,
+   "decisions_230_319": 214,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 20227,
+   "lines": 329,
+   "decisions_230_319": 223,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 46438,
+   "lines": 337,
+   "decisions_230_319": 224,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 25877,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 51444,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 9510,
+   "lines": 343,
+   "decisions_230_319": 223,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 1965,
+   "lines": 327,
+   "decisions_230_319": 222,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 4031,
+   "lines": 329,
+   "decisions_230_319": 225,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 53583,
+   "lines": 333,
+   "decisions_230_319": 226,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 37640,
+   "lines": 308,
+   "decisions_230_319": 196,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 31145,
+   "lines": 338,
+   "decisions_230_319": 215,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 56135,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 3137,
+   "lines": 331,
+   "decisions_230_319": 216,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 1549,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 15192,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 2723,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 10817,
+   "lines": 337,
+   "decisions_230_319": 216,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 59213,
+   "lines": 336,
+   "decisions_230_319": 209,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 56521,
+   "lines": 339,
+   "decisions_230_319": 225,
+   "danger_230_319": 129
+  },
+  {
+   "seed": 64551,
+   "lines": 328,
+   "decisions_230_319": 215,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 55525,
+   "lines": 150,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 61752,
+   "lines": 335,
+   "decisions_230_319": 221,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 13935,
+   "lines": 334,
+   "decisions_230_319": 225,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 32419,
+   "lines": 333,
+   "decisions_230_319": 233,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 58733,
+   "lines": 336,
+   "decisions_230_319": 208,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 29404,
+   "lines": 332,
+   "decisions_230_319": 227,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 35375,
+   "lines": 333,
+   "decisions_230_319": 228,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 55817,
+   "lines": 336,
+   "decisions_230_319": 206,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 47190,
+   "lines": 335,
+   "decisions_230_319": 210,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 33683,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 29242,
+   "lines": 331,
+   "decisions_230_319": 213,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 42603,
+   "lines": 338,
+   "decisions_230_319": 208,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 53201,
+   "lines": 333,
+   "decisions_230_319": 233,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 9180,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 12172,
+   "lines": 331,
+   "decisions_230_319": 230,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 9771,
+   "lines": 336,
+   "decisions_230_319": 206,
+   "danger_230_319": 55
+  },
+  {
+   "seed": 51256,
+   "lines": 330,
+   "decisions_230_319": 227,
+   "danger_230_319": 160
+  },
+  {
+   "seed": 24427,
+   "lines": 334,
+   "decisions_230_319": 225,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 18865,
+   "lines": 231,
+   "decisions_230_319": 7,
+   "danger_230_319": 7
+  },
+  {
+   "seed": 56150,
+   "lines": 332,
+   "decisions_230_319": 229,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 53940,
+   "lines": 336,
+   "decisions_230_319": 208,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 532,
+   "lines": 295,
+   "decisions_230_319": 166,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 65414,
+   "lines": 331,
+   "decisions_230_319": 225,
+   "danger_230_319": 65
+  },
+  {
+   "seed": 64903,
+   "lines": 330,
+   "decisions_230_319": 223,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 36468,
+   "lines": 329,
+   "decisions_230_319": 220,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 50009,
+   "lines": 339,
+   "decisions_230_319": 226,
+   "danger_230_319": 142
+  },
+  {
+   "seed": 35746,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 48493,
+   "lines": 332,
+   "decisions_230_319": 231,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 60736,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 13988,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 70
+  },
+  {
+   "seed": 29447,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 11049,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 11157,
+   "lines": 317,
+   "decisions_230_319": 230,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 15635,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 47658,
+   "lines": 336,
+   "decisions_230_319": 229,
+   "danger_230_319": 129
+  },
+  {
+   "seed": 575,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 58454,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 11438,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 56658,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 13025,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 33801,
+   "lines": 329,
+   "decisions_230_319": 212,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 60924,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 59794,
+   "lines": 276,
+   "decisions_230_319": 124,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 40196,
+   "lines": 337,
+   "decisions_230_319": 221,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 50987,
+   "lines": 335,
+   "decisions_230_319": 214,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 29623,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 8956,
+   "lines": 326,
+   "decisions_230_319": 216,
+   "danger_230_319": 136
+  },
+  {
+   "seed": 20311,
+   "lines": 323,
+   "decisions_230_319": 225,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 50042,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 24423,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 688,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 46057,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 22222,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 56290,
+   "lines": 333,
+   "decisions_230_319": 213,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 57637,
+   "lines": 338,
+   "decisions_230_319": 210,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 13189,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 6909,
+   "lines": 321,
+   "decisions_230_319": 237,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 58253,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 29156,
+   "lines": 332,
+   "decisions_230_319": 215,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 54704,
+   "lines": 336,
+   "decisions_230_319": 203,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 59033,
+   "lines": 338,
+   "decisions_230_319": 214,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 19161,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 9052,
+   "lines": 339,
+   "decisions_230_319": 219,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 45693,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 77
+  },
+  {
+   "seed": 19817,
+   "lines": 319,
+   "decisions_230_319": 231,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 10738,
+   "lines": 332,
+   "decisions_230_319": 208,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 20081,
+   "lines": 335,
+   "decisions_230_319": 232,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 63104,
+   "lines": 340,
+   "decisions_230_319": 225,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 47148,
+   "lines": 132,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 57049,
+   "lines": 332,
+   "decisions_230_319": 210,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 9617,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 56932,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 28831,
+   "lines": 333,
+   "decisions_230_319": 215,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 60380,
+   "lines": 339,
+   "decisions_230_319": 206,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 38891,
+   "lines": 267,
+   "decisions_230_319": 102,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 20098,
+   "lines": 322,
+   "decisions_230_319": 229,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 60372,
+   "lines": 337,
+   "decisions_230_319": 220,
+   "danger_230_319": 142
+  },
+  {
+   "seed": 18681,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 24982,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 64182,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 49333,
+   "lines": 329,
+   "decisions_230_319": 228,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 38687,
+   "lines": 96,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 4272,
+   "lines": 331,
+   "decisions_230_319": 233,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 36209,
+   "lines": 339,
+   "decisions_230_319": 210,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 41596,
+   "lines": 335,
+   "decisions_230_319": 219,
+   "danger_230_319": 70
+  },
+  {
+   "seed": 2090,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 59996,
+   "lines": 335,
+   "decisions_230_319": 234,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 61765,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 33364,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 22087,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 20250,
+   "lines": 333,
+   "decisions_230_319": 215,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 33988,
+   "lines": 337,
+   "decisions_230_319": 224,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 16608,
+   "lines": 332,
+   "decisions_230_319": 227,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 54651,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 7679,
+   "lines": 337,
+   "decisions_230_319": 216,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 42882,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 5876,
+   "lines": 329,
+   "decisions_230_319": 232,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 62616,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 17129,
+   "lines": 329,
+   "decisions_230_319": 219,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 18924,
+   "lines": 332,
+   "decisions_230_319": 217,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 8019,
+   "lines": 332,
+   "decisions_230_319": 220,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 25655,
+   "lines": 332,
+   "decisions_230_319": 209,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 17478,
+   "lines": 335,
+   "decisions_230_319": 214,
+   "danger_230_319": 141
+  },
+  {
+   "seed": 38154,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 23736,
+   "lines": 318,
+   "decisions_230_319": 224,
+   "danger_230_319": 140
+  },
+  {
+   "seed": 3432,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 5607,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 62726,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 39182,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 11586,
+   "lines": 335,
+   "decisions_230_319": 208,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 12741,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 7571,
+   "lines": 331,
+   "decisions_230_319": 221,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 23288,
+   "lines": 338,
+   "decisions_230_319": 216,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 23601,
+   "lines": 336,
+   "decisions_230_319": 221,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 45661,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 58993,
+   "lines": 325,
+   "decisions_230_319": 223,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 46887,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 36111,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 28826,
+   "lines": 231,
+   "decisions_230_319": 10,
+   "danger_230_319": 10
+  },
+  {
+   "seed": 58663,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 56061,
+   "lines": 333,
+   "decisions_230_319": 211,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 14377,
+   "lines": 330,
+   "decisions_230_319": 212,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 18769,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 2891,
+   "lines": 323,
+   "decisions_230_319": 219,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 24315,
+   "lines": 323,
+   "decisions_230_319": 228,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 61606,
+   "lines": 337,
+   "decisions_230_319": 210,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 27671,
+   "lines": 252,
+   "decisions_230_319": 71,
+   "danger_230_319": 52
+  },
+  {
+   "seed": 58472,
+   "lines": 337,
+   "decisions_230_319": 223,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 7513,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 36997,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 4409,
+   "lines": 332,
+   "decisions_230_319": 209,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 30081,
+   "lines": 325,
+   "decisions_230_319": 226,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 60276,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 23541,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 34481,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 26497,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 38282,
+   "lines": 337,
+   "decisions_230_319": 222,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 4561,
+   "lines": 333,
+   "decisions_230_319": 205,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 18490,
+   "lines": 325,
+   "decisions_230_319": 230,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 62100,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 44336,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 6695,
+   "lines": 329,
+   "decisions_230_319": 215,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 7194,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 48234,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 6881,
+   "lines": 320,
+   "decisions_230_319": 221,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 1842,
+   "lines": 330,
+   "decisions_230_319": 208,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 43034,
+   "lines": 336,
+   "decisions_230_319": 221,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 20047,
+   "lines": 236,
+   "decisions_230_319": 25,
+   "danger_230_319": 25
+  },
+  {
+   "seed": 39179,
+   "lines": 339,
+   "decisions_230_319": 215,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 10561,
+   "lines": 332,
+   "decisions_230_319": 209,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 1207,
+   "lines": 338,
+   "decisions_230_319": 217,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 21801,
+   "lines": 338,
+   "decisions_230_319": 226,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 30159,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 24074,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 35838,
+   "lines": 337,
+   "decisions_230_319": 227,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 49834,
+   "lines": 334,
+   "decisions_230_319": 212,
+   "danger_230_319": 49
+  },
+  {
+   "seed": 37523,
+   "lines": 329,
+   "decisions_230_319": 228,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 18970,
+   "lines": 311,
+   "decisions_230_319": 223,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 54102,
+   "lines": 242,
+   "decisions_230_319": 48,
+   "danger_230_319": 45
+  },
+  {
+   "seed": 15472,
+   "lines": 334,
+   "decisions_230_319": 211,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 24466,
+   "lines": 234,
+   "decisions_230_319": 7,
+   "danger_230_319": 7
+  },
+  {
+   "seed": 23936,
+   "lines": 340,
+   "decisions_230_319": 214,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 9002,
+   "lines": 326,
+   "decisions_230_319": 208,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 50552,
+   "lines": 329,
+   "decisions_230_319": 226,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 9788,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 60341,
+   "lines": 322,
+   "decisions_230_319": 227,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 13591,
+   "lines": 339,
+   "decisions_230_319": 213,
+   "danger_230_319": 136
+  },
+  {
+   "seed": 9368,
+   "lines": 261,
+   "decisions_230_319": 92,
+   "danger_230_319": 66
+  },
+  {
+   "seed": 5373,
+   "lines": 338,
+   "decisions_230_319": 209,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 8177,
+   "lines": 331,
+   "decisions_230_319": 223,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 57919,
+   "lines": 339,
+   "decisions_230_319": 211,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 8074,
+   "lines": 332,
+   "decisions_230_319": 215,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 46762,
+   "lines": 338,
+   "decisions_230_319": 215,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 11380,
+   "lines": 337,
+   "decisions_230_319": 223,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 24648,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 62031,
+   "lines": 308,
+   "decisions_230_319": 206,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 65030,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 35162,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 20449,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 43924,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 25369,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 55457,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 34694,
+   "lines": 330,
+   "decisions_230_319": 213,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 10328,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 49205,
+   "lines": 337,
+   "decisions_230_319": 207,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 28570,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 1215,
+   "lines": 335,
+   "decisions_230_319": 215,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 17300,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 17238,
+   "lines": 343,
+   "decisions_230_319": 224,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 26935,
+   "lines": 330,
+   "decisions_230_319": 222,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 37565,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 44559,
+   "lines": 334,
+   "decisions_230_319": 206,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 31232,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 39054,
+   "lines": 336,
+   "decisions_230_319": 219,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 40983,
+   "lines": 294,
+   "decisions_230_319": 175,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 13608,
+   "lines": 336,
+   "decisions_230_319": 209,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 54471,
+   "lines": 332,
+   "decisions_230_319": 232,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 48312,
+   "lines": 332,
+   "decisions_230_319": 227,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 42998,
+   "lines": 332,
+   "decisions_230_319": 210,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 50844,
+   "lines": 337,
+   "decisions_230_319": 220,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 13761,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 9423,
+   "lines": 333,
+   "decisions_230_319": 210,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 61107,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 56020,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 61869,
+   "lines": 327,
+   "decisions_230_319": 211,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 51482,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 62259,
+   "lines": 260,
+   "decisions_230_319": 86,
+   "danger_230_319": 58
+  },
+  {
+   "seed": 30015,
+   "lines": 339,
+   "decisions_230_319": 224,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 56382,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 37960,
+   "lines": 174,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 44848,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 3806,
+   "lines": 338,
+   "decisions_230_319": 220,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 10028,
+   "lines": 238,
+   "decisions_230_319": 26,
+   "danger_230_319": 26
+  },
+  {
+   "seed": 59700,
+   "lines": 336,
+   "decisions_230_319": 219,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 44887,
+   "lines": 338,
+   "decisions_230_319": 210,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 28984,
+   "lines": 343,
+   "decisions_230_319": 223,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 12653,
+   "lines": 267,
+   "decisions_230_319": 108,
+   "danger_230_319": 61
+  },
+  {
+   "seed": 60197,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 14905,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 18295,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 52152,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 22001,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 57
+  },
+  {
+   "seed": 18399,
+   "lines": 327,
+   "decisions_230_319": 214,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 62416,
+   "lines": 331,
+   "decisions_230_319": 219,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 39246,
+   "lines": 338,
+   "decisions_230_319": 211,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 15327,
+   "lines": 230,
+   "decisions_230_319": 5,
+   "danger_230_319": 5
+  },
+  {
+   "seed": 28270,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 26046,
+   "lines": 338,
+   "decisions_230_319": 228,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 19190,
+   "lines": 305,
+   "decisions_230_319": 202,
+   "danger_230_319": 132
+  },
+  {
+   "seed": 32189,
+   "lines": 199,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 16184,
+   "lines": 335,
+   "decisions_230_319": 232,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 36118,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 29751,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 17026,
+   "lines": 335,
+   "decisions_230_319": 208,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 52916,
+   "lines": 335,
+   "decisions_230_319": 210,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 25764,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 35964,
+   "lines": 330,
+   "decisions_230_319": 213,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 38710,
+   "lines": 334,
+   "decisions_230_319": 228,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 12981,
+   "lines": 339,
+   "decisions_230_319": 227,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 29247,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 11879,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 58553,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 20161,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 43335,
+   "lines": 336,
+   "decisions_230_319": 216,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 16607,
+   "lines": 335,
+   "decisions_230_319": 231,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 42839,
+   "lines": 335,
+   "decisions_230_319": 221,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 60837,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 153
+  },
+  {
+   "seed": 19747,
+   "lines": 338,
+   "decisions_230_319": 215,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 164,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 38505,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 39640,
+   "lines": 343,
+   "decisions_230_319": 216,
+   "danger_230_319": 68
+  },
+  {
+   "seed": 56294,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 45920,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 20152,
+   "lines": 291,
+   "decisions_230_319": 158,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 23296,
+   "lines": 337,
+   "decisions_230_319": 221,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 41501,
+   "lines": 330,
+   "decisions_230_319": 237,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 816,
+   "lines": 331,
+   "decisions_230_319": 218,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 25968,
+   "lines": 333,
+   "decisions_230_319": 215,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 65168,
+   "lines": 329,
+   "decisions_230_319": 229,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 59849,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 57744,
+   "lines": 324,
+   "decisions_230_319": 222,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 9259,
+   "lines": 339,
+   "decisions_230_319": 224,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 46974,
+   "lines": 331,
+   "decisions_230_319": 217,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 26349,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 44518,
+   "lines": 332,
+   "decisions_230_319": 227,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 16287,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 19579,
+   "lines": 329,
+   "decisions_230_319": 240,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 24700,
+   "lines": 336,
+   "decisions_230_319": 200,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 35054,
+   "lines": 329,
+   "decisions_230_319": 226,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 57017,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 40985,
+   "lines": 299,
+   "decisions_230_319": 187,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 26650,
+   "lines": 311,
+   "decisions_230_319": 221,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 32054,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 9160,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 59578,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 138
+  },
+  {
+   "seed": 32279,
+   "lines": 322,
+   "decisions_230_319": 232,
+   "danger_230_319": 137
+  },
+  {
+   "seed": 24113,
+   "lines": 335,
+   "decisions_230_319": 232,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 61603,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 52953,
+   "lines": 334,
+   "decisions_230_319": 215,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 52639,
+   "lines": 336,
+   "decisions_230_319": 208,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 31276,
+   "lines": 335,
+   "decisions_230_319": 227,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 31478,
+   "lines": 323,
+   "decisions_230_319": 214,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 6404,
+   "lines": 334,
+   "decisions_230_319": 214,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 48525,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 57446,
+   "lines": 338,
+   "decisions_230_319": 209,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 51995,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 29800,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 16233,
+   "lines": 338,
+   "decisions_230_319": 225,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 27380,
+   "lines": 334,
+   "decisions_230_319": 225,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 6110,
+   "lines": 307,
+   "decisions_230_319": 212,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 43483,
+   "lines": 281,
+   "decisions_230_319": 136,
+   "danger_230_319": 65
+  },
+  {
+   "seed": 59292,
+   "lines": 337,
+   "decisions_230_319": 226,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 47562,
+   "lines": 262,
+   "decisions_230_319": 94,
+   "danger_230_319": 36
+  },
+  {
+   "seed": 38849,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 61242,
+   "lines": 338,
+   "decisions_230_319": 229,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 18392,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 21724,
+   "lines": 334,
+   "decisions_230_319": 212,
+   "danger_230_319": 57
+  },
+  {
+   "seed": 38383,
+   "lines": 335,
+   "decisions_230_319": 216,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 15238,
+   "lines": 331,
+   "decisions_230_319": 228,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 25410,
+   "lines": 333,
+   "decisions_230_319": 228,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 55427,
+   "lines": 329,
+   "decisions_230_319": 228,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 17899,
+   "lines": 335,
+   "decisions_230_319": 226,
+   "danger_230_319": 136
+  },
+  {
+   "seed": 30971,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 35353,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 60868,
+   "lines": 331,
+   "decisions_230_319": 220,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 62392,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 64096,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 61349,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 64376,
+   "lines": 336,
+   "decisions_230_319": 227,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 65160,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 30177,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 39936,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 56807,
+   "lines": 334,
+   "decisions_230_319": 210,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 48864,
+   "lines": 333,
+   "decisions_230_319": 210,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 21872,
+   "lines": 333,
+   "decisions_230_319": 230,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 57205,
+   "lines": 339,
+   "decisions_230_319": 222,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 17022,
+   "lines": 336,
+   "decisions_230_319": 214,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 29675,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 5796,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 29605,
+   "lines": 327,
+   "decisions_230_319": 228,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 25854,
+   "lines": 332,
+   "decisions_230_319": 217,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 31549,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 89
+  },
+  {
+   "seed": 32915,
+   "lines": 336,
+   "decisions_230_319": 210,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 20077,
+   "lines": 336,
+   "decisions_230_319": 224,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 41723,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 1732,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 56885,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 28404,
+   "lines": 335,
+   "decisions_230_319": 214,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 47545,
+   "lines": 322,
+   "decisions_230_319": 221,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 36218,
+   "lines": 332,
+   "decisions_230_319": 226,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 54564,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 60897,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 52719,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 139
+  },
+  {
+   "seed": 58962,
+   "lines": 252,
+   "decisions_230_319": 69,
+   "danger_230_319": 43
+  },
+  {
+   "seed": 26399,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 65366,
+   "lines": 335,
+   "decisions_230_319": 226,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 40953,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 5574,
+   "lines": 303,
+   "decisions_230_319": 184,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 25068,
+   "lines": 334,
+   "decisions_230_319": 228,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 29741,
+   "lines": 245,
+   "decisions_230_319": 53,
+   "danger_230_319": 53
+  },
+  {
+   "seed": 27443,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 55
+  },
+  {
+   "seed": 46090,
+   "lines": 333,
+   "decisions_230_319": 229,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 14911,
+   "lines": 330,
+   "decisions_230_319": 225,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 1115,
+   "lines": 336,
+   "decisions_230_319": 203,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 196,
+   "lines": 300,
+   "decisions_230_319": 181,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 56044,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 3105,
+   "lines": 333,
+   "decisions_230_319": 231,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 16033,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 63872,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 19323,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 2298,
+   "lines": 257,
+   "decisions_230_319": 86,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 16772,
+   "lines": 337,
+   "decisions_230_319": 225,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 55831,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 54853,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 32730,
+   "lines": 332,
+   "decisions_230_319": 232,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 9093,
+   "lines": 336,
+   "decisions_230_319": 216,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 45686,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 1604,
+   "lines": 333,
+   "decisions_230_319": 210,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 41761,
+   "lines": 329,
+   "decisions_230_319": 228,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 26768,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 60812,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 50308,
+   "lines": 336,
+   "decisions_230_319": 207,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 36513,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 14303,
+   "lines": 332,
+   "decisions_230_319": 207,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 65158,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 14936,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 23719,
+   "lines": 332,
+   "decisions_230_319": 218,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 32798,
+   "lines": 286,
+   "decisions_230_319": 161,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 54989,
+   "lines": 328,
+   "decisions_230_319": 232,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 44930,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 56257,
+   "lines": 339,
+   "decisions_230_319": 217,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 44053,
+   "lines": 334,
+   "decisions_230_319": 215,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 44452,
+   "lines": 334,
+   "decisions_230_319": 215,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 7846,
+   "lines": 335,
+   "decisions_230_319": 237,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 3365,
+   "lines": 335,
+   "decisions_230_319": 231,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 15488,
+   "lines": 338,
+   "decisions_230_319": 231,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 57875,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 13118,
+   "lines": 261,
+   "decisions_230_319": 83,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 28387,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 3033,
+   "lines": 331,
+   "decisions_230_319": 224,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 54116,
+   "lines": 335,
+   "decisions_230_319": 227,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 10657,
+   "lines": 331,
+   "decisions_230_319": 215,
+   "danger_230_319": 68
+  },
+  {
+   "seed": 51893,
+   "lines": 315,
+   "decisions_230_319": 226,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 45433,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 26648,
+   "lines": 337,
+   "decisions_230_319": 222,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 507,
+   "lines": 334,
+   "decisions_230_319": 234,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 64521,
+   "lines": 339,
+   "decisions_230_319": 225,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 61458,
+   "lines": 330,
+   "decisions_230_319": 224,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 18734,
+   "lines": 338,
+   "decisions_230_319": 225,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 45156,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 42713,
+   "lines": 333,
+   "decisions_230_319": 215,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 31688,
+   "lines": 334,
+   "decisions_230_319": 217,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 49915,
+   "lines": 332,
+   "decisions_230_319": 207,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 42083,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 41820,
+   "lines": 339,
+   "decisions_230_319": 226,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 41250,
+   "lines": 334,
+   "decisions_230_319": 230,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 1795,
+   "lines": 334,
+   "decisions_230_319": 207,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 60018,
+   "lines": 333,
+   "decisions_230_319": 222,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 27211,
+   "lines": 338,
+   "decisions_230_319": 210,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 3748,
+   "lines": 334,
+   "decisions_230_319": 211,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 46145,
+   "lines": 334,
+   "decisions_230_319": 224,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 10300,
+   "lines": 337,
+   "decisions_230_319": 217,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 16776,
+   "lines": 336,
+   "decisions_230_319": 216,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 27904,
+   "lines": 338,
+   "decisions_230_319": 211,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 10741,
+   "lines": 337,
+   "decisions_230_319": 226,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 26658,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 20543,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 57815,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 37714,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 57083,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 17715,
+   "lines": 334,
+   "decisions_230_319": 211,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 26752,
+   "lines": 334,
+   "decisions_230_319": 219,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 41460,
+   "lines": 276,
+   "decisions_230_319": 140,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 23668,
+   "lines": 331,
+   "decisions_230_319": 221,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 14314,
+   "lines": 332,
+   "decisions_230_319": 210,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 2618,
+   "lines": 304,
+   "decisions_230_319": 192,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 37822,
+   "lines": 334,
+   "decisions_230_319": 212,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 7664,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 15124,
+   "lines": 242,
+   "decisions_230_319": 38,
+   "danger_230_319": 38
+  },
+  {
+   "seed": 54265,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 64277,
+   "lines": 338,
+   "decisions_230_319": 216,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 39883,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 12612,
+   "lines": 308,
+   "decisions_230_319": 215,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 43895,
+   "lines": 236,
+   "decisions_230_319": 15,
+   "danger_230_319": 15
+  },
+  {
+   "seed": 6309,
+   "lines": 337,
+   "decisions_230_319": 226,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 21242,
+   "lines": 339,
+   "decisions_230_319": 227,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 57032,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 64691,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 1355,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 42095,
+   "lines": 339,
+   "decisions_230_319": 209,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 24123,
+   "lines": 334,
+   "decisions_230_319": 230,
+   "danger_230_319": 148
+  },
+  {
+   "seed": 46245,
+   "lines": 338,
+   "decisions_230_319": 221,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 50260,
+   "lines": 339,
+   "decisions_230_319": 219,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 6579,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 307,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 9115,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 24819,
+   "lines": 334,
+   "decisions_230_319": 224,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 13010,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 59055,
+   "lines": 337,
+   "decisions_230_319": 227,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 59519,
+   "lines": 328,
+   "decisions_230_319": 222,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 10054,
+   "lines": 246,
+   "decisions_230_319": 47,
+   "danger_230_319": 45
+  },
+  {
+   "seed": 10343,
+   "lines": 341,
+   "decisions_230_319": 226,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 11628,
+   "lines": 334,
+   "decisions_230_319": 210,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 12759,
+   "lines": 264,
+   "decisions_230_319": 106,
+   "danger_230_319": 49
+  },
+  {
+   "seed": 3333,
+   "lines": 337,
+   "decisions_230_319": 226,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 53907,
+   "lines": 334,
+   "decisions_230_319": 211,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 64265,
+   "lines": 335,
+   "decisions_230_319": 226,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 57557,
+   "lines": 336,
+   "decisions_230_319": 216,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 11035,
+   "lines": 290,
+   "decisions_230_319": 159,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 60883,
+   "lines": 332,
+   "decisions_230_319": 215,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 1644,
+   "lines": 331,
+   "decisions_230_319": 236,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 19818,
+   "lines": 336,
+   "decisions_230_319": 215,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 55796,
+   "lines": 142,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 44471,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 56810,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 48812,
+   "lines": 330,
+   "decisions_230_319": 212,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 55239,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 40421,
+   "lines": 325,
+   "decisions_230_319": 229,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 2822,
+   "lines": 336,
+   "decisions_230_319": 224,
+   "danger_230_319": 132
+  },
+  {
+   "seed": 15803,
+   "lines": 335,
+   "decisions_230_319": 227,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 37405,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 879,
+   "lines": 340,
+   "decisions_230_319": 205,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 38483,
+   "lines": 330,
+   "decisions_230_319": 226,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 47832,
+   "lines": 336,
+   "decisions_230_319": 228,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 59966,
+   "lines": 338,
+   "decisions_230_319": 214,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 41183,
+   "lines": 340,
+   "decisions_230_319": 214,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 41830,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 8752,
+   "lines": 341,
+   "decisions_230_319": 228,
+   "danger_230_319": 135
+  },
+  {
+   "seed": 40838,
+   "lines": 337,
+   "decisions_230_319": 225,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 21417,
+   "lines": 337,
+   "decisions_230_319": 216,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 25913,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 65
+  },
+  {
+   "seed": 52648,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 29345,
+   "lines": 336,
+   "decisions_230_319": 228,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 44076,
+   "lines": 332,
+   "decisions_230_319": 216,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 36128,
+   "lines": 340,
+   "decisions_230_319": 216,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 59085,
+   "lines": 331,
+   "decisions_230_319": 229,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 4356,
+   "lines": 331,
+   "decisions_230_319": 228,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 398,
+   "lines": 336,
+   "decisions_230_319": 230,
+   "danger_230_319": 142
+  },
+  {
+   "seed": 14068,
+   "lines": 335,
+   "decisions_230_319": 216,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 7729,
+   "lines": 337,
+   "decisions_230_319": 211,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 6519,
+   "lines": 339,
+   "decisions_230_319": 204,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 30725,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 39137,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 50427,
+   "lines": 334,
+   "decisions_230_319": 215,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 29308,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 76
+  },
+  {
+   "seed": 13817,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 47989,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 38249,
+   "lines": 334,
+   "decisions_230_319": 226,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 3243,
+   "lines": 300,
+   "decisions_230_319": 178,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 47394,
+   "lines": 336,
+   "decisions_230_319": 221,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 27118,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 13802,
+   "lines": 338,
+   "decisions_230_319": 208,
+   "danger_230_319": 150
+  },
+  {
+   "seed": 50159,
+   "lines": 325,
+   "decisions_230_319": 232,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 29513,
+   "lines": 336,
+   "decisions_230_319": 225,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 10431,
+   "lines": 281,
+   "decisions_230_319": 145,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 51887,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 58727,
+   "lines": 147,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 62367,
+   "lines": 335,
+   "decisions_230_319": 231,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 25830,
+   "lines": 333,
+   "decisions_230_319": 211,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 25392,
+   "lines": 335,
+   "decisions_230_319": 226,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 48393,
+   "lines": 335,
+   "decisions_230_319": 215,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 44445,
+   "lines": 339,
+   "decisions_230_319": 227,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 47784,
+   "lines": 340,
+   "decisions_230_319": 223,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 58307,
+   "lines": 335,
+   "decisions_230_319": 207,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 15271,
+   "lines": 332,
+   "decisions_230_319": 227,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 7310,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 5863,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 20463,
+   "lines": 338,
+   "decisions_230_319": 221,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 45516,
+   "lines": 334,
+   "decisions_230_319": 208,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 48319,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 64
+  },
+  {
+   "seed": 43045,
+   "lines": 332,
+   "decisions_230_319": 226,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 61168,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 37465,
+   "lines": 337,
+   "decisions_230_319": 224,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 40665,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 28288,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 65370,
+   "lines": 278,
+   "decisions_230_319": 129,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 1260,
+   "lines": 332,
+   "decisions_230_319": 210,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 7401,
+   "lines": 332,
+   "decisions_230_319": 215,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 29541,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 15553,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 45139,
+   "lines": 335,
+   "decisions_230_319": 210,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 54240,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 64946,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 53442,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 69
+  },
+  {
+   "seed": 43127,
+   "lines": 333,
+   "decisions_230_319": 223,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 42518,
+   "lines": 305,
+   "decisions_230_319": 201,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 19313,
+   "lines": 334,
+   "decisions_230_319": 228,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 65394,
+   "lines": 325,
+   "decisions_230_319": 231,
+   "danger_230_319": 132
+  },
+  {
+   "seed": 1507,
+   "lines": 336,
+   "decisions_230_319": 227,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 33296,
+   "lines": 338,
+   "decisions_230_319": 206,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 48910,
+   "lines": 330,
+   "decisions_230_319": 211,
+   "danger_230_319": 61
+  },
+  {
+   "seed": 52317,
+   "lines": 334,
+   "decisions_230_319": 211,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 62015,
+   "lines": 329,
+   "decisions_230_319": 217,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 55350,
+   "lines": 331,
+   "decisions_230_319": 213,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 18386,
+   "lines": 330,
+   "decisions_230_319": 219,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 40751,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 109
+  },
+  {
+   "seed": 25123,
+   "lines": 339,
+   "decisions_230_319": 220,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 60132,
+   "lines": 342,
+   "decisions_230_319": 210,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 44798,
+   "lines": 335,
+   "decisions_230_319": 227,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 12257,
+   "lines": 333,
+   "decisions_230_319": 209,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 55132,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 22034,
+   "lines": 336,
+   "decisions_230_319": 226,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 49812,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 67
+  },
+  {
+   "seed": 48134,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 28383,
+   "lines": 329,
+   "decisions_230_319": 212,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 47651,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 60279,
+   "lines": 334,
+   "decisions_230_319": 231,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 13570,
+   "lines": 334,
+   "decisions_230_319": 209,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 15525,
+   "lines": 331,
+   "decisions_230_319": 223,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 33811,
+   "lines": 334,
+   "decisions_230_319": 221,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 42279,
+   "lines": 336,
+   "decisions_230_319": 219,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 22592,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 32175,
+   "lines": 172,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 38035,
+   "lines": 325,
+   "decisions_230_319": 221,
+   "danger_230_319": 139
+  },
+  {
+   "seed": 18861,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 146
+  },
+  {
+   "seed": 17437,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 4664,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 55441,
+   "lines": 330,
+   "decisions_230_319": 229,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 51607,
+   "lines": 332,
+   "decisions_230_319": 225,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 6223,
+   "lines": 329,
+   "decisions_230_319": 208,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 8899,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 42627,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 21177,
+   "lines": 330,
+   "decisions_230_319": 230,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 30858,
+   "lines": 307,
+   "decisions_230_319": 216,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 64897,
+   "lines": 312,
+   "decisions_230_319": 212,
+   "danger_230_319": 134
+  },
+  {
+   "seed": 14605,
+   "lines": 337,
+   "decisions_230_319": 210,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 3223,
+   "lines": 188,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 5647,
+   "lines": 331,
+   "decisions_230_319": 219,
+   "danger_230_319": 128
+  },
+  {
+   "seed": 48054,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 64
+  },
+  {
+   "seed": 57239,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 33883,
+   "lines": 332,
+   "decisions_230_319": 210,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 63833,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 50723,
+   "lines": 332,
+   "decisions_230_319": 208,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 63206,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 56
+  },
+  {
+   "seed": 21546,
+   "lines": 337,
+   "decisions_230_319": 215,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 33088,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 20662,
+   "lines": 333,
+   "decisions_230_319": 226,
+   "danger_230_319": 73
+  },
+  {
+   "seed": 9515,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 15700,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 53321,
+   "lines": 337,
+   "decisions_230_319": 208,
+   "danger_230_319": 75
+  },
+  {
+   "seed": 58599,
+   "lines": 337,
+   "decisions_230_319": 214,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 14449,
+   "lines": 335,
+   "decisions_230_319": 204,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 51339,
+   "lines": 338,
+   "decisions_230_319": 213,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 30620,
+   "lines": 333,
+   "decisions_230_319": 206,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 30557,
+   "lines": 333,
+   "decisions_230_319": 210,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 35697,
+   "lines": 334,
+   "decisions_230_319": 220,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 35555,
+   "lines": 336,
+   "decisions_230_319": 227,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 27957,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 11920,
+   "lines": 333,
+   "decisions_230_319": 227,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 14687,
+   "lines": 336,
+   "decisions_230_319": 211,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 35287,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 132
+  },
+  {
+   "seed": 29686,
+   "lines": 333,
+   "decisions_230_319": 231,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 42169,
+   "lines": 333,
+   "decisions_230_319": 229,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 20598,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 106
+  },
+  {
+   "seed": 16332,
+   "lines": 232,
+   "decisions_230_319": 7,
+   "danger_230_319": 7
+  },
+  {
+   "seed": 62503,
+   "lines": 332,
+   "decisions_230_319": 225,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 34467,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 57
+  },
+  {
+   "seed": 59925,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 17777,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 23290,
+   "lines": 330,
+   "decisions_230_319": 222,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 59869,
+   "lines": 339,
+   "decisions_230_319": 213,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 63424,
+   "lines": 335,
+   "decisions_230_319": 221,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 57344,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 158
+  },
+  {
+   "seed": 50701,
+   "lines": 232,
+   "decisions_230_319": 9,
+   "danger_230_319": 9
+  },
+  {
+   "seed": 24368,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 126
+  },
+  {
+   "seed": 51708,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 40347,
+   "lines": 322,
+   "decisions_230_319": 231,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 4054,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 52175,
+   "lines": 332,
+   "decisions_230_319": 223,
+   "danger_230_319": 81
+  },
+  {
+   "seed": 30025,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 139
+  },
+  {
+   "seed": 38497,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 64878,
+   "lines": 234,
+   "decisions_230_319": 16,
+   "danger_230_319": 16
+  },
+  {
+   "seed": 28551,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 23875,
+   "lines": 334,
+   "decisions_230_319": 205,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 9425,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 55711,
+   "lines": 332,
+   "decisions_230_319": 225,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 54619,
+   "lines": 335,
+   "decisions_230_319": 225,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 32353,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 143
+  },
+  {
+   "seed": 46336,
+   "lines": 315,
+   "decisions_230_319": 225,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 61116,
+   "lines": 336,
+   "decisions_230_319": 219,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 31849,
+   "lines": 332,
+   "decisions_230_319": 209,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 50543,
+   "lines": 337,
+   "decisions_230_319": 218,
+   "danger_230_319": 153
+  },
+  {
+   "seed": 48609,
+   "lines": 337,
+   "decisions_230_319": 219,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 56514,
+   "lines": 336,
+   "decisions_230_319": 209,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 7230,
+   "lines": 230,
+   "decisions_230_319": 8,
+   "danger_230_319": 8
+  },
+  {
+   "seed": 23072,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 123
+  },
+  {
+   "seed": 35321,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 65127,
+   "lines": 335,
+   "decisions_230_319": 233,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 12864,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 57662,
+   "lines": 336,
+   "decisions_230_319": 225,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 47582,
+   "lines": 298,
+   "decisions_230_319": 181,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 51915,
+   "lines": 338,
+   "decisions_230_319": 218,
+   "danger_230_319": 66
+  },
+  {
+   "seed": 53827,
+   "lines": 316,
+   "decisions_230_319": 229,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 22359,
+   "lines": 339,
+   "decisions_230_319": 209,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 14619,
+   "lines": 323,
+   "decisions_230_319": 222,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 5172,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 53196,
+   "lines": 303,
+   "decisions_230_319": 190,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 51874,
+   "lines": 337,
+   "decisions_230_319": 213,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 31153,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 42735,
+   "lines": 340,
+   "decisions_230_319": 211,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 57192,
+   "lines": 336,
+   "decisions_230_319": 228,
+   "danger_230_319": 163
+  },
+  {
+   "seed": 62396,
+   "lines": 334,
+   "decisions_230_319": 226,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 11537,
+   "lines": 332,
+   "decisions_230_319": 220,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 24963,
+   "lines": 335,
+   "decisions_230_319": 209,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 21195,
+   "lines": 231,
+   "decisions_230_319": 9,
+   "danger_230_319": 9
+  },
+  {
+   "seed": 34613,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 88
+  },
+  {
+   "seed": 17261,
+   "lines": 335,
+   "decisions_230_319": 216,
+   "danger_230_319": 120
+  },
+  {
+   "seed": 3780,
+   "lines": 333,
+   "decisions_230_319": 212,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 48192,
+   "lines": 336,
+   "decisions_230_319": 209,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 12764,
+   "lines": 331,
+   "decisions_230_319": 224,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 18160,
+   "lines": 334,
+   "decisions_230_319": 216,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 35592,
+   "lines": 334,
+   "decisions_230_319": 205,
+   "danger_230_319": 58
+  },
+  {
+   "seed": 7446,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 18260,
+   "lines": 331,
+   "decisions_230_319": 219,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 40224,
+   "lines": 331,
+   "decisions_230_319": 225,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 32723,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 10514,
+   "lines": 333,
+   "decisions_230_319": 216,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 9623,
+   "lines": 333,
+   "decisions_230_319": 225,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 57573,
+   "lines": 331,
+   "decisions_230_319": 223,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 44268,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 19624,
+   "lines": 335,
+   "decisions_230_319": 218,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 79,
+   "lines": 331,
+   "decisions_230_319": 219,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 31971,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 14883,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 15140,
+   "lines": 246,
+   "decisions_230_319": 54,
+   "danger_230_319": 53
+  },
+  {
+   "seed": 22288,
+   "lines": 324,
+   "decisions_230_319": 220,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 18255,
+   "lines": 336,
+   "decisions_230_319": 214,
+   "danger_230_319": 91
+  },
+  {
+   "seed": 18068,
+   "lines": 332,
+   "decisions_230_319": 224,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 30731,
+   "lines": 324,
+   "decisions_230_319": 237,
+   "danger_230_319": 70
+  },
+  {
+   "seed": 58853,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 15343,
+   "lines": 329,
+   "decisions_230_319": 217,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 60833,
+   "lines": 334,
+   "decisions_230_319": 218,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 34034,
+   "lines": 339,
+   "decisions_230_319": 218,
+   "danger_230_319": 79
+  },
+  {
+   "seed": 59321,
+   "lines": 339,
+   "decisions_230_319": 226,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 31866,
+   "lines": 294,
+   "decisions_230_319": 175,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 49158,
+   "lines": 335,
+   "decisions_230_319": 212,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 23400,
+   "lines": 230,
+   "decisions_230_319": 6,
+   "danger_230_319": 6
+  },
+  {
+   "seed": 44566,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 2046,
+   "lines": 333,
+   "decisions_230_319": 228,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 45130,
+   "lines": 232,
+   "decisions_230_319": 10,
+   "danger_230_319": 10
+  },
+  {
+   "seed": 3141,
+   "lines": 335,
+   "decisions_230_319": 215,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 30053,
+   "lines": 249,
+   "decisions_230_319": 58,
+   "danger_230_319": 54
+  },
+  {
+   "seed": 61651,
+   "lines": 30,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 18276,
+   "lines": 336,
+   "decisions_230_319": 225,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 9827,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 67
+  },
+  {
+   "seed": 49261,
+   "lines": 330,
+   "decisions_230_319": 228,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 21042,
+   "lines": 335,
+   "decisions_230_319": 228,
+   "danger_230_319": 125
+  },
+  {
+   "seed": 50491,
+   "lines": 331,
+   "decisions_230_319": 226,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 9332,
+   "lines": 331,
+   "decisions_230_319": 209,
+   "danger_230_319": 110
+  },
+  {
+   "seed": 38395,
+   "lines": 333,
+   "decisions_230_319": 219,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 27715,
+   "lines": 308,
+   "decisions_230_319": 203,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 8993,
+   "lines": 332,
+   "decisions_230_319": 219,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 2235,
+   "lines": 329,
+   "decisions_230_319": 219,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 45789,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 46927,
+   "lines": 335,
+   "decisions_230_319": 217,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 25180,
+   "lines": 338,
+   "decisions_230_319": 220,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 5659,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 86
+  },
+  {
+   "seed": 60327,
+   "lines": 332,
+   "decisions_230_319": 221,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 24056,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 34962,
+   "lines": 340,
+   "decisions_230_319": 215,
+   "danger_230_319": 95
+  },
+  {
+   "seed": 36234,
+   "lines": 314,
+   "decisions_230_319": 230,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 42580,
+   "lines": 333,
+   "decisions_230_319": 214,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 12888,
+   "lines": 336,
+   "decisions_230_319": 217,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 18462,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 211,
+   "lines": 333,
+   "decisions_230_319": 228,
+   "danger_230_319": 112
+  },
+  {
+   "seed": 16821,
+   "lines": 337,
+   "decisions_230_319": 206,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 25406,
+   "lines": 304,
+   "decisions_230_319": 200,
+   "danger_230_319": 72
+  },
+  {
+   "seed": 41045,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 34350,
+   "lines": 335,
+   "decisions_230_319": 229,
+   "danger_230_319": 56
+  },
+  {
+   "seed": 57460,
+   "lines": 332,
+   "decisions_230_319": 211,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 53054,
+   "lines": 340,
+   "decisions_230_319": 202,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 44142,
+   "lines": 335,
+   "decisions_230_319": 222,
+   "danger_230_319": 104
+  },
+  {
+   "seed": 37174,
+   "lines": 333,
+   "decisions_230_319": 218,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 23018,
+   "lines": 332,
+   "decisions_230_319": 209,
+   "danger_230_319": 116
+  },
+  {
+   "seed": 46146,
+   "lines": 339,
+   "decisions_230_319": 206,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 49893,
+   "lines": 346,
+   "decisions_230_319": 219,
+   "danger_230_319": 102
+  },
+  {
+   "seed": 30721,
+   "lines": 336,
+   "decisions_230_319": 219,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 44723,
+   "lines": 336,
+   "decisions_230_319": 227,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 52990,
+   "lines": 268,
+   "decisions_230_319": 111,
+   "danger_230_319": 92
+  },
+  {
+   "seed": 9267,
+   "lines": 334,
+   "decisions_230_319": 226,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 1053,
+   "lines": 153,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 1392,
+   "lines": 275,
+   "decisions_230_319": 118,
+   "danger_230_319": 59
+  },
+  {
+   "seed": 23243,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 12983,
+   "lines": 328,
+   "decisions_230_319": 209,
+   "danger_230_319": 117
+  },
+  {
+   "seed": 23748,
+   "lines": 337,
+   "decisions_230_319": 222,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 63568,
+   "lines": 325,
+   "decisions_230_319": 224,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 61086,
+   "lines": 336,
+   "decisions_230_319": 220,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 51479,
+   "lines": 335,
+   "decisions_230_319": 215,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 43590,
+   "lines": 335,
+   "decisions_230_319": 223,
+   "danger_230_319": 94
+  },
+  {
+   "seed": 8824,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 10395,
+   "lines": 329,
+   "decisions_230_319": 223,
+   "danger_230_319": 111
+  },
+  {
+   "seed": 40783,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 28339,
+   "lines": 334,
+   "decisions_230_319": 229,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 37226,
+   "lines": 232,
+   "decisions_230_319": 20,
+   "danger_230_319": 20
+  },
+  {
+   "seed": 16279,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 84
+  },
+  {
+   "seed": 57515,
+   "lines": 277,
+   "decisions_230_319": 139,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 4876,
+   "lines": 337,
+   "decisions_230_319": 212,
+   "danger_230_319": 101
+  },
+  {
+   "seed": 30780,
+   "lines": 334,
+   "decisions_230_319": 208,
+   "danger_230_319": 74
+  },
+  {
+   "seed": 60640,
+   "lines": 335,
+   "decisions_230_319": 219,
+   "danger_230_319": 78
+  },
+  {
+   "seed": 23458,
+   "lines": 211,
+   "decisions_230_319": 0,
+   "danger_230_319": 0
+  },
+  {
+   "seed": 60710,
+   "lines": 328,
+   "decisions_230_319": 215,
+   "danger_230_319": 103
+  },
+  {
+   "seed": 3598,
+   "lines": 336,
+   "decisions_230_319": 221,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 31434,
+   "lines": 333,
+   "decisions_230_319": 220,
+   "danger_230_319": 100
+  },
+  {
+   "seed": 28238,
+   "lines": 338,
+   "decisions_230_319": 222,
+   "danger_230_319": 77
+  },
+  {
+   "seed": 33218,
+   "lines": 320,
+   "decisions_230_319": 220,
+   "danger_230_319": 131
+  },
+  {
+   "seed": 58298,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 105
+  },
+  {
+   "seed": 30104,
+   "lines": 338,
+   "decisions_230_319": 211,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 21934,
+   "lines": 323,
+   "decisions_230_319": 237,
+   "danger_230_319": 82
+  },
+  {
+   "seed": 60243,
+   "lines": 333,
+   "decisions_230_319": 224,
+   "danger_230_319": 114
+  },
+  {
+   "seed": 38400,
+   "lines": 331,
+   "decisions_230_319": 226,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 14361,
+   "lines": 334,
+   "decisions_230_319": 231,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 59108,
+   "lines": 334,
+   "decisions_230_319": 223,
+   "danger_230_319": 122
+  },
+  {
+   "seed": 22754,
+   "lines": 334,
+   "decisions_230_319": 227,
+   "danger_230_319": 113
+  },
+  {
+   "seed": 46666,
+   "lines": 336,
+   "decisions_230_319": 218,
+   "danger_230_319": 87
+  },
+  {
+   "seed": 64447,
+   "lines": 337,
+   "decisions_230_319": 216,
+   "danger_230_319": 96
+  },
+  {
+   "seed": 28042,
+   "lines": 334,
+   "decisions_230_319": 213,
+   "danger_230_319": 68
+  },
+  {
+   "seed": 35402,
+   "lines": 332,
+   "decisions_230_319": 222,
+   "danger_230_319": 108
+  },
+  {
+   "seed": 40724,
+   "lines": 337,
+   "decisions_230_319": 229,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 9749,
+   "lines": 336,
+   "decisions_230_319": 210,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 17050,
+   "lines": 329,
+   "decisions_230_319": 230,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 27985,
+   "lines": 336,
+   "decisions_230_319": 212,
+   "danger_230_319": 130
+  },
+  {
+   "seed": 47655,
+   "lines": 328,
+   "decisions_230_319": 212,
+   "danger_230_319": 83
+  },
+  {
+   "seed": 62775,
+   "lines": 330,
+   "decisions_230_319": 217,
+   "danger_230_319": 107
+  },
+  {
+   "seed": 52410,
+   "lines": 335,
+   "decisions_230_319": 208,
+   "danger_230_319": 97
+  },
+  {
+   "seed": 49376,
+   "lines": 334,
+   "decisions_230_319": 207,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 1575,
+   "lines": 330,
+   "decisions_230_319": 227,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 47697,
+   "lines": 257,
+   "decisions_230_319": 79,
+   "danger_230_319": 49
+  },
+  {
+   "seed": 19398,
+   "lines": 332,
+   "decisions_230_319": 224,
+   "danger_230_319": 133
+  },
+  {
+   "seed": 18874,
+   "lines": 333,
+   "decisions_230_319": 221,
+   "danger_230_319": 118
+  },
+  {
+   "seed": 44735,
+   "lines": 335,
+   "decisions_230_319": 213,
+   "danger_230_319": 63
+  },
+  {
+   "seed": 65232,
+   "lines": 329,
+   "decisions_230_319": 219,
+   "danger_230_319": 93
+  },
+  {
+   "seed": 52403,
+   "lines": 333,
+   "decisions_230_319": 217,
+   "danger_230_319": 99
+  },
+  {
+   "seed": 15835,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 121
+  },
+  {
+   "seed": 23328,
+   "lines": 270,
+   "decisions_230_319": 117,
+   "danger_230_319": 80
+  },
+  {
+   "seed": 61685,
+   "lines": 331,
+   "decisions_230_319": 227,
+   "danger_230_319": 98
+  },
+  {
+   "seed": 15709,
+   "lines": 331,
+   "decisions_230_319": 220,
+   "danger_230_319": 85
+  },
+  {
+   "seed": 38487,
+   "lines": 304,
+   "decisions_230_319": 193,
+   "danger_230_319": 127
+  },
+  {
+   "seed": 6326,
+   "lines": 335,
+   "decisions_230_319": 214,
+   "danger_230_319": 71
+  },
+  {
+   "seed": 21187,
+   "lines": 335,
+   "decisions_230_319": 220,
+   "danger_230_319": 119
+  },
+  {
+   "seed": 20821,
+   "lines": 335,
+   "decisions_230_319": 224,
+   "danger_230_319": 134
+  },
+  {
+   "seed": 14401,
+   "lines": 335,
+   "decisions_230_319": 211,
+   "danger_230_319": 115
+  },
+  {
+   "seed": 62934,
+   "lines": 331,
+   "decisions_230_319": 207,
+   "danger_230_319": 90
+  },
+  {
+   "seed": 19771,
+   "lines": 331,
+   "decisions_230_319": 221,
+   "danger_230_319": 124
+  },
+  {
+   "seed": 59682,
+   "lines": 279,
+   "decisions_230_319": 133,
+   "danger_230_319": 53
+  },
+  {
+   "seed": 59593,
+   "lines": 334,
+   "decisions_230_319": 222,
+   "danger_230_319": 98
+  }
+ ],
+ "deaths_detail": [
+  {
+   "seed": 55213,
+   "lines": 296,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 296,
+    "reachable": 19
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 296
+   }
+  },
+  {
+   "seed": 64579,
+   "lines": 319,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 319,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 319
+   }
+  },
+  {
+   "seed": 18639,
+   "lines": 316,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 316,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 316
+   }
+  },
+  {
+   "seed": 27347,
+   "lines": 260,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 260,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 260
+   }
+  },
+  {
+   "seed": 44259,
+   "lines": 316,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 316,
+    "reachable": 13
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 316
+   }
+  },
+  {
+   "seed": 19869,
+   "lines": 311,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 311,
+    "reachable": 12
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 311
+   }
+  },
+  {
+   "seed": 33388,
+   "lines": 307,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 307,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 307
+   }
+  },
+  {
+   "seed": 36339,
+   "lines": 267,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 267,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 267
+   }
+  },
+  {
+   "seed": 14394,
+   "lines": 244,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 244,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 244
+   }
+  },
+  {
+   "seed": 3281,
+   "lines": 309,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 309,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 309
+   }
+  },
+  {
+   "seed": 46095,
+   "lines": 317,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 317,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 317
+   }
+  },
+  {
+   "seed": 61559,
+   "lines": 259,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 259,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 259
+   }
+  },
+  {
+   "seed": 41095,
+   "lines": 236,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 236,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 236
+   }
+  },
+  {
+   "seed": 57510,
+   "lines": 260,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 260,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 260
+   }
+  },
+  {
+   "seed": 61332,
+   "lines": 296,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 296,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 296
+   }
+  },
+  {
+   "seed": 25304,
+   "lines": 249,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 249,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 249
+   }
+  },
+  {
+   "seed": 58412,
+   "lines": 253,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 253,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 253
+   }
+  },
+  {
+   "seed": 19118,
+   "lines": 309,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 309,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 309
+   }
+  },
+  {
+   "seed": 38516,
+   "lines": 286,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 286,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 286
+   }
+  },
+  {
+   "seed": 5383,
+   "lines": 316,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 316,
+    "reachable": 13
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 316
+   }
+  },
+  {
+   "seed": 773,
+   "lines": 310,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 310,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 310
+   }
+  },
+  {
+   "seed": 35689,
+   "lines": 233,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 233,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 6,
+    "lines": 232
+   }
+  },
+  {
+   "seed": 36659,
+   "lines": 316,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 316,
+    "reachable": 19
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 316
+   }
+  },
+  {
+   "seed": 42535,
+   "lines": 303,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 303,
+    "reachable": 24
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 303
+   }
+  },
+  {
+   "seed": 17319,
+   "lines": 298,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 298,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 298
+   }
+  },
+  {
+   "seed": 12383,
+   "lines": 296,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 296,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 296
+   }
+  },
+  {
+   "seed": 27057,
+   "lines": 289,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 289,
+    "reachable": 15
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 289
+   }
+  },
+  {
+   "seed": 37640,
+   "lines": 308,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 308,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 308
+   }
+  },
+  {
+   "seed": 18865,
+   "lines": 231,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 231,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 231
+   }
+  },
+  {
+   "seed": 532,
+   "lines": 295,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 295,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 6,
+    "lines": 294
+   }
+  },
+  {
+   "seed": 11157,
+   "lines": 317,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 317,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 317
+   }
+  },
+  {
+   "seed": 59794,
+   "lines": 276,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 276,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 276
+   }
+  },
+  {
+   "seed": 19817,
+   "lines": 319,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 319,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 319
+   }
+  },
+  {
+   "seed": 38891,
+   "lines": 267,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 267,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 267
+   }
+  },
+  {
+   "seed": 23736,
+   "lines": 318,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 318,
+    "reachable": 20
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 318
+   }
+  },
+  {
+   "seed": 28826,
+   "lines": 231,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 231,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 231
+   }
+  },
+  {
+   "seed": 27671,
+   "lines": 252,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 252,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 252
+   }
+  },
+  {
+   "seed": 20047,
+   "lines": 236,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 236,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 236
+   }
+  },
+  {
+   "seed": 18970,
+   "lines": 311,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 311,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 311
+   }
+  },
+  {
+   "seed": 54102,
+   "lines": 242,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 242,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 7,
+    "lines": 242
+   }
+  },
+  {
+   "seed": 24466,
+   "lines": 234,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 234,
+    "reachable": 20
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 234
+   }
+  },
+  {
+   "seed": 9368,
+   "lines": 261,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 261,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 261
+   }
+  },
+  {
+   "seed": 62031,
+   "lines": 308,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 308,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 308
+   }
+  },
+  {
+   "seed": 40983,
+   "lines": 294,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 294,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 294
+   }
+  },
+  {
+   "seed": 62259,
+   "lines": 260,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 260,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 260
+   }
+  },
+  {
+   "seed": 10028,
+   "lines": 238,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 238,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 238
+   }
+  },
+  {
+   "seed": 12653,
+   "lines": 267,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 267,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 267
+   }
+  },
+  {
+   "seed": 15327,
+   "lines": 230,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 230,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 230
+   }
+  },
+  {
+   "seed": 19190,
+   "lines": 305,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 305,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 305
+   }
+  },
+  {
+   "seed": 20152,
+   "lines": 291,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 291,
+    "reachable": 24
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 291
+   }
+  },
+  {
+   "seed": 40985,
+   "lines": 299,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 299,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 299
+   }
+  },
+  {
+   "seed": 26650,
+   "lines": 311,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 311,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 311
+   }
+  },
+  {
+   "seed": 6110,
+   "lines": 307,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 307,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 307
+   }
+  },
+  {
+   "seed": 43483,
+   "lines": 281,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 281,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 281
+   }
+  },
+  {
+   "seed": 47562,
+   "lines": 262,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 262,
+    "reachable": 15
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 262
+   }
+  },
+  {
+   "seed": 58962,
+   "lines": 252,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 252,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 252
+   }
+  },
+  {
+   "seed": 5574,
+   "lines": 303,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 303,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 303
+   }
+  },
+  {
+   "seed": 29741,
+   "lines": 245,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 245,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 245
+   }
+  },
+  {
+   "seed": 196,
+   "lines": 300,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 300,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 300
+   }
+  },
+  {
+   "seed": 2298,
+   "lines": 257,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 257,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 257
+   }
+  },
+  {
+   "seed": 32798,
+   "lines": 286,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 286,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 286
+   }
+  },
+  {
+   "seed": 13118,
+   "lines": 261,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 261,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 261
+   }
+  },
+  {
+   "seed": 51893,
+   "lines": 315,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 315,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 315
+   }
+  },
+  {
+   "seed": 41460,
+   "lines": 276,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 276,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 276
+   }
+  },
+  {
+   "seed": 2618,
+   "lines": 304,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 304,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 304
+   }
+  },
+  {
+   "seed": 15124,
+   "lines": 242,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 242,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 242
+   }
+  },
+  {
+   "seed": 12612,
+   "lines": 308,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 308,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 308
+   }
+  },
+  {
+   "seed": 43895,
+   "lines": 236,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 236,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 236
+   }
+  },
+  {
+   "seed": 10054,
+   "lines": 246,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 246,
+    "reachable": 23
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 246
+   }
+  },
+  {
+   "seed": 12759,
+   "lines": 264,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 264,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 264
+   }
+  },
+  {
+   "seed": 11035,
+   "lines": 290,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 290,
+    "reachable": 15
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 290
+   }
+  },
+  {
+   "seed": 3243,
+   "lines": 300,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 300,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 300
+   }
+  },
+  {
+   "seed": 10431,
+   "lines": 281,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 281,
+    "reachable": 7
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 281
+   }
+  },
+  {
+   "seed": 65370,
+   "lines": 278,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 278,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 278
+   }
+  },
+  {
+   "seed": 42518,
+   "lines": 305,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 305,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 305
+   }
+  },
+  {
+   "seed": 30858,
+   "lines": 307,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 307,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 307
+   }
+  },
+  {
+   "seed": 64897,
+   "lines": 312,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 312,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 312
+   }
+  },
+  {
+   "seed": 16332,
+   "lines": 232,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 232,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 231
+   }
+  },
+  {
+   "seed": 50701,
+   "lines": 232,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 232,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 232
+   }
+  },
+  {
+   "seed": 64878,
+   "lines": 234,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 234,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 234
+   }
+  },
+  {
+   "seed": 46336,
+   "lines": 315,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 315,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 315
+   }
+  },
+  {
+   "seed": 7230,
+   "lines": 230,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 230,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 230
+   }
+  },
+  {
+   "seed": 47582,
+   "lines": 298,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 298,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 298
+   }
+  },
+  {
+   "seed": 53827,
+   "lines": 316,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 316,
+    "reachable": 16
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 316
+   }
+  },
+  {
+   "seed": 53196,
+   "lines": 303,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 303,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 303
+   }
+  },
+  {
+   "seed": 21195,
+   "lines": 231,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 231,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 231
+   }
+  },
+  {
+   "seed": 15140,
+   "lines": 246,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 246,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 246
+   }
+  },
+  {
+   "seed": 31866,
+   "lines": 294,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 294,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 294
+   }
+  },
+  {
+   "seed": 23400,
+   "lines": 230,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 230,
+    "reachable": 15
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 230
+   }
+  },
+  {
+   "seed": 45130,
+   "lines": 232,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 232,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 232
+   }
+  },
+  {
+   "seed": 30053,
+   "lines": 249,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 249,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 249
+   }
+  },
+  {
+   "seed": 27715,
+   "lines": 308,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 308,
+    "reachable": 23
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 308
+   }
+  },
+  {
+   "seed": 36234,
+   "lines": 314,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 314,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 314
+   }
+  },
+  {
+   "seed": 25406,
+   "lines": 304,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 304,
+    "reachable": 16
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 304
+   }
+  },
+  {
+   "seed": 52990,
+   "lines": 268,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 268,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 268
+   }
+  },
+  {
+   "seed": 1392,
+   "lines": 275,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 275,
+    "reachable": 7
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 275
+   }
+  },
+  {
+   "seed": 37226,
+   "lines": 232,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 232,
+    "reachable": 7
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 232
+   }
+  },
+  {
+   "seed": 57515,
+   "lines": 277,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 277,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 277
+   }
+  },
+  {
+   "seed": 47697,
+   "lines": 257,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 257,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 257
+   }
+  },
+  {
+   "seed": 23328,
+   "lines": 270,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 270,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 270
+   }
+  },
+  {
+   "seed": 38487,
+   "lines": 304,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 304,
+    "reachable": 16
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 304
+   }
+  },
+  {
+   "seed": 59682,
+   "lines": 279,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 279,
+    "reachable": 11
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 279
+   }
+  },
+  {
+   "seed": 54274,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 6013,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 58640,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 322,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 48273,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 17298,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 63559,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 325,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 33982,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 329,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 44413,
+   "lines": 326,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 326,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 326
+   }
+  },
+  {
+   "seed": 25878,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 37372,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 61079,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 329,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 59883,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 59097,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 328,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 8789,
+   "lines": 327,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 326,
+    "reachable": 12
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 326
+   }
+  },
+  {
+   "seed": 20227,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 20
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 1965,
+   "lines": 327,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 327,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 327
+   }
+  },
+  {
+   "seed": 4031,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 64551,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 328,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 36468,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 33801,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 8956,
+   "lines": 326,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 326,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 326
+   }
+  },
+  {
+   "seed": 20311,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 323,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 6909,
+   "lines": 321,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 321,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 321
+   }
+  },
+  {
+   "seed": 20098,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 322,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 49333,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 5876,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 17129,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 7
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 58993,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 325,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 2891,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 323,
+    "reachable": 5
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 24315,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 323,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 30081,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 325,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 18490,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 325,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 6695,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 6881,
+   "lines": 320,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 320,
+    "reachable": 15
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 320
+   }
+  },
+  {
+   "seed": 37523,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 9002,
+   "lines": 326,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 326,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 326
+   }
+  },
+  {
+   "seed": 50552,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 60341,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 322,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 61869,
+   "lines": 327,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 327,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 327
+   }
+  },
+  {
+   "seed": 18399,
+   "lines": 327,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 327,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 327
+   }
+  },
+  {
+   "seed": 65168,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 57744,
+   "lines": 324,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 324,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 324
+   }
+  },
+  {
+   "seed": 19579,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 35054,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 7
+   },
+   "two_ply": {
+    "pieces_before": 5,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 32279,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 322,
+    "reachable": 10
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 31478,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 323,
+    "reachable": 17
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 55427,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 329,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 29605,
+   "lines": 327,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 327,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 327
+   }
+  },
+  {
+   "seed": 47545,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 322,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 41761,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 54989,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 328,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 59519,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 4,
+    "lines": 328,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 40421,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 325,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 50159,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 325,
+    "reachable": 4
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 65394,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 325,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 62015,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 28383,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 23
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 38035,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 325,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 6223,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 14
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 40347,
+   "lines": 322,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 322,
+    "reachable": 19
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 322
+   }
+  },
+  {
+   "seed": 14619,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 323,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 22288,
+   "lines": 324,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 324,
+    "reachable": 2
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 324
+   }
+  },
+  {
+   "seed": 30731,
+   "lines": 324,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 324,
+    "reachable": 18
+   },
+   "two_ply": {
+    "pieces_before": 2,
+    "lines": 324
+   }
+  },
+  {
+   "seed": 15343,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 7,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 2235,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 329,
+    "reachable": 12
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 12983,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 328,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 63568,
+   "lines": 325,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 325,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 325
+   }
+  },
+  {
+   "seed": 10395,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 6
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 60710,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 1,
+    "lines": 328,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 1,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 33218,
+   "lines": 320,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 320,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 4,
+    "lines": 320
+   }
+  },
+  {
+   "seed": 21934,
+   "lines": 323,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 323,
+    "reachable": 8
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 323
+   }
+  },
+  {
+   "seed": 17050,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 329,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  },
+  {
+   "seed": 47655,
+   "lines": 328,
+   "one_ply": {
+    "pieces_before": 2,
+    "lines": 328,
+    "reachable": 3
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 328
+   }
+  },
+  {
+   "seed": 65232,
+   "lines": 329,
+   "one_ply": {
+    "pieces_before": 3,
+    "lines": 329,
+    "reachable": 9
+   },
+   "two_ply": {
+    "pieces_before": 3,
+    "lines": 329
+   }
+  }
+ ],
+ "seconds": {
+  "replay": 1175.8,
+  "autopsy": 3.2,
+  "wall": 590.6
+ }
+}
