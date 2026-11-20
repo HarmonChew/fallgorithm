@@ -1,0 +1,355 @@
+{
+ "experiment": "042-v18-targets",
+ "step": 0,
+ "created_at": "2026-11-20T21:11:09.209374+00:00",
+ "device": "cpu",
+ "jobs": 2,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "3d8b73456bf782a3c61c51bca2cc2b0250266b6d",
+   "dirty": true,
+   "kind": "working-tree"
+  }
+ },
+ "torch": "2.14.0+cu130",
+ "rounds_sha256": {
+  "round0": "f9a318155916600502b5543082638352c1ebabf0015682fc702129355a50c272",
+  "round1": "8f0379489f9ee63458d8b792fa46dee7e2151eb9ae70cfa187dc9647dbd697c8",
+  "round2": "1ea2b7395d1dfb73860bdb695cfaa8ea6d3321c78d8f394fafad5462f2a886e9",
+  "round3": "344a8d0903e3087711bab31396f8898891ee4d33075eca97ae335744f9872820"
+ },
+ "target_cache_sha256": "929b37dfaa24dcbd4475c66a303556a79079a1524b766dcf7d3dd907cca175c9",
+ "target_library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "83c9b1258726dc8e66f2bc9459f39834d2c0ad101ed1180deafd48b5f12f7564",
+  "abi_version": 29
+ },
+ "handover": "experiments/036-20hz-full-reteach/stage1/value_sweep7.bin",
+ "reference_sha256": {
+  "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580",
+  "experiments/032-v18-search-taught/value_sweep9.bin": "33fc13e7ce19e9e7c0a666fff7fb2571f2df0d540d2a951b900cdb62f9ca36ef"
+ },
+ "unit": "Tetrises at level 18 (22,800 points)",
+ "fit_settings": {
+  "batch": 4096,
+  "epochs": 3,
+  "lr": 0.0003,
+  "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+  "torch_seed": 23
+ },
+ "torch_seed": 226,
+ "child_seed": 36203,
+ "choice_seed": 1,
+ "prefix_length": 2,
+ "played_rows": 448387,
+ "child_rows": 1045765,
+ "thresholds": {
+  "abs_risk_bias_max": 13.895000000000001,
+  "choice_agreement_min": 0.86,
+  "garbage_gap_min": -3.0
+ },
+ "reference_garbage_gap": {
+  "v36": -3.588,
+  "032": -12.187
+ },
+ "recipes": {
+  "baseline": {
+   "calibration": {
+    "boards": 67117,
+    "risky_boards": 1584,
+    "safe_boards": 54601,
+    "mean_error_risky": 22.74,
+    "mean_error_safe": -18.945,
+    "risk_bias": 41.685,
+    "rms": 22.056,
+    "mean_error": -17.817,
+    "mean_error_by_10_lines": {
+     "0-9": -21.493,
+     "10-19": -20.639,
+     "20-29": -19.745,
+     "30-39": -19.427,
+     "40-49": -19.442,
+     "50-59": -18.235,
+     "60-69": -18.175,
+     "70-79": -17.199,
+     "80-89": -16.51,
+     "90-99": -15.782,
+     "100-109": -14.91,
+     "110-119": -14.385,
+     "120-129": -13.169
+    }
+   },
+   "one_piece_choices": {
+    "boards": 3000,
+    "matching_choices": 18543,
+    "legal_choices": 21000,
+    "agreement": 0.883
+   },
+   "garbage_gap": -3.902,
+   "epochs": 3,
+   "training_log": [
+    {
+     "step": 218,
+     "loss": 0.5121,
+     "seconds": 2.1
+    },
+    {
+     "step": 436,
+     "loss": 0.4913,
+     "seconds": 4.1
+    },
+    {
+     "step": 654,
+     "loss": 0.2946,
+     "seconds": 6.1
+    },
+    {
+     "step": 872,
+     "loss": 0.2084,
+     "seconds": 8.2
+    },
+    {
+     "step": 1090,
+     "loss": 0.4233,
+     "seconds": 10.1
+    }
+   ],
+   "weights": {
+    "path": "experiments/042-v18-targets/baseline.bin",
+    "sha256": "136b3a82e624f42ff3119199b14dade1efeb1559897e725f2d78ca9cf3e998d0"
+   },
+   "seconds": 12.5
+  },
+  "risky_outcome": {
+   "calibration": {
+    "boards": 67117,
+    "risky_boards": 1584,
+    "safe_boards": 54601,
+    "mean_error_risky": 15.67,
+    "mean_error_safe": -18.943,
+    "risk_bias": 34.613,
+    "rms": 21.713,
+    "mean_error": -17.969,
+    "mean_error_by_10_lines": {
+     "0-9": -21.712,
+     "10-19": -20.855,
+     "20-29": -19.921,
+     "30-39": -19.639,
+     "40-49": -19.566,
+     "50-59": -18.379,
+     "60-69": -18.292,
+     "70-79": -17.309,
+     "80-89": -16.62,
+     "90-99": -15.981,
+     "100-109": -15.002,
+     "110-119": -14.491,
+     "120-129": -13.283
+    }
+   },
+   "one_piece_choices": {
+    "boards": 3000,
+    "matching_choices": 13778,
+    "legal_choices": 21000,
+    "agreement": 0.6560952380952381
+   },
+   "garbage_gap": -11.141,
+   "epochs": 3,
+   "training_log": [
+    {
+     "step": 218,
+     "loss": 0.9038,
+     "seconds": 2.0
+    },
+    {
+     "step": 436,
+     "loss": 0.8125,
+     "seconds": 4.0
+    },
+    {
+     "step": 654,
+     "loss": 0.5465,
+     "seconds": 5.9
+    },
+    {
+     "step": 872,
+     "loss": 0.4794,
+     "seconds": 7.9
+    },
+    {
+     "step": 1090,
+     "loss": 0.7122,
+     "seconds": 9.9
+    }
+   ],
+   "weights": {
+    "path": "experiments/042-v18-targets/risky_outcome.bin",
+    "sha256": "883b009ad6396b634d2d10e930562724fffc34f2e615d1a9640d6b319f44149d"
+   },
+   "seconds": 11.3,
+   "bar": {
+    "risk_bias": false,
+    "choice_agreement": false,
+    "garbage_gap": false
+   },
+   "passed": false
+  },
+  "prefix_mean_outcome": {
+   "calibration": {
+    "boards": 67117,
+    "risky_boards": 1584,
+    "safe_boards": 54601,
+    "mean_error_risky": 28.927,
+    "mean_error_safe": -13.297,
+    "risk_bias": 42.224,
+    "rms": 17.711,
+    "mean_error": -12.128,
+    "mean_error_by_10_lines": {
+     "0-9": -13.955,
+     "10-19": -13.778,
+     "20-29": -13.122,
+     "30-39": -13.099,
+     "40-49": -13.351,
+     "50-59": -12.439,
+     "60-69": -12.6,
+     "70-79": -11.907,
+     "80-89": -11.472,
+     "90-99": -10.98,
+     "100-109": -10.342,
+     "110-119": -10.145,
+     "120-129": -9.217
+    }
+   },
+   "one_piece_choices": {
+    "boards": 3000,
+    "matching_choices": 6132,
+    "legal_choices": 21000,
+    "agreement": 0.292
+   },
+   "garbage_gap": -3.276,
+   "epochs": 3,
+   "training_log": [
+    {
+     "step": 218,
+     "loss": 52.2097,
+     "seconds": 2.1
+    },
+    {
+     "step": 436,
+     "loss": 53.3665,
+     "seconds": 4.2
+    },
+    {
+     "step": 654,
+     "loss": 54.1166,
+     "seconds": 6.3
+    },
+    {
+     "step": 872,
+     "loss": 51.0897,
+     "seconds": 8.4
+    },
+    {
+     "step": 1090,
+     "loss": 52.3061,
+     "seconds": 10.5
+    }
+   ],
+   "weights": {
+    "path": "experiments/042-v18-targets/prefix_mean_outcome.bin",
+    "sha256": "c981e954a39b34c897672e34c486c915a7e3e72cc80e715003e929e958293a40"
+   },
+   "seconds": 11.9,
+   "bar": {
+    "risk_bias": false,
+    "choice_agreement": false,
+    "garbage_gap": false
+   },
+   "passed": false
+  },
+  "lambda1_triple_epochs": {
+   "calibration": {
+    "boards": 67117,
+    "risky_boards": 1584,
+    "safe_boards": 54601,
+    "mean_error_risky": 15.988,
+    "mean_error_safe": -14.012,
+    "risk_bias": 30.0,
+    "rms": 17.668,
+    "mean_error": -13.214,
+    "mean_error_by_10_lines": {
+     "0-9": -15.101,
+     "10-19": -15.042,
+     "20-29": -14.394,
+     "30-39": -14.288,
+     "40-49": -14.438,
+     "50-59": -13.509,
+     "60-69": -13.686,
+     "70-79": -12.958,
+     "80-89": -12.464,
+     "90-99": -12.11,
+     "100-109": -11.294,
+     "110-119": -11.041,
+     "120-129": -10.143
+    }
+   },
+   "one_piece_choices": {
+    "boards": 3000,
+    "matching_choices": 10402,
+    "legal_choices": 21000,
+    "agreement": 0.49533333333333335
+   },
+   "garbage_gap": -15.615,
+   "epochs": 9,
+   "training_log": [
+    {
+     "step": 656,
+     "loss": 50.8267,
+     "seconds": 6.2
+    },
+    {
+     "step": 1312,
+     "loss": 48.1457,
+     "seconds": 12.4
+    },
+    {
+     "step": 1968,
+     "loss": 50.1951,
+     "seconds": 18.6
+    },
+    {
+     "step": 2624,
+     "loss": 50.5775,
+     "seconds": 24.9
+    },
+    {
+     "step": 3280,
+     "loss": 47.4583,
+     "seconds": 31.1
+    }
+   ],
+   "weights": {
+    "path": "experiments/042-v18-targets/lambda1_triple_epochs.bin",
+    "sha256": "6c7ff97f44d6295caaade088eb235931c9078c69cf7084685a2f5fdda507c6c5"
+   },
+   "seconds": 32.6,
+   "bar": {
+    "risk_bias": false,
+    "choice_agreement": false,
+    "garbage_gap": false
+   },
+   "passed": false
+  }
+ },
+ "passing": [],
+ "seconds": 70.0
+}
