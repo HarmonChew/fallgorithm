@@ -583,6 +583,14 @@ start), so a review is owed when sessions reopen. Record:
 V18 from our own deeper search moves it away from that search's own choices on later rounds
 (same direction as 042 B, 040, 037). Step 0a's relabel cost is moot for this direction.
 
+**Lead decision 2026-11-21, after 045 (reversible, recorded here so it is not silent).** 20 Hz
+closes at +48,795 as the format's result. The one structural option left is C's all-band
+half, a value net above 320 lines: it needs training rows that do not exist yet (031's 30 Hz
+games rescaled through 034 c, or new games) plus a native input-layout change, about 2 days
+before any game is played, and it rests on the same width evidence that gave +0.42/+0.51/
++0.50 points against a 2-point bar. Not started on that evidence. If the owner wants 20 Hz
+pushed further, this is the step to authorize; nothing else in this plan is left.
+
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
 929 of 1,000 games identical). More than 2 re-teach sweeps (036).
