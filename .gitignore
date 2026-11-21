@@ -17,3 +17,6 @@ build/
 *.hdf5
 models/
 checkpoints/
+
+# regenerable experiment arrays (documented with sha in their step md)
+*.npz
