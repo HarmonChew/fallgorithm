@@ -411,7 +411,10 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
-**Status: in progress. Option B is closed (2026-11-21): all three target recipes fail all
+**Status: in progress. Option D is closed negative at the full fit length (2026-11-21, see
+D below), so every option in the table has now been tried and closed; the 20 Hz format stands
+at +48,795 and the ceiling decision is with the owner (asked 09:10 today). Option B is closed
+(2026-11-21): all three target recipes fail all
 three bar parts (risk bias 34.6 / 42.2 / 30.0 against a 13.895 limit; one-piece agreement
 65.6% / 29.2% / 49.5% against 86%; garbage gap -11.14 / -3.28 / -15.62 against -3.0), none
 marginal, and the baseline refit reproduces 036 within seed noise. Real-outcome targets are
@@ -546,12 +549,23 @@ intervals exactly (the json keeps no vote order) but bounded them over 40 random
 and every recorded interval falls inside. Record:
 `experiments/044-deep-targets/step0b-240000.{json,md}`.
 
-**The fit length is the one open confound, and it is being tested.** 240,000 rows gives
-3 x 240,000 // 4,096 = 175 steps where 036's full set gives about 1,094, so this run compared
-two target sets after a short fit and may be under-fitting the new targets rather than the
-targets being wrong. A full-set relabel (all 1,494,152 rows, `relabel --rows 1494152 --jobs
-12`, run `lw-5f940cd57db2`, about 5.4 wall h) started 07:46; `step0b --rows 1494152` then gives
-both arms 1,094 steps and the same ~11 min of votes. D's verdict waits on that run.
+**The fit-length confound is removed and the answer is the same: D closes negative
+(2026-11-21).** 240,000 rows gave two target sets only 175 steps where 036's full set gives
+about 1,094, so the first run could have been under-fitting the new targets rather than the
+targets being wrong. A full-set relabel (`lw-5f940cd57db2`, 18,813 s, 1,492,687 rows) wrote
+`deep-targets-1494152.npz`; **1,204,237 rows (80.7%) moved by more than 0.1 Tetrises** from
+036's stored values. `step0b --rows 1494152` (`lw-bf1c33c32735`, 631.6 s) then fitted both arms
+at 1,093 steps and judged them on the same 6,000 votes: pooled primary **-1.38 points**
+(95% -2.10..-0.60, exact McNemar p 0.00048) with every round below control (-1.30 p 0.078,
+-1.70 p 0.00887, -1.15 p 0.111); secondary (the plan's stored-choice bar) -1.40 points, p
+0.0002; guard passed (treatment 89.45% against control 88.00% agreement with v36's V18, min
+86%). Treatment's final training loss 0.0966 against control's 0.2647, so the arm fits its
+targets almost exactly - this is not an underfit. Numbers re-derived from the files by the
+lead; **no independent worker review** (the daily coding-session cap refused a read-only
+start), so a review is owed when sessions reopen. Record:
+`experiments/044-deep-targets/step0b-1494152.{json,md}`. **D is closed negative**: teaching
+V18 from our own deeper search moves it away from that search's own choices on later rounds
+(same direction as 042 B, 040, 037). Step 0a's relabel cost is moot for this direction.
 
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:

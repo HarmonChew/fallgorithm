@@ -1,0 +1,28 @@
+{'step': 218, 'loss': 0.578, 'seconds': 2.1}
+{'step': 436, 'loss': 0.3695, 'seconds': 4.0}
+{'step': 654, 'loss': 0.3144, 'seconds': 6.0}
+{'step': 872, 'loss': 0.2402, 'seconds': 8.1}
+{'step': 1090, 'loss': 0.2647, 'seconds': 10.0}
+control: fitted in 10.7 s
+{'step': 218, 'loss': 0.1867, 'seconds': 1.9}
+{'step': 436, 'loss': 0.1153, 'seconds': 3.9}
+{'step': 654, 'loss': 0.0933, 'seconds': 5.8}
+{'step': 872, 'loss': 0.1523, 'seconds': 7.7}
+{'step': 1090, 'loss': 0.0966, 'seconds': 9.8}
+treatment: fitted in 9.8 s
+round 3: primary -1.30 pts, secondary -0.95 pts, 204.8 s
+round 4: primary -1.70 pts, secondary -1.95 pts, 203.0 s
+round 5: primary -1.15 pts, secondary -1.30 pts, 199.6 s
+| round | votes | measure | control | treatment | treatment-only | control-only | diff (pts) | McNemar p | 95% CI (pts) |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 2,000 | primary | 81.80% | 80.50% | 88 | 114 | -1.30 | 0.0783 | [-2.75, +0.15] |
+| 3 | 2,000 | secondary | 73.60% | 72.65% | 84 | 103 | -0.95 | 0.188 | [-2.25, +0.45] |
+| 4 | 2,000 | primary | 83.10% | 81.40% | 63 | 97 | -1.70 | 0.00887 | [-2.95, -0.50] |
+| 4 | 2,000 | secondary | 74.80% | 72.85% | 50 | 89 | -1.95 | 0.00119 | [-3.15, -0.80] |
+| 5 | 2,000 | primary | 80.15% | 79.00% | 84 | 107 | -1.15 | 0.111 | [-2.50, +0.20] |
+| 5 | 2,000 | secondary | 71.85% | 70.55% | 75 | 101 | -1.30 | 0.0592 | [-2.60, +0.00] |
+| pooled | 6,000 | primary | 81.68% | 80.30% | 235 | 318 | -1.38 | 0.000478 | [-2.10, -0.60] |
+| pooled | 6,000 | secondary | 73.42% | 72.02% | 209 | 293 | -1.40 | 0.000205 | [-2.08, -0.67] |
+
+guard (v36 V18, 3,000 boards): control 88.00%, treatment 89.45%; verdict fail
+wall 631.6 s; wrote /home/harmon-chew/projects/code/fallgorithm/experiments/044-deep-targets/step0b-1494152.json
