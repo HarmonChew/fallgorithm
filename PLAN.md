@@ -356,8 +356,20 @@ on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
 
 **Status: done 2026-11-20 - nothing gained (`d3w` -8,297, `d3e` +993, both intervals
 spanning 0; 230-319 deaths 44 -> 44 / 41). Step 3's "nothing gains" row applies: `d4x`
-and `safe` are not built (lead decision, reported), 042 option B starts. Numbers in
-`experiments/040-wide-search/notes.md` and `arms.json`.**
+is not built (lead decision, reported), 042 option B started. Numbers in
+`experiments/040-wide-search/notes.md` and `arms.json`.
+
+**`safe` closed 2026-11-21 by experiment 045's free look (no games).** Of 51,336 danger
+decisions in 230-329 on `v36`'s 500 probe A games (45.92% of 111,794 band decisions), the
+played placement leaves a piece type with no reachable place at 117; at 41 of those a
+top-8 alternative keeps all 7 alive. 37 of the 41 firings are 1-2 pieces before the death
+(28 at 1, 9 at 2) and only 4 are 3+ pieces early. Net **+2,783.5 points a game against the
++15,000 bar** (two-ply sense +1,276.6); the ceiling if every firing were free and saved is
++33,600, so the rule fails on timing, not on reach. 30 of the 41 firings were the search's
+own top placement, so where the rule can act it is asking the search to take a placement it
+already priced lower - 040's saturation again. Row "`safe` gains as much as `d4x`" cannot
+happen. Numbers and definitions: `experiments/045-safe-free-look/{predeclared.md,notes.md,
+free_look.json}`. No worker review (daily session cap); lead-recomputed from the json.
 
 Base: `v36`. This is ROADMAP-after-037's section 4 with one gate added.
 
@@ -411,9 +423,13 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
-**Status: in progress. Option D is closed negative at the full fit length (2026-11-21, see
-D below), so every option in the table has now been tried and closed; the 20 Hz format stands
-at +48,795 and the ceiling decision is with the owner (asked 09:10 today). Option B is closed
+**Status: closed at 20 Hz 2026-11-21 - the format's result goes to the owner. Option D is
+closed negative at the full fit length (see D below), so every option in the table has been
+tried and closed, and 045's free look closed the last arm outside it (`safe`, PLAN step 3).
+The 20 Hz format stands at +48,795, 51,205 short of the +100,000 target, with no step left
+in this plan that could close it; the owner was asked which way to spend what remains (card
+question_3c3d84a3ec30a94b75d7, answered "just follow your recommendations" - which ordered
+045 first and then this report). Option B is closed
 (2026-11-21): all three target recipes fail all
 three bar parts (risk bias 34.6 / 42.2 / 30.0 against a 13.895 limit; one-piece agreement
 65.6% / 29.2% / 49.5% against 86%; garbage gap -11.14 / -3.28 / -15.62 against -3.0), none
