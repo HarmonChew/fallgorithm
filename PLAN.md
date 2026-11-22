@@ -29,7 +29,23 @@ agent, and set the ask-first list above.
 
 ## 1. The goal and what "done" means
 
-**The owner's goal (2026-11-19).** The strongest NES Tetris agent we can build: clearly
+**The owner's goal (2026-11-21, replacing that of 2026-11-19).** "The strongest NES
+Tetris agent we can build, at 20 Hz and 30 Hz." BetaTetris is "a useful yardstick, not the
+target"; there is "no fixed '+100k' finish line", so neither format is ever 'done' by a
+number. The route is unchanged and ours: deep expectimax with a value taught from our own
+deeper search (035/036); RL is allowed only as a way to train that search agent. The hard
+rule stands: no rebuilding BetaTetris (no actor-critic policy that plays with little
+search), no copying StackRabbit's hand evaluation. Only the owner says when "the strongest
+we can build" has been reached; the lead's job is to keep raising the record at the best
+rate it can find, and to say which lever it is spending on and why.
+
+**What each record is measured against.** The like-for-like `comparison` set (2,000 games,
+step 1) against BetaTetris v1.0.0's best setting, with 95% intervals, reported every time a
+record changes. The +100k / +50k figures below are a reporting yardstick now, not a finish
+line: a format reading +48,795 is not 'short of done', it is the format's current record.
+
+**The owner's goal of 2026-11-19, kept for the record.** The strongest NES Tetris agent we
+can build: clearly
 beat BetaTetris on its own benchmark at 20 Hz and 30 Hz, by our own route. The current
 route - deep expectimax with a value taught from deeper search - is ours; keep building on
 it. RL is allowed where it helps as a way to train our own search agent (search-guided
@@ -46,16 +62,17 @@ The reference is BetaTetris v1.0.0's published table, 5,001 TetrisGYMv5 seeds a 
 `30hz_18`, 18 frames = 300 ms; six settings each: Normal and Aggro model at low, medium and
 high aggression). Its best setting by mean score is Normal / high at both speeds.
 
-| format | BetaTetris best mean | median | lines (mean) | reach 230 | reach 330 | **target mean (+100k)** |
+| format | BetaTetris best mean | median | lines (mean) | reach 230 | reach 330 | **old +100k mark (yardstick, not a target)** |
 |---|---|---|---|---|---|---|
 | 20 Hz / 300 ms | 1,879,842 | 1,938,860 | 323.7 | 98.28% | 74.89% | **~1,980,000** |
 | 30 Hz / 300 ms | 2,462,239 | 2,533,200 | 401.7 | 98.94% | 94.48% | **~2,562,000** |
 
-**Done at a format** = on the like-for-like comparison of step 1, our record agent's mean
-score is at least 100,000 above BetaTetris's best setting, and the 95% interval of the
-difference has its lower end above +50,000. The margin (+100k, lower end +50k) is this
-plan's proposal; the owner asked for a clear margin and has not yet confirmed the number
-(section 8). "Level with BetaTetris" is not done.
+**Done at a format (superseded by the owner's goal of 2026-11-21).** The old bar was: on the
+like-for-like comparison of step 1, our record agent's mean score at least 100,000 above
+BetaTetris's best setting, the 95% interval's lower end above +50,000, at both formats.
+BetaTetris remains the yardstick; the margin is no longer a finish line and only the owner
+closes a format. Where each format stands on the old bar is still reported, because it is a
+cheap way to say how far ahead of the reference we are.
 
 ## 2. Where the project stands
 
@@ -64,7 +81,7 @@ plan's proposal; the owner asked for a clear margin and has not yet confirmed th
 | format | agent | held-out mean (012's 1,000 seeds) | against BetaTetris's best | source |
 |---|---|---|---|---|
 | 20 Hz / 300 ms | `v36` | 1,915,044 | +35k held-out; **+48,795 like for like** (039) | [036 notes](experiments/036-20hz-full-reteach/notes.md) |
-| 30 Hz / 300 ms | `d3v18` | 2,567,392 | +105,153 held-out; **+118,546 like for like** (95% +103,835..+132,829) - **target met** (041) | [041 notes](experiments/041-30hz-deeper-search/notes.md) |
+| 30 Hz / 300 ms | `d3v18` | 2,567,392 | +105,153 held-out; **+118,546 like for like** (95% +103,835..+132,829); past the old +100k bar (041) | [041 notes](experiments/041-30hz-deeper-search/notes.md) |
 
 `d3v18` (041, 2026-11-20) is `v39r` with 035's search from level 18 (commit and second unknown piece from 18, k 4; third unknown piece from 29, `deep3` [29, 1000, 2, 2, 2]) and 032's V18 (`value_sweep9.bin`) below 230 lines in place of 023's v15; 030's V29 at 230-319 and 031b's V39' from 320 are unchanged. 2,580,785 on the 2,000 `comparison` games (0 rows rejected, 28 jobs, 286 s a game) and 2,567,392 on 012's 1,000 held-out seeds (paired +157,437 over `v39r`, 95% +132,633..+182,997). `v39r` stays the 30 Hz base in 039's tables and in 041's stored games.
 
@@ -154,9 +171,21 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 2 | 041 035's search at 30 Hz | does the deeper search lift `v39r` as it lifted `v29r20`? | probe, then record attempt | ~1 day code, ~1-1.5 days games |
 | 3 | 040 search at 230-319 (20 Hz) | can more search win back the 230-319 deaths without losing Tetrises? | free look, then probe | ~1.5 days code, ~0.5 day games |
 | 4 | 042 chosen by 039-041 (section 6) | - | - | - |
+| 5 | 046 `d3w` at 30 Hz (30 Hz, networks frozen) | is the 30 Hz search exhausted, or does the wider third unknown piece gain as the narrow one did? | probe on probe B, no new base games | ~3.5 h games, code done |
+| 6 | 047 the 20 Hz mid-network swap (20 Hz, search frozen) | does 030's V29 at 230-319 beat 036's stage 3 there under 035's search? | one probe-A arm | ~1 h games |
+| 7 | 048 the late-network re-teach at 30 Hz | do the 30 Hz networks want teaching under 041's search? | re-teach then probe | 12-15 h |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
+
+Step 5 was written in on 2026-11-22 (lead decision, reported as a milestone): the order after
+042 is 046 (30 Hz `d3w`), then 047 (the 20 Hz mid-network swap), then 048 (the 30 Hz
+late-network re-teach). 046 and 047 were ranked by expected gain per day and 046 came first:
+the 30 Hz search lever is unpriced while 040's negative `d3w` was measured at 20 Hz only,
+whereas 047's own analogue (041's `n29`, the same network at 230-319 under 041's search at
+30 Hz) failed; 048 is priced by 036's re-teach history at +10-30k at best. The owner's goal
+of 2026-11-21 (no finish line) is also why 20 Hz is open again: 20 Hz was closed on
+2026-11-21 only against the old +100k bar, and 047 is inside the format we lead.
 
 Why this order. The comparison first because every later choice depends on the true gap
 and on which band holds it, and it is cheap. **039 changed the rest (lead, 2026-11-19,
@@ -165,8 +194,9 @@ with their content, so section 6 is in run order and its headings carry the numb
 band here and in 039 is set by the level at a piece's spawn: 18 = lines 0-129, 19-28 =
 130-229, 29-38 = 230-329, 39+ = 330+. At 20 Hz `v36` is +48,795 (+36,860, +60,725) ahead
 of BetaTetris's best setting and leads in bands 18, 19-28 and 29-38 - no 20 Hz band is
-behind by more than 769 - so the 51,205 points 20 Hz still needs must be won inside bands
-we already lead, not from a 230-319 survival fix. At 30 Hz `v39r` is 61,036 behind: bands
+behind by more than 769 - so the 51,205 that separated it from the old +100k mark had to
+be won inside bands we already lead, not from a 230-319 survival fix (the mark is a
+yardstick now; the sentence prices where the next points are, and that has not changed). At 30 Hz `v39r` is 61,036 behind: bands
 18 and 19-28 lose 35,208 and 62,453, the two later bands give back 36,625, and the net
 loss is points a line in the two early bands (tetris share of lines 78.9% / 72.2% against
 their 84.5% / 82.4%, on identical lines). Our own 20 Hz agent holds 84.9% / 80.2%, level
@@ -235,7 +265,7 @@ add to ~9k, so a gap over ~25k is a finding in itself).
 |---|---|
 | formats match, or differ by under ~10k in effect | the table is the standing reference; go to step 2 |
 | a format difference worth more than ~20k (either direction) | replan trigger: bring it to the owner with the cost of matching their rule (an engine or limits change means new base games) |
-| `v36` on fresh seeds is already +100k (lower end +50k) | 20 Hz is done by section 1; tell the owner; step 2 is skipped unless the owner wants more margin; go to step 3 |
+| `v36` on fresh seeds is already +100k (lower end +50k) | tell the owner; step 2 is skipped unless the owner wants more margin; go to step 3 (read under the 2026-11-19 bar: +100k was a finish line then, it is a yardstick now) |
 | the band table shows the 20 Hz gap to the target is mostly in one band | record it; it chooses 042 (section 6) |
 | `v39r` is more than ~100k behind at 30 Hz | step 3 stays third, but tell the owner: 30 Hz then needs more than the search port |
 
@@ -293,11 +323,11 @@ the README index row; the register's new set and its two uses.
   (section 6, A).
 * Paired comparisons, 95% bootstrap intervals, 10,000 resamples.
 
-## 6. Steps 2 to 4
+## 6. Steps 2 to 7
 
 ### Step 2 - Experiment 041: 035's search at 30 Hz
 
-**Status: done 2026-11-20 - the target is met at 30 Hz on `comparison` (+118,546 over BetaTetris's best, 95% +103,835..+132,829); trigger 1 applies and all effort moves to 20 Hz, which is 51,205 short of the same bar (039).**
+**Status: done 2026-11-20 - a new 30 Hz record on `comparison`, +118,546 over BetaTetris's best (95% +103,835..+132,829), past the old +100k mark (039). Read under the owner's 2026-11-21 goal this is a new record, not a finished format: steps 5 and 7 continue at 30 Hz, and step 6 reopens 20 Hz, which stood at +48,795 on the old bar.**
 
 Base: `v39r` (2,409,955). Its search is 027's: deep commit and second unknown piece from
 level 29 only, no third unknown piece.
@@ -347,7 +377,7 @@ on 500 seeds, a record attempt ~4-6 h, `comparison` ~3-5 h.
 
 | result | next |
 |---|---|
-| a new 30 Hz record that meets the target on `comparison` | 30 Hz is done; tell the owner; all effort to 20 Hz |
+| a new 30 Hz record on `comparison` | tell the owner and re-price the next lever; the format is not done (goal 2026-11-21) |
 | a new record short of the target | 042 option A at 30 Hz (the networks were not taught under this search), if 20 Hz is done or stuck; else by the owner's priority |
 | `v18` gains on top of `c18_d18` | it joins the combined setting; it also says 30 Hz re-teaching below 230 can start from 032's V18 |
 | under +15k for every arm | the search port does not transfer; replan trigger (30 Hz then needs teaching or a new idea, and the owner should choose how much to spend there) |
@@ -415,7 +445,7 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 | result | meaning | next |
 |---|---|---|
-| an arm gains and holds on held-out | a new 20 Hz record from search alone | play it on `comparison`; if the target is met 20 Hz is done; else 042 option A |
+| an arm gains and holds on held-out | a new 20 Hz record from search alone | play it on `comparison`, report it, then 042 option A or the next lever |
 | deaths fall but the total does not | the trade is priced: survival bought costs as many Tetrises | stop working on survival at 230-319; the room at 29-38 is the Tetris share; 042 option B or C |
 | `safe` gains as much as `d4x` | the gain is knowing the exact reach, not depth | keep `safe` (cheaper); note it for training targets |
 | `d3e` gains | depth below 29 is not exhausted | 042 option A with it in the search |
@@ -423,11 +453,11 @@ attempt (gate, 500, 1,000) ~3-5 h, then `comparison` ~3.4 h or more.
 
 ### Step 4 - Experiment 042: chosen by what 039-041 show
 
-**Status: closed at 20 Hz 2026-11-21 - the format's result goes to the owner. Option D is
-closed negative at the full fit length (see D below), so every option in the table has been
+**Status: closed at 20 Hz 2026-11-21; the *closure of 20 Hz* is superseded 2026-11-22 (the
+owner's goal has no finish line, and steps 6-7 are written in below). Option D is
+closed negative at the full fit length (see D below), so every option in this table has been
 tried and closed, and 045's free look closed the last arm outside it (`safe`, PLAN step 3).
-The 20 Hz format stands at +48,795, 51,205 short of the +100,000 target, with no step left
-in this plan that could close it; the owner was asked which way to spend what remains (card
+On the old bar the 20 Hz format stands at +48,795, 51,205 short of +100,000; the owner was asked which way to spend what remains (card
 question_3c3d84a3ec30a94b75d7, answered "just follow your recommendations" - which ordered
 045 first and then this report). Option B is closed
 (2026-11-21): all three target recipes fail all
@@ -583,13 +613,95 @@ start), so a review is owed when sessions reopen. Record:
 V18 from our own deeper search moves it away from that search's own choices on later rounds
 (same direction as 042 B, 040, 037). Step 0a's relabel cost is moot for this direction.
 
-**Lead decision 2026-11-21, after 045 (reversible, recorded here so it is not silent).** 20 Hz
-closes at +48,795 as the format's result. The one structural option left is C's all-band
-half, a value net above 320 lines: it needs training rows that do not exist yet (031's 30 Hz
-games rescaled through 034 c, or new games) plus a native input-layout change, about 2 days
-before any game is played, and it rests on the same width evidence that gave +0.42/+0.51/
-+0.50 points against a 2-point bar. Not started on that evidence. If the owner wants 20 Hz
-pushed further, this is the step to authorize; nothing else in this plan is left.
+**Lead decision 2026-11-21, after 045 - SUPERSEDED 2026-11-22, kept for the record.** It read
+"20 Hz closes at +48,795 as the format's result". The owner's goal of 2026-11-21 replaced the
++100k bar with no finish line, so no format is closed on a number, and 20 Hz continues at
+step 6 (047). One structural option stays parked, not started: C's all-band half, a value net
+above 320 lines. It needs training rows that do not exist yet (031's 30 Hz games rescaled
+through 034 c, or new games) plus a native input-layout change, about 2 days before any game
+is played, and it rests on the same width evidence that gave +0.42/+0.51/+0.50 points against
+a 2-point bar. 047 is tried first because it is an hour of games and prices the same band
+from a network we already have; C's all-band half stays the step to start if 047 fails and
+the owner wants the 320+ net pushed.
+
+### Step 5 - Experiment 046: the wide third unknown piece (`d3w`) at 30 Hz
+
+**Status: running 2026-11-22.** Code `src/block_stack_ai/experiment046.py` (commit a37c187,
+22 tests, worker ses_5fa45c2c9aca8ee17187); plan, predeclared bar and brief in
+`experiments/046-wide-search-30hz/`.
+
+**Question.** 040 measured `d3w` (third unknown piece at the commit, four roots, k 4, k2 2,
+from level 29; `deep3` [29,1000,4,4,2]) at 20 Hz only, and it lost (-8,297). At 30 Hz the
+whole `d3v18` gain came from that same lever (041: `d3` +114,085, `d3v18` +204,215 on
+probe B), so "wider, not deeper" is unpriced there. Does `d3w` beat `d3v18` at 30 Hz on the
+same seeds?
+
+**Method.** One change, networks unchanged (032's V18 below 230, 030's V29 at 230-319,
+031b's V39' from 320). Probe B (500 seeds, `runs/041/probe_b_seeds.json`), paired by seed
+against `runs/041/b_d3v18.jsonl` (500 stored `d3v18` games, mean 2,580,002) - no new base
+games. The pairing licence across fallgorithm commits is the gate: 046's `d3v18` replays 28
+stored probe B rows field for field through 046's own code path, on the same engine and
+native library (sha256 + ABI); `play` and `table` refuse otherwise.
+
+**Bar (predeclared, committed before any game).** Paired mean gain at least +15,000 per
+game AND the 95% bootstrap interval's lower end above 0 - PLAN section 5's standing rule
+(041's bar), one arm, no multiplicity correction.
+
+**Compute.** CPU only; the GPUs stay with chess-model (pid 830615, 852015). `time` measures
+`d3w` on 4 seeds x 7 copies first; from 040's `d3w`/`d3` ratio (x2.78) and 041's `d3v18`
+(254.4 s a game at 28 jobs), expect about 700 s a game, about 3.5 h for the set. Over 600 s
+a game the screening set still plays; only a record attempt needs the owner's OK first.
+
+**What each result leads to.** Pass: `d3w` becomes the candidate 30 Hz record agent and its
+record attempt (gate, development, held-out) follows. Gain above 0 but under +15,000, or
+flat/negative: 30 Hz search closes and step 7 (the late-network re-teach) starts from
+`d3v18`'s stored games.
+
+### Step 6 - Experiment 047: the 20 Hz mid-network swap
+
+**Status: planned, not started (one probe-A arm, ~1 h of games).**
+
+**Question.** `v36` and `d3v18` run the same search (commit 18, k 4, adjust 8x8 to 28,
+`deep3` [29,1000,2,2,2]); only the 230-319 network differs (036 stage 3 `value_sweep1`
+against 030's `value_sweep8`). 20 Hz band points put the room at 29-38: the format leads
+bands 18 and 19-28 and is 22k from the 39+ ceiling. Does `v36` with 030's V29 at 230-319
+score more at 20 Hz?
+
+**Method.** One change. Probe A (500 seeds), paired against `v36`'s stored probe A games
+(`experiments/038-level39-20hz/games/v36-A.json.gz`, sha256 pinned; `experiment040.stored()`
+validates agent, search, format and seed list). Bar predeclared before the first game:
+paired mean gain at least +25,000 per game AND the 29-38 Tetris share of lines up at least
++0.05 (the format's room is mix, not survival; both parts, because a mix gain that costs
+total points is not a gain).
+
+**Rules.** One change only: the 230-319 network is the only variable. 041's `n29` (the same
+network under 041's search at 30 Hz) failed on probe A, so a fail here is a live
+possibility; the arm prices the swap at 20 Hz, where the search is different.
+
+**What each result leads to.** Pass: the 20 Hz record agent's mid network changes and the
+record attempt follows (gate, development, held-out). Fail: the 20 Hz mid network is closed
+with this search, and the next 20 Hz idea has to come from teaching (042 A/C) or something
+new; 30 Hz continues regardless.
+
+### Step 7 - Experiment 048: the late-network re-teach at 30 Hz
+
+**Status: planned behind steps 5 and 6 (12-15 h of fits and games).**
+
+**Question.** The 30 Hz networks (V18 borrowed from 032 at 20 Hz, V29 from 030 at 20 Hz,
+V39' from 031b) were taught at 20 Hz or under 027's shallower search. Do they want teaching
+under 041's search at 30 Hz, the way 036's stages lifted 20 Hz?
+
+**Method.** 042 A's recipe at 30 Hz, one network at a time from the top down (V39' first,
+then V29), 036's targets, at most 2 sweeps each, style guards on every probe (garbage-board
+gap not weaker than the warm start's; deaths at 230-319 at most the base's +10). Training
+rows from `d3v18`'s stored games (probe B and `comparison` at 30 Hz; nothing new is played
+just to train). Bar predeclared before the first fit: on probe A at 30 Hz, paired gain at
+least +15,000 with the interval above 0 against the same search with the warm-start network.
+
+**Why it is third.** 036's history prices a re-teach at +10-30k at best once the imported
+network is credited (stage 2 never beat 032's V18; the pure re-teach terms were +14.6k n.s.
+and +38.2k with a scale fix), and 041's `n18`/`n29` show a network swap does not transfer
+from 20 Hz. It runs only after the two cheaper levers are priced.
 
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
@@ -599,8 +711,9 @@ before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust 
 
 When any of these happens, change the plan (or stop the step) and tell the owner afterwards with the reason and what the plan is now. Bring it to them first only if the change is irreversible, is expected to take over 7 days, needs a push, or changes what "best" means:
 
-1. **A target is met** on `comparison` at either format (the format is done; where should
-   the effort go?).
+1. **A record is set** on `comparison` at either format (say so; the format is not done - a
+   new record only re-prices the next lever. Ask the owner only if the next step would
+   change what "best" means or cost over 7 days).
 2. **The format audit finds a rule difference worth more than ~20k**, or one that cannot
    be sized without playing games.
 3. **`v36` or `v39r` on `comparison` is more than ~25k from its held-out mean** (the
@@ -625,9 +738,10 @@ When any of these happens, change the plan (or stop the step) and tell the owner
 
 ## 8. Open questions
 
-* **The margin - settled (owner, 2026-11-19).** "Clearly beaten" at a format = mean at
-  least +100k above BetaTetris's best setting with the 95% interval's lower end above
-  +50k, at both 20 Hz and 30 Hz. The targets in section 1 follow from it.
+* **The margin - superseded (owner, 2026-11-21).** The 2026-11-19 reading ("clearly
+  beaten" = +100k with the interval's lower end above +50k) is a reporting yardstick now:
+  the goal is the strongest agent we can build, with BetaTetris as a yardstick and no fixed
+  finish line. Section 1 has the goal in force.
 * **Which BetaTetris setting is the reference.** This plan uses the best mean (Normal /
   high aggression). Its low-aggression setting has fewer early deaths (89.72% reach 330
   at 20 Hz against 74.89%); if the owner also cares about consistency, a second bar on a
