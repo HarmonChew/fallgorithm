@@ -1,0 +1,79 @@
+{
+ "experiment": "046-wide-search-30hz",
+ "setting": "d3w",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   4,
+   4,
+   2
+  ]
+ },
+ "seeds": [
+  38003,
+  55500,
+  53297,
+  45769
+ ],
+ "copies": 7,
+ "games": 28,
+ "jobs": 28,
+ "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/046/timing-d3w.jsonl",
+ "seconds_a_game": [
+  623.0,
+  627.9,
+  623.0,
+  621.7,
+  621.6,
+  619.2,
+  622.3,
+  443.9,
+  444.0,
+  442.9,
+  443.9,
+  448.7,
+  443.4,
+  443.6,
+  601.9,
+  602.4,
+  597.7,
+  604.0,
+  603.9,
+  594.0,
+  589.8,
+  570.7,
+  576.0,
+  583.4,
+  579.0,
+  582.8,
+  575.0,
+  574.7
+ ],
+ "mean_seconds_a_game": 560.8714285714286,
+ "mean_score": 2498330.0,
+ "mean_lines": 396.5,
+ "wall_seconds": 628.0,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "71b403efb92fc9e571a64fc45ddcd48e5556b96f",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
