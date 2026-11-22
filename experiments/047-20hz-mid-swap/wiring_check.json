@@ -1,0 +1,295 @@
+{
+ "experiment": "047-20hz-mid-swap",
+ "setting": "base",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   2,
+   2,
+   2
+  ]
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+  },
+  "mid": {
+   "path": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+   "sha256": "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "stored": "experiments/038-level39-20hz/games/v36-A.json.gz",
+ "row_fields": [
+  "seed",
+  "start_state",
+  "initial_state_hash",
+  "final_state_hash",
+  "score",
+  "lines",
+  "level",
+  "stopping_reason",
+  "bands",
+  "clears",
+  "band_clears",
+  "tap_check"
+ ],
+ "games": 28,
+ "matched_games": 28,
+ "matched": true,
+ "jobs": 28,
+ "wall_seconds": 192.4,
+ "per_game": [
+  {
+   "seed": 41904,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2087340,
+   "stored_score": 2087340,
+   "game_seconds": 191.3
+  },
+  {
+   "seed": 57415,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1867660,
+   "stored_score": 1867660,
+   "game_seconds": 187.7
+  },
+  {
+   "seed": 42011,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2015540,
+   "stored_score": 2015540,
+   "game_seconds": 187.3
+  },
+  {
+   "seed": 24811,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1992140,
+   "stored_score": 1992140,
+   "game_seconds": 188.7
+  },
+  {
+   "seed": 4658,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2061780,
+   "stored_score": 2061780,
+   "game_seconds": 189.7
+  },
+  {
+   "seed": 5165,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1212760,
+   "stored_score": 1212760,
+   "game_seconds": 89.1
+  },
+  {
+   "seed": 57349,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1823100,
+   "stored_score": 1823100,
+   "game_seconds": 188.8
+  },
+  {
+   "seed": 44314,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1811200,
+   "stored_score": 1811200,
+   "game_seconds": 190.0
+  },
+  {
+   "seed": 22684,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2046980,
+   "stored_score": 2046980,
+   "game_seconds": 191.2
+  },
+  {
+   "seed": 22715,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2145260,
+   "stored_score": 2145260,
+   "game_seconds": 191.9
+  },
+  {
+   "seed": 25119,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1900060,
+   "stored_score": 1900060,
+   "game_seconds": 189.7
+  },
+  {
+   "seed": 12927,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1940760,
+   "stored_score": 1940760,
+   "game_seconds": 191.3
+  },
+  {
+   "seed": 28996,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1947820,
+   "stored_score": 1947820,
+   "game_seconds": 188.7
+  },
+  {
+   "seed": 42641,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2045380,
+   "stored_score": 2045380,
+   "game_seconds": 187.1
+  },
+  {
+   "seed": 60337,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2084360,
+   "stored_score": 2084360,
+   "game_seconds": 185.0
+  },
+  {
+   "seed": 27912,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1891360,
+   "stored_score": 1891360,
+   "game_seconds": 191.7
+  },
+  {
+   "seed": 8169,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1836960,
+   "stored_score": 1836960,
+   "game_seconds": 180.3
+  },
+  {
+   "seed": 18221,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1889020,
+   "stored_score": 1889020,
+   "game_seconds": 183.3
+  },
+  {
+   "seed": 8602,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1767000,
+   "stored_score": 1767000,
+   "game_seconds": 173.0
+  },
+  {
+   "seed": 14321,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2099660,
+   "stored_score": 2099660,
+   "game_seconds": 186.4
+  },
+  {
+   "seed": 14866,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1950200,
+   "stored_score": 1950200,
+   "game_seconds": 190.0
+  },
+  {
+   "seed": 54094,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2077700,
+   "stored_score": 2077700,
+   "game_seconds": 189.0
+  },
+  {
+   "seed": 57964,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2080080,
+   "stored_score": 2080080,
+   "game_seconds": 188.6
+  },
+  {
+   "seed": 23117,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1969580,
+   "stored_score": 1969580,
+   "game_seconds": 185.0
+  },
+  {
+   "seed": 54101,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1994600,
+   "stored_score": 1994600,
+   "game_seconds": 185.5
+  },
+  {
+   "seed": 19431,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1964360,
+   "stored_score": 1964360,
+   "game_seconds": 192.3
+  },
+  {
+   "seed": 12112,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 2065360,
+   "stored_score": 2065360,
+   "game_seconds": 188.4
+  },
+  {
+   "seed": 38073,
+   "inputs_match": true,
+   "fields_differing": [],
+   "score": 1335440,
+   "stored_score": 1335440,
+   "game_seconds": 100.3
+  }
+ ],
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "0f8bd34027467dd3624fb8ab1f06326b94a97761",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
