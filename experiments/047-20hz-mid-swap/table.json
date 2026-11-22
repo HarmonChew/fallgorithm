@@ -1,0 +1,348 @@
+{
+ "experiment": "047-20hz-mid-swap",
+ "rows": "runs/047/v29.jsonl",
+ "base": "experiments/038-level39-20hz/games/v36-A.json.gz",
+ "setting": "v29",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   2,
+   2,
+   2
+  ]
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+  },
+  "mid": {
+   "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+   "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "games": 500,
+ "complete": true,
+ "interval": "v29 minus v36's stored game on the same seed; 95% bootstrap interval of experiment009.bootstrap_mean_ci (experiment012.paired's seed, 10,000 resamples)",
+ "vs_base": {
+  "score": {
+   "mean": -241405.28,
+   "ci95_low": -268910.52,
+   "ci95_high": -213531.4,
+   "resamples": 10000,
+   "rng_seed": 12
+  },
+  "lines": {
+   "mean": -38.176,
+   "ci95_low": -41.458,
+   "ci95_high": -34.784,
+   "resamples": 10000,
+   "rng_seed": 12
+  },
+  "wins": {
+   "higher": 139,
+   "lower": 351,
+   "equal": 10
+  },
+  "bands": {
+   "18": {
+    "mean": 0.0,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0,
+    "resamples": 10000,
+    "rng_seed": 12
+   },
+   "19-28": {
+    "mean": 0.0,
+    "ci95_low": 0.0,
+    "ci95_high": 0.0,
+    "resamples": 10000,
+    "rng_seed": 12
+   },
+   "29-38": {
+    "mean": -238152.56,
+    "ci95_low": -265427.6,
+    "ci95_high": -210500.8,
+    "resamples": 10000,
+    "rng_seed": 12
+   },
+   "39+": {
+    "mean": -3252.72,
+    "ci95_low": -4127.4,
+    "ci95_high": -2385.64,
+    "resamples": 10000,
+    "rng_seed": 12
+   }
+  },
+  "games": 500,
+  "base_mean_same_seeds": 1934859.68,
+  "mix": {
+   "18": {
+    "tetris_share_of_lines": 0.0,
+    "points_per_line": 0.0,
+    "base_tetris_share_of_lines": 0.8573654542399292,
+    "base_points_per_line": 5029.773452895617
+   },
+   "19-28": {
+    "tetris_share_of_lines": 0.0,
+    "points_per_line": 0.0,
+    "base_tetris_share_of_lines": 0.8035015158511856,
+    "base_points_per_line": 6243.9440239323785
+   },
+   "29-38": {
+    "tetris_share_of_lines": 0.057885197583750436,
+    "points_per_line": 261.8736418026883,
+    "base_tetris_share_of_lines": 0.5926590224841458,
+    "base_points_per_line": 6930.930753955545
+   },
+   "39+": {
+    "tetris_share_of_lines": 0.024574841941728213,
+    "points_per_line": 321.90799803932987,
+    "base_tetris_share_of_lines": 0.02618657937806874,
+    "base_points_per_line": 2117.381342062193
+   }
+  }
+ },
+ "band_style": {
+  "v29": {
+   "18": {
+    "points": 658508.0,
+    "lines": 130.922,
+    "clears": {
+     "single": 11.508,
+     "double": 2.452,
+     "triple": 0.754,
+     "tetris": 28.062
+    },
+    "tetris_share_of_lines": 0.8573654542399292,
+    "points_per_line": 5029.773452895617
+   },
+   "19-28": {
+    "points": 621984.24,
+    "lines": 99.614,
+    "clears": {
+     "single": 11.114,
+     "double": 2.844,
+     "triple": 0.924,
+     "tetris": 20.01
+    },
+    "tetris_share_of_lines": 0.8035015158511856,
+    "points_per_line": 6243.9440239323785
+   },
+   "29-38": {
+    "points": 411040.0,
+    "lines": 57.146,
+    "clears": {
+     "single": 11.672,
+     "double": 3.018,
+     "triple": 0.754,
+     "tetris": 9.294
+    },
+    "tetris_share_of_lines": 0.6505442200678963,
+    "points_per_line": 7192.804395758233
+   },
+   "39+": {
+    "points": 1922.16,
+    "lines": 0.788,
+    "clears": {
+     "single": 0.436,
+     "double": 0.126,
+     "triple": 0.02,
+     "tetris": 0.01
+    },
+    "tetris_share_of_lines": 0.050761421319796954,
+    "points_per_line": 2439.289340101523
+   }
+  },
+  "v36_same_seeds": {
+   "18": {
+    "points": 658508.0,
+    "lines": 130.922,
+    "clears": {
+     "single": 11.508,
+     "double": 2.452,
+     "triple": 0.754,
+     "tetris": 28.062
+    },
+    "tetris_share_of_lines": 0.8573654542399292,
+    "points_per_line": 5029.773452895617
+   },
+   "19-28": {
+    "points": 621984.24,
+    "lines": 99.614,
+    "clears": {
+     "single": 11.114,
+     "double": 2.844,
+     "triple": 0.924,
+     "tetris": 20.01
+    },
+    "tetris_share_of_lines": 0.8035015158511856,
+    "points_per_line": 6243.9440239323785
+   },
+   "29-38": {
+    "points": 649192.56,
+    "lines": 93.666,
+    "clears": {
+     "single": 20.702,
+     "double": 6.356,
+     "triple": 1.58,
+     "tetris": 13.878
+    },
+    "tetris_share_of_lines": 0.5926590224841458,
+    "points_per_line": 6930.930753955545
+   },
+   "39+": {
+    "points": 5174.88,
+    "lines": 2.444,
+    "clears": {
+     "single": 1.488,
+     "double": 0.386,
+     "triple": 0.04,
+     "tetris": 0.016
+    },
+    "tetris_share_of_lines": 0.02618657937806874,
+    "points_per_line": 2117.381342062193
+   }
+  }
+ },
+ "mix": {
+  "v29": {
+   "18": {
+    "tetris_share_of_lines": 0.8573654542399292,
+    "points_per_line": 5029.773452895617
+   },
+   "19-28": {
+    "tetris_share_of_lines": 0.8035015158511856,
+    "points_per_line": 6243.9440239323785
+   },
+   "29-38": {
+    "tetris_share_of_lines": 0.6505442200678963,
+    "points_per_line": 7192.804395758233
+   },
+   "39+": {
+    "tetris_share_of_lines": 0.050761421319796954,
+    "points_per_line": 2439.289340101523
+   }
+  },
+  "v36_same_seeds": {
+   "18": {
+    "tetris_share_of_lines": 0.8573654542399292,
+    "points_per_line": 5029.773452895617
+   },
+   "19-28": {
+    "tetris_share_of_lines": 0.8035015158511856,
+    "points_per_line": 6243.9440239323785
+   },
+   "29-38": {
+    "tetris_share_of_lines": 0.5926590224841458,
+    "points_per_line": 6930.930753955545
+   },
+   "39+": {
+    "tetris_share_of_lines": 0.02618657937806874,
+    "points_per_line": 2117.381342062193
+   }
+  }
+ },
+ "report": {
+  "games": 500,
+  "deaths": {
+   "before 230": 7,
+   "230-319": 332,
+   "320-329": 24,
+   "330+": 137
+  },
+  "other_endings": 0,
+  "p320": 0.322,
+  "p39": 0.274,
+  "tetrises": 57.376,
+  "singles": 34.73,
+  "by_band": {
+   "18": {
+    "points": 658508.0,
+    "tetrises": 28.062,
+    "singles": 11.508,
+    "tetris_share_of_lines": 0.8573654542399292
+   },
+   "19-28": {
+    "points": 621984.24,
+    "tetrises": 20.01,
+    "singles": 11.114,
+    "tetris_share_of_lines": 0.8035015158511856
+   },
+   "29-38": {
+    "points": 411040.0,
+    "tetrises": 9.294,
+    "singles": 11.672,
+    "tetris_share_of_lines": 0.6505442200678963
+   },
+   "39+": {
+    "points": 1922.16,
+    "tetrises": 0.01,
+    "singles": 0.436,
+    "tetris_share_of_lines": 0.050761421319796954
+   }
+  },
+  "seconds_a_game": 147.07639999999998
+ },
+ "base_report_same_seeds": {
+  "games": 500,
+  "deaths": {
+   "before 230": 7,
+   "230-319": 44,
+   "320-329": 38,
+   "330+": 411
+  },
+  "other_endings": 0,
+  "p320": 0.898,
+  "p39": 0.822,
+  "tetrises": 61.966,
+  "singles": 44.812,
+  "by_band": {
+   "18": {
+    "points": 658508.0,
+    "tetrises": 28.062,
+    "singles": 11.508,
+    "tetris_share_of_lines": 0.8573654542399292
+   },
+   "19-28": {
+    "points": 621984.24,
+    "tetrises": 20.01,
+    "singles": 11.114,
+    "tetris_share_of_lines": 0.8035015158511856
+   },
+   "29-38": {
+    "points": 649192.56,
+    "tetrises": 13.878,
+    "singles": 20.702,
+    "tetris_share_of_lines": 0.5926590224841458
+   },
+   "39+": {
+    "points": 5174.88,
+    "tetrises": 0.016,
+    "singles": 1.488,
+    "tetris_share_of_lines": 0.02618657937806874
+   }
+  },
+  "seconds_a_game": 0.0
+ },
+ "bar": {
+  "rule": "paired mean gain >= +25,000 and the 29-38 tetris share of lines up at least +0.05, against v36's stored probe A games on the same seeds; complete set only",
+  "gain": -241405.28,
+  "ci95_low": -268910.52,
+  "ci95_high": -213531.4,
+  "gain_ok": false,
+  "share_change": 0.057885197583750436,
+  "share_ok": true,
+  "passed": false
+ }
+}
