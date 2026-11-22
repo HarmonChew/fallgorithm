@@ -698,17 +698,33 @@ new; 30 Hz continues regardless.
 lever, so teaching is the only unmeasured 30 Hz lever left; the plan-change line is section
 6's order paragraph.
 
-**Question.** The 30 Hz networks (V18 borrowed from 032 at 20 Hz, V29 from 030 at 20 Hz,
-V39' from 031b) were taught at 20 Hz or under 027's shallower search. Do they want teaching
-under 041's search at 30 Hz, the way 036's stages lifted 20 Hz?
+**Question, premise corrected 2026-11-22 (lead, before predeclaring).** This step first
+said the 30 Hz networks "were taught at 20 Hz" and ordered V39' first; my commit c7dd4c2
+mended only the V39' half of that and was still wrong, so it is stated in full here.
 
-**Order corrected 2026-11-22 (lead, before predeclaring).** This step first said "V39'
-first, then V29" - that is wrong as written and is fixed here. V39' was itself **taught at
-30 Hz** (038's plan, line 22: "The end network V39' was taught at 30 Hz and is used at 20 Hz
-through a scale factor c = 0.248"), and `d3v18` already plays it unscaled at 30 Hz, so
-re-teaching it at 30 Hz is not an untouched lever. The networks taught at 20 Hz and played at
-30 Hz are 030's V29 (230-319) and 032's V18 (below 230). The order is **V29 then V18**, the
-same order as section 5's option A.
+All three of `d3v18`'s networks were **taught at 30 Hz**: 033's plan, line 10 - "Everything
+so far was trained and judged at 30 taps a second" - and 030's V29 (4 Nov) and 032's V18
+(6 Nov) both precede 033, the 20 Hz track. V39' was taught at 30 Hz too (038's plan, line
+22). So no network of `d3v18` is a 20 Hz network, and none of them is a format fix.
+
+What none of them was taught under is **041's deeper search** - commit 18, k 4, adjust 8x8
+to 28, deep3 [29,1000,2,2,2], the third unknown piece from 29 - which is the search
+`d3v18` actually plays. The question is therefore one question, not three: does a network
+taught by *our own deeper search* beat the one taught by 027's shallower one? 044 option D
+already asked exactly that at 20 Hz for V18 and closed **negative** (-1.38 points pooled,
+95% -2.10..-0.60, every round down), and 036's history prices a re-teach at +14.6k n.s.
+once the imported network is credited.
+
+**Which network, if any.** Chosen by priced room, not by provenance. At 30 Hz the 29-38 mix
+is already 0.725 (against 20 Hz's 0.586) and 39+ carries the room: share 0.330 -> 0.40 is
++65,731 on the 2,000-game mean, -> 0.50 is +159,733, and 046 just closed search as the route
+to it. So if step 7 ever runs, it is **V39' at 320+ under 041's search, first**, because that
+is where the 30 Hz money is - not V29 and not V18, whose bands are not behind. The order
+c7dd4c2 set (V29 then V18) is withdrawn for that reason, not because V39' is a 20 Hz net.
+
+**Status: parked behind experiment 049 (2026-11-22).** With 044 D negative and 046 closing
+search, a 12-15 h re-teach at a +10-20k expectation is the worst gain per day on the table.
+See step 8. It comes back only if 049 fails and nothing cheaper is left at 30 Hz.
 
 **Method.** 042 A's recipe at 30 Hz, one network at a time (V29 on the 230-319 rows first,
 then V18 below 230), 036's targets, at most 2 sweeps each, style guards on every probe (garbage-board

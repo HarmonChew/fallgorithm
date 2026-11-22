@@ -56,18 +56,22 @@ Band mix, the two late bands:
 
 ## Timing
 
-The 28-game timing run gave 560.9 s a game (623-628 s for the first seven, 443-449 for the
-next seven, 574-604 for the rest - the spread is per seed), and the full set landed at 630.4 s
+The 28-game timing run gave 560.9 s a game (619-628 s for the first seven, 443-449 for the
+next seven, 571-604 for the rest - the spread is per seed), and the full set landed at 630.4 s
 a game, 11,472 s wall at 28 jobs against 041's 254.4 s for `d3v18`: 2.48x. Under PLAN's 600 s
 rule at 30 Hz a `d3w` record attempt would have needed the owner's OK first; the screening set
 plays regardless, as predeclared. The cost is moot - the arm fails.
 
 ## What this closes
 
-- **30 Hz search closes as a lever.** With 041's arms (all under +15k, `n18` -38,292, `n29`
-  -149,118) and now `d3w` at +8,472 with an interval spanning 0, the settings `d3v18` plays
-  are the best measured at 30 Hz. Do not reopen `d3w` or `d3e` at either format without a new
-  reason.
-- **It does not touch the networks.** `d3v18`'s three networks were taught at 20 Hz or under
-  027's shallower search; that is step 7 (048), now the 30 Hz step.
+- **30 Hz search closes as a lever.** 041's search arms (`c18_d18` +51,622, `d3` +114,085)
+  pass their bar and are what `d3v18` already plays; the two arms that made the search
+  *deeper* than that - 041's `n18` -38,292 and `n29` -149,118, and now `d3w` at +8,472 with
+  an interval spanning 0 - all fail. The settings `d3v18` plays are the best measured at
+  30 Hz. Do not reopen `d3w` or `d3e` at either format without a new reason.
+- **It does not touch the networks.** `d3v18`'s three networks were all taught at **30 Hz**
+  (033's plan, line 10: "Everything so far was trained and judged at 30 taps a second" -
+  030's V29 on 4 Nov and 032's V18 on 6 Nov both precede the 20 Hz track), but under 027's
+  shallower search, not 041's. What is left for step 7 (048) is a re-teach under the deeper
+  search, not a format fix; see "What 048 is now" below.
 - **It does not touch 20 Hz.** Step 6 (047) runs next.
