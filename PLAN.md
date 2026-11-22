@@ -659,7 +659,11 @@ flat/negative: 30 Hz search closes and step 7 (the late-network re-teach) starts
 
 ### Step 6 - Experiment 047: the 20 Hz mid-network swap
 
-**Status: planned, not started (one probe-A arm, ~1 h of games).**
+**Status: predeclared and code in progress, 2026-11-22 (one probe-A arm, ~1 h of games).
+Bar and decisions in `experiments/047-20hz-mid-swap/predeclared.md` (committed bef449e,
+before any game), plan in that folder's `plan.md` (0abe7a4). The stored probe A base's own
+29-38 Tetris share of lines is 0.5927 (measured with `experiment041.band_style` on
+`experiments/038-level39-20hz/games/v36-A.json.gz`, 2026-11-22), so the arm needs 0.6427.
 
 **Question.** `v36` and `d3v18` run the same search (commit 18, k 4, adjust 8x8 to 28,
 `deep3` [29,1000,2,2,2]); only the 230-319 network differs (036 stage 3 `value_sweep1`
