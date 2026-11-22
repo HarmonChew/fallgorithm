@@ -626,9 +626,14 @@ the owner wants the 320+ net pushed.
 
 ### Step 5 - Experiment 046: the wide third unknown piece (`d3w`) at 30 Hz
 
-**Status: running 2026-11-22.** Code `src/block_stack_ai/experiment046.py` (commit a37c187,
-22 tests, worker ses_5fa45c2c9aca8ee17187); plan, predeclared bar and brief in
-`experiments/046-wide-search-30hz/`.
+**Status: FAIL, closed 2026-11-22.** Code `src/block_stack_ai/experiment046.py` (commit
+a37c187, 22 tests, worker ses_5fa45c2c9aca8ee17187); plan, predeclared bar and brief in
+`experiments/046-wide-search-30hz/`; numbers in that folder's [notes.md](experiments/046-wide-search-30hz/notes.md)
+and `table.json`. 500 probe B games, gate 28/28 on the stored base rows: `d3w` **+8,472**
+(95% -20,221 .. +37,270) against `d3v18`, both bar parts missed, at 2.48x the cost (630.4 s
+a game against 254.4). Bands 18 and 19-28 identical by construction; 29-38 +4,398 (-4,556 ..
++13,290) and 39+ +4,074 (-21,991 .. +30,144) - all inside the noise. As predeclared, **30 Hz
+search closes as a lever** at 30 Hz, with 041's `n18`/`n29`; the step after it is 048.
 
 **Question.** 040 measured `d3w` (third unknown piece at the commit, four roots, k 4, k2 2,
 from level 29; `deep3` [29,1000,4,4,2]) at 20 Hz only, and it lost (-8,297). At 30 Hz the
@@ -652,10 +657,10 @@ game AND the 95% bootstrap interval's lower end above 0 - PLAN section 5's stand
 (254.4 s a game at 28 jobs), expect about 700 s a game, about 3.5 h for the set. Over 600 s
 a game the screening set still plays; only a record attempt needs the owner's OK first.
 
-**What each result leads to.** Pass: `d3w` becomes the candidate 30 Hz record agent and its
-record attempt (gate, development, held-out) follows. Gain above 0 but under +15,000, or
-flat/negative: 30 Hz search closes and step 7 (the late-network re-teach) starts from
-`d3v18`'s stored games.
+**What each result leads to (settled 2026-11-22).** The result was +8,472 with the interval
+spanning 0, the middle branch: 30 Hz search closes and step 7 (048, the late-network
+re-teach) is the 30 Hz step, starting from `d3v18`'s stored games. The arm is recorded and is
+not quoted as a result.
 
 ### Step 6 - Experiment 047: the 20 Hz mid-network swap
 
@@ -689,7 +694,9 @@ new; 30 Hz continues regardless.
 
 ### Step 7 - Experiment 048: the late-network re-teach at 30 Hz
 
-**Status: planned behind steps 5 and 6 (12-15 h of fits and games).**
+**Status: NEXT after 047 (2026-11-22, after 046 failed).** 046 closed 30 Hz search as a
+lever, so teaching is the only unmeasured 30 Hz lever left; the plan-change line is section
+6's order paragraph.
 
 **Question.** The 30 Hz networks (V18 borrowed from 032 at 20 Hz, V29 from 030 at 20 Hz,
 V39' from 031b) were taught at 20 Hz or under 027's shallower search. Do they want teaching
