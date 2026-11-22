@@ -1,0 +1,261 @@
+{
+ "experiment": "046-wide-search-30hz",
+ "setting": "d3v18",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   2,
+   2,
+   2
+  ]
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/032-v18-search-taught/value_sweep9.bin",
+   "sha256": "33fc13e7ce19e9e7c0a666fff7fb2571f2df0d540d2a951b900cdb62f9ca36ef"
+  },
+  "mid": {
+   "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+   "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "stored": "runs/041/b_d3v18.jsonl",
+ "skipped_fields": [
+  "wall_seconds",
+  "decision_seconds"
+ ],
+ "partial_fields": {
+  "versions": "engine only",
+  "library": "sha256 and abi_version only"
+ },
+ "games": 28,
+ "matched_games": 28,
+ "matched": true,
+ "jobs": 28,
+ "wall_seconds": 262.8,
+ "per_game": [
+  {
+   "seed": 38003,
+   "fields_differing": [],
+   "score": 2835800,
+   "stored_score": 2835800,
+   "game_seconds": 257.2
+  },
+  {
+   "seed": 55500,
+   "fields_differing": [],
+   "score": 2499900,
+   "stored_score": 2499900,
+   "game_seconds": 254.2
+  },
+  {
+   "seed": 53297,
+   "fields_differing": [],
+   "score": 2656620,
+   "stored_score": 2656620,
+   "game_seconds": 261.4
+  },
+  {
+   "seed": 45769,
+   "fields_differing": [],
+   "score": 2749800,
+   "stored_score": 2749800,
+   "game_seconds": 261.2
+  },
+  {
+   "seed": 45155,
+   "fields_differing": [],
+   "score": 2497220,
+   "stored_score": 2497220,
+   "game_seconds": 250.2
+  },
+  {
+   "seed": 17452,
+   "fields_differing": [],
+   "score": 2753960,
+   "stored_score": 2753960,
+   "game_seconds": 260.0
+  },
+  {
+   "seed": 53924,
+   "fields_differing": [],
+   "score": 2522620,
+   "stored_score": 2522620,
+   "game_seconds": 235.3
+  },
+  {
+   "seed": 47365,
+   "fields_differing": [],
+   "score": 2632100,
+   "stored_score": 2632100,
+   "game_seconds": 251.2
+  },
+  {
+   "seed": 26041,
+   "fields_differing": [],
+   "score": 2455620,
+   "stored_score": 2455620,
+   "game_seconds": 256.8
+  },
+  {
+   "seed": 33749,
+   "fields_differing": [],
+   "score": 1371160,
+   "stored_score": 1371160,
+   "game_seconds": 107.5
+  },
+  {
+   "seed": 3458,
+   "fields_differing": [],
+   "score": 2650620,
+   "stored_score": 2650620,
+   "game_seconds": 256.5
+  },
+  {
+   "seed": 39961,
+   "fields_differing": [],
+   "score": 2041100,
+   "stored_score": 2041100,
+   "game_seconds": 197.0
+  },
+  {
+   "seed": 16439,
+   "fields_differing": [],
+   "score": 2712300,
+   "stored_score": 2712300,
+   "game_seconds": 257.6
+  },
+  {
+   "seed": 19842,
+   "fields_differing": [],
+   "score": 2572740,
+   "stored_score": 2572740,
+   "game_seconds": 259.1
+  },
+  {
+   "seed": 63266,
+   "fields_differing": [],
+   "score": 2523420,
+   "stored_score": 2523420,
+   "game_seconds": 254.6
+  },
+  {
+   "seed": 27858,
+   "fields_differing": [],
+   "score": 2618680,
+   "stored_score": 2618680,
+   "game_seconds": 250.0
+  },
+  {
+   "seed": 27014,
+   "fields_differing": [],
+   "score": 2827220,
+   "stored_score": 2827220,
+   "game_seconds": 262.7
+  },
+  {
+   "seed": 20799,
+   "fields_differing": [],
+   "score": 2477340,
+   "stored_score": 2477340,
+   "game_seconds": 261.5
+  },
+  {
+   "seed": 61960,
+   "fields_differing": [],
+   "score": 2303320,
+   "stored_score": 2303320,
+   "game_seconds": 233.5
+  },
+  {
+   "seed": 51682,
+   "fields_differing": [],
+   "score": 2459040,
+   "stored_score": 2459040,
+   "game_seconds": 261.7
+  },
+  {
+   "seed": 16995,
+   "fields_differing": [],
+   "score": 2799320,
+   "stored_score": 2799320,
+   "game_seconds": 259.4
+  },
+  {
+   "seed": 6693,
+   "fields_differing": [],
+   "score": 2360500,
+   "stored_score": 2360500,
+   "game_seconds": 235.3
+  },
+  {
+   "seed": 64223,
+   "fields_differing": [],
+   "score": 2698760,
+   "stored_score": 2698760,
+   "game_seconds": 257.6
+  },
+  {
+   "seed": 55871,
+   "fields_differing": [],
+   "score": 2457120,
+   "stored_score": 2457120,
+   "game_seconds": 255.6
+  },
+  {
+   "seed": 13191,
+   "fields_differing": [],
+   "score": 2573140,
+   "stored_score": 2573140,
+   "game_seconds": 258.8
+  },
+  {
+   "seed": 45057,
+   "fields_differing": [],
+   "score": 2777520,
+   "stored_score": 2777520,
+   "game_seconds": 260.2
+  },
+  {
+   "seed": 65462,
+   "fields_differing": [],
+   "score": 2881460,
+   "stored_score": 2881460,
+   "game_seconds": 259.8
+  },
+  {
+   "seed": 30425,
+   "fields_differing": [],
+   "score": 2762020,
+   "stored_score": 2762020,
+   "game_seconds": 257.3
+  }
+ ],
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "a37c18744c1acc21a52a6df079f705423b685dd2",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
