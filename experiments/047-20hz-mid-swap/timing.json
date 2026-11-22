@@ -1,0 +1,116 @@
+{
+ "experiment": "047-20hz-mid-swap",
+ "setting": "v29",
+ "search": {
+  "commit_level": 18,
+  "adjust_k": 8,
+  "adjust_max_level": 28,
+  "deep2_level": 18,
+  "deep2_k": 4,
+  "deep3": [
+   29,
+   1000,
+   2,
+   2,
+   2
+  ]
+ },
+ "networks": {
+  "early": {
+   "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+   "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+  },
+  "mid": {
+   "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+   "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+  },
+  "late": {
+   "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+   "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+  }
+ },
+ "seeds": [
+  41904,
+  41904,
+  41904,
+  41904,
+  41904,
+  41904,
+  41904,
+  57415,
+  57415,
+  57415,
+  57415,
+  57415,
+  57415,
+  57415,
+  42011,
+  42011,
+  42011,
+  42011,
+  42011,
+  42011,
+  42011,
+  24811,
+  24811,
+  24811,
+  24811,
+  24811,
+  24811,
+  24811
+ ],
+ "jobs": 28,
+ "rows": "/home/harmon-chew/projects/code/fallgorithm/runs/047/timing-v29.jsonl",
+ "games": 28,
+ "seconds_a_game": [
+  154.7,
+  153.3,
+  150.7,
+  151.9,
+  151.9,
+  150.0,
+  153.7,
+  142.2,
+  143.8,
+  142.3,
+  144.1,
+  142.7,
+  143.7,
+  144.0,
+  103.0,
+  101.1,
+  105.5,
+  104.3,
+  99.0,
+  101.8,
+  102.5,
+  112.6,
+  115.8,
+  112.2,
+  110.3,
+  115.2,
+  115.4,
+  111.0
+ ],
+ "mean_seconds_a_game": 127.8107142857143,
+ "mean_score": 1576170.0,
+ "mean_lines": 285.5,
+ "wall_seconds": 154.8,
+ "library": {
+  "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+  "sha256": "67d501e301028a890c83891f1c00f973847f7f999204cf21deb3acd1d1ff7927",
+  "abi_version": 29
+ },
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "8688fa09c5ff728ad7038851765a886544d3e528",
+   "dirty": false,
+   "kind": "committed"
+  }
+ }
+}
