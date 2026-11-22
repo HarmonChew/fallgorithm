@@ -174,6 +174,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 5 | 046 `d3w` at 30 Hz (30 Hz, networks frozen) | is the 30 Hz search exhausted, or does the wider third unknown piece gain as the narrow one did? | probe on probe B, no new base games | ~3.5 h games, code done |
 | 6 | 047 the 20 Hz mid-network swap (20 Hz, search frozen) | does 030's V29 at 230-319 beat 036's stage 3 there under 035's search? | one probe-A arm | ~1 h games |
 | 7 | 048 the late-network re-teach at 30 Hz | do the 30 Hz networks want teaching under 041's search? | re-teach then probe | 12-15 h |
+| 8 | 049 038's column-0 lead bonus at 30 Hz | does a lead over the well convert to lines at 39+, where 30 Hz games die? | 038's two cheap arms, probe B | ~2.5 h games, no training |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
@@ -186,6 +187,13 @@ whereas 047's own analogue (041's `n29`, the same network at 230-319 under 041's
 30 Hz) failed; 048 is priced by 036's re-teach history at +10-30k at best. The owner's goal
 of 2026-11-21 (no finish line) is also why 20 Hz is open again: 20 Hz was closed on
 2026-11-21 only against the old +100k bar, and 047 is inside the format we lead.
+
+Step 8 was written in on 2026-11-22 (lead decision, reported): after 046 closed 30 Hz search
+and a read-only consult put 048's pass chance at ~10-28% for 12-15 h of work, the 30 Hz order
+is 049 (038's column-0 lead bonus, ~2.5 h, no training) before 048 (the re-teach, parked).
+The ranking is expected gain per day on the one thing 30 Hz has that 20 Hz does not: 163 of
+`d3v18`'s 500 probe B games die at 400+ lines and it earns 496,471 a game at 39+, while a
+20 Hz game reaching 330 had 2.97 lines left. 038's 20 Hz no is therefore not evidence here.
 
 Why this order. The comparison first because every later choice depends on the true gap
 and on which band holds it, and it is cheap. **039 changed the rest (lead, 2026-11-19,
@@ -724,10 +732,12 @@ c7dd4c2 set (V29 then V18) is withdrawn for that reason, not because V39' is a 2
 
 **Status: parked behind experiment 049 (2026-11-22).** With 044 D negative and 046 closing
 search, a 12-15 h re-teach at a +10-20k expectation is the worst gain per day on the table.
-See step 8. It comes back only if 049 fails and nothing cheaper is left at 30 Hz.
+Step 8 below is the cheaper 30 Hz question and runs first. This step comes back only if 049
+fails and nothing cheaper is left at 30 Hz.
 
-**Method.** 042 A's recipe at 30 Hz, one network at a time (V29 on the 230-319 rows first,
-then V18 below 230), 036's targets, at most 2 sweeps each, style guards on every probe (garbage-board
+**Method.** 042 A's recipe at 30 Hz, one network at a time (V39' on the 320+ rows first, as
+the paragraph above argues; V29 at 230-319 and V18 below 230 only if that lands), 036's
+targets, at most 2 sweeps each, style guards on every probe (garbage-board
 gap not weaker than the warm start's; deaths at 230-319 at most the base's +10). Training
 rows from `d3v18`'s stored games (probe B and `comparison` at 30 Hz; nothing new is played
 just to train). Bar predeclared before the first fit: on probe A at 30 Hz, paired gain at
@@ -741,6 +751,52 @@ from 20 Hz. It runs only after the two cheaper levers are priced.
 **Not in the order (closed or parked).** Level-39 preparation at 20 Hz (038: the price
 before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust (035:
 929 of 1,000 games identical). More than 2 re-teach sweeps (036).
+
+### Step 8 - Experiment 049: 038's column-0 lead bonus at 30 Hz
+
+**Status: NEXT at 30 Hz (written in 2026-11-22, on the Fable consult's answer).** 046 closed
+30 Hz search as a lever and 048 is parked behind this step, so the 30 Hz question is whether a
+lead over the well converts to lines at 39+, where these games actually die.
+
+**Question.** 038 asked this at 20 Hz with every network frozen and no arm qualified: the cheap
+arm `t315_a` built 1.30 rows of lead at 330 lines for 13.8k points lost before 330, and the
+strong bonus built 2.3-2.5 rows for 50.8-114.0k, against a return of only +2.7k to +5.0k after
+330 lines. A 20 Hz game that reaches 330 lines has 2.97 lines left in it, so the lead had
+almost nothing to buy. At 30 Hz `d3v18` dies at 400-429 lines (163 of its 500 probe B games at
+400+ lines, 113 at 420-429) and earns 496,471 points a game in band 39+ - two orders more room
+after 330 than 20 Hz had. The 20 Hz no is therefore not evidence about 30 Hz, and this is the
+cheap way to find out: no training, no new networks, the native lead-bonus path 038 built and
+wiring-checked at `67d501e3`.
+
+**Arms (038's own two, unchanged).** `t315_a` (bonus from 315 lines, beta 0.25) and `t300_a`
+(from 300 lines, beta 0.25) - the two that stayed inside 038's cost limit at 20 Hz. The strong
+betas (0.75) are not re-run: at 20 Hz they cost 3-8x the allowed price and cost 1-60 games'
+worth of P(330), and nothing at 30 Hz prices them differently.
+
+**Method.** `d3v18` (041's search, its three networks, 30 Hz), paired by seed against the
+stored base `runs/041/b_d3v18.jsonl` (500 probe B games, mean 2,580,002, search commit 18,
+library `67d501e3`, ABI 29 - no new base games are played). Gate first: 28 stored base games
+replayed through the bonus path at beta 0, input for input. Then 28 games of one arm for the
+timing, then 500 games an arm at 28 jobs. Bar predeclared before the first game
+(`experiments/049-30hz-lead-bonus/predeclared.md`).
+
+**Bar.** On the 500 probe B seeds, paired by seed against the stored base, an arm passes when
+BOTH hold: paired mean gain at least +15,000 points a game, and the 95% bootstrap interval of
+that gain has its lower end above 0. Guards reported, and a guard failure is a failure of the
+mechanism even when the points pass: P(330) falls by at most 2 points (10 games), and deaths at
+300-329 at most the base's + 10. Also reported: 39+ Tetris share of lines, points and lines by
+band, deaths by 10 lines, and seconds a game (a run over 600 s a game is reported with the
+number; PLAN section 7's 30 Hz trigger).
+
+**What each outcome leads to.** Pass: preparing the well for 39+ is a live 30 Hz lever and the
+next step is a predeclared record attempt with the winning arm. Fail: a hand-designed board
+bonus before 330 is closed at both formats, and the open 30 Hz ideas are teaching (048) and the
+39+ mix, which has no mechanism yet. Neither outcome reopens search (046) or the network swap
+(041).
+
+**Why this before 048.** Gain per day: 049 is ~2.5 h of games and no training; 048 is 12-15 h
+at a +10-20k expectation with 044 D already negative, and its training rows would need replays
+because the stored `d3v18` rows carry no boards.
 
 ## 7. Replan triggers
 
