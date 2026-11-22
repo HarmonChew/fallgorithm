@@ -702,8 +702,16 @@ lever, so teaching is the only unmeasured 30 Hz lever left; the plan-change line
 V39' from 031b) were taught at 20 Hz or under 027's shallower search. Do they want teaching
 under 041's search at 30 Hz, the way 036's stages lifted 20 Hz?
 
-**Method.** 042 A's recipe at 30 Hz, one network at a time from the top down (V39' first,
-then V29), 036's targets, at most 2 sweeps each, style guards on every probe (garbage-board
+**Order corrected 2026-11-22 (lead, before predeclaring).** This step first said "V39'
+first, then V29" - that is wrong as written and is fixed here. V39' was itself **taught at
+30 Hz** (038's plan, line 22: "The end network V39' was taught at 30 Hz and is used at 20 Hz
+through a scale factor c = 0.248"), and `d3v18` already plays it unscaled at 30 Hz, so
+re-teaching it at 30 Hz is not an untouched lever. The networks taught at 20 Hz and played at
+30 Hz are 030's V29 (230-319) and 032's V18 (below 230). The order is **V29 then V18**, the
+same order as section 5's option A.
+
+**Method.** 042 A's recipe at 30 Hz, one network at a time (V29 on the 230-319 rows first,
+then V18 below 230), 036's targets, at most 2 sweeps each, style guards on every probe (garbage-board
 gap not weaker than the warm start's; deaths at 230-319 at most the base's +10). Training
 rows from `d3v18`'s stored games (probe B and `comparison` at 30 Hz; nothing new is played
 just to train). Bar predeclared before the first fit: on probe A at 30 Hz, paired gain at
