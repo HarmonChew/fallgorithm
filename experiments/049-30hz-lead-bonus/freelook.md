@@ -61,11 +61,13 @@ drops 8.2% -> 1.1%. So the board a bonus would have prepared does not survive th
 which `v39r`'s deaths are concentrated: the lead is spent before the lines that matter.
 
 Those deaths do not look like well failures either. Of the 316 games that die before the cap,
-186 die at 400-429 lines; on those final boards column 0 is **3.06 rows taller** than columns
-1-2, the stack is a mountain (mean heights 5.2 7.1 9.5 15.8 19.1 19.4 18.9 17.1 12.5 8.2
-across columns 0-9), and a column at 2 rows or less still exists in 39.8% of them (47.8% at 3
-or less; the lowest column is 0 in 106 of 186). The well is often still there at the end and
-the stack is lost anyway.
+186 die at 400-429 lines; on those final boards column 0 is **3.06 rows shorter** than columns
+1-2 and the stack is a mountain peaking in the middle (mean heights 5.2 7.1 9.5 15.8 19.1 19.4
+18.9 17.1 12.5 8.2 across columns 0-9), with a column at 2 rows or less in 39.8% of them
+(47.8% at 3 or less; the lowest column is 0 in 106 of 186). A low column under a 19-row middle
+is not a well the agent can Tetris into - the rows it would clear are already blocked - so the
+open column at those deaths is a corpse, not an opportunity: at 19-20 rows of middle stack
+there is no room to fill it row by row either.
 
 ## Decision: 049 is not run
 
