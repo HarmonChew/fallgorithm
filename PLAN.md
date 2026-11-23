@@ -174,7 +174,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 5 | 046 `d3w` at 30 Hz (30 Hz, networks frozen) | is the 30 Hz search exhausted, or does the wider third unknown piece gain as the narrow one did? | probe on probe B, no new base games | ~3.5 h games, code done |
 | 6 | 047 the 20 Hz mid-network swap (20 Hz, search frozen) | does 030's V29 at 230-319 beat 036's stage 3 there under 035's search? | one probe-A arm | ~1 h games |
 | 7 | 048 the late-network re-teach at 30 Hz | do the 30 Hz networks want teaching under 041's search? | re-teach then probe | 12-15 h |
-| 8 | 049 038's column-0 lead bonus at 30 Hz | does a lead over the well convert to lines at 39+, where 30 Hz games die? | 038's two cheap arms, probe B | ~2.5 h games, no training |
+| 8 | 049 038's column-0 lead bonus at 30 Hz | **closed unrun 2026-11-23 on its free look** - a lead does not convert at 30 Hz either (step 8 below) | free look only; no games played | spent: one free look |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
@@ -188,12 +188,21 @@ whereas 047's own analogue (041's `n29`, the same network at 230-319 under 041's
 of 2026-11-21 (no finish line) is also why 20 Hz is open again: 20 Hz was closed on
 2026-11-21 only against the old +100k bar, and 047 is inside the format we lead.
 
-Step 8 was written in on 2026-11-22 (lead decision, reported): after 046 closed 30 Hz search
-and a read-only consult put 048's pass chance at ~10-28% for 12-15 h of work, the 30 Hz order
-is 049 (038's column-0 lead bonus, ~2.5 h, no training) before 048 (the re-teach, parked).
-The ranking is expected gain per day on the one thing 30 Hz has that 20 Hz does not: 163 of
-`d3v18`'s 500 probe B games die at 400+ lines and it earns 496,471 a game at 39+, while a
-20 Hz game reaching 330 had 2.97 lines left. 038's 20 Hz no is therefore not evidence here.
+Step 8 was written in on 2026-11-22 (lead decision, reported) and **closed unrun on
+2026-11-23** (lead decision, reported): after 046 closed 30 Hz search and a read-only consult
+put 048's pass chance at ~10-28% for 12-15 h of work, 049 (038's column-0 lead bonus, ~2.5 h,
+no training) went ahead of 048 to ask whether a lead over the well converts at 30 Hz, where
+`d3v18` dies at 400-429 instead of at 330. Its free look, run first at no cost, says no: one
+row of lead at 330 is worth +6,179 points (95% -3,578..+15,356) and 0.95 lines (95%
+-0.451..+2.278), so the +15,000 bar needs 2.4-3.8 rows at every reading but the most generous,
+while 038's only affordable arm builds 1.30 rows. Numbers and the four readings:
+[experiments/049-30hz-lead-bonus/freelook.md](experiments/049-30hz-lead-bonus/freelook.md).
+A hand-designed board bonus before 330 is now closed at both formats.
+
+What 30 Hz has left, in the order I will price it: 048 (the late-network re-teach) and the
+39+ mix, which has no mechanism yet. Neither reopens search (046) or the network swap (041).
+The 30 Hz order is therefore 048 next, at its +10-20k expectation for 12-15 h, unless a
+cheaper idea with a mechanism turns up first; that choice is made next, not here.
 
 Why this order. The comparison first because every later choice depends on the true gap
 and on which band holds it, and it is cheap. **039 changed the rest (lead, 2026-11-19,
@@ -730,10 +739,11 @@ to it. So if step 7 ever runs, it is **V39' at 320+ under 041's search, first**,
 is where the 30 Hz money is - not V29 and not V18, whose bands are not behind. The order
 c7dd4c2 set (V29 then V18) is withdrawn for that reason, not because V39' is a 20 Hz net.
 
-**Status: parked behind experiment 049 (2026-11-22).** With 044 D negative and 046 closing
-search, a 12-15 h re-teach at a +10-20k expectation is the worst gain per day on the table.
-Step 8 below is the cheaper 30 Hz question and runs first. This step comes back only if 049
-fails and nothing cheaper is left at 30 Hz.
+**Status: NEXT at 30 Hz since 2026-11-23.** 049 was closed unrun by its free look (step 8), so
+with 044 D negative and 046 closing search there is no cheaper 30 Hz question left with a
+mechanism. This step's +10-20k for 12-15 h is now the best 30 Hz gain per day I can name,
+though it is still modest; before it starts I will price whether anything in the 39+ mix can be
+given a mechanism first. It does not start before `predeclared.md` fixes a bar.
 
 **Method.** 042 A's recipe at 30 Hz, one network at a time (V39' on the 320+ rows first, as
 the paragraph above argues; V29 at 230-319 and V18 below 230 only if that lands), 036's
@@ -754,9 +764,21 @@ before 330 is 5-25 times the return). Higher lambda alone (037). A wider adjust 
 
 ### Step 8 - Experiment 049: 038's column-0 lead bonus at 30 Hz
 
-**Status: NEXT at 30 Hz (written in 2026-11-22, on the Fable consult's answer).** 046 closed
-30 Hz search as a lever and 048 is parked behind this step, so the 30 Hz question is whether a
-lead over the well converts to lines at 39+, where these games actually die.
+**Status: CLOSED UNRUN 2026-11-23 on its free look.** The premise below - that a 30 Hz game
+has 81 lines after 330, so a lead over the well has somewhere to go - is true about the room
+and false about the conversion. The free look (031's 500 stored 30 Hz games replayed, no games
+played) fitted lead at 330 against what follows: +6,179 points and +0.951 lines a row, both
+intervals spanning zero on 37.9%-censored data; the four readings in
+`experiments/049-30hz-lead-bonus/freelook.md` give 3,898-15,418 points a row, and the bar
+needs 2.4-3.8 rows against the 1.30 rows 038's affordable arm builds. The lead does not
+survive either: of 370 games alive at 330 and 400, mean lead falls +2.42 -> -0.61 rows. The
+rest of this section is kept as it was written - it is what the step was going to ask, and why
+it was worth pricing - but no arm is played and no `predeclared.md` is written. Commits
+`f7148a8`, `9590ef0`.
+
+**Written in 2026-11-22 (on the Fable consult's answer).** 046 closed 30 Hz search as a lever
+and 048 was parked behind this step, so the 30 Hz question was whether a lead over the well
+converts to lines at 39+, where these games actually die.
 
 **Question.** 038 asked this at 20 Hz with every network frozen and no arm qualified: the cheap
 arm `t315_a` built 1.30 rows of lead at 330 lines for 13.8k points lost before 330, and the
@@ -794,9 +816,11 @@ bonus before 330 is closed at both formats, and the open 30 Hz ideas are teachin
 39+ mix, which has no mechanism yet. Neither outcome reopens search (046) or the network swap
 (041).
 
-**Why this before 048.** Gain per day: 049 is ~2.5 h of games and no training; 048 is 12-15 h
-at a +10-20k expectation with 044 D already negative, and its training rows would need replays
-because the stored `d3v18` rows carry no boards.
+**Why this ran before 048 (2026-11-22).** Gain per day: 049 was ~2.5 h of games and no
+training; 048 is 12-15 h at a +10-20k expectation with 044 D already negative, and its training
+rows would need replays because the stored `d3v18` rows carry no boards. The free look then
+took 049 out of the order at no cost, which leaves 048 as the 30 Hz step - the order the
+pricing pointed to once the cheaper question had an answer.
 
 ## 7. Replan triggers
 
