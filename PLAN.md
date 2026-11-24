@@ -173,7 +173,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 4 | 042 chosen by 039-041 (section 6) | - | - | - |
 | 5 | 046 `d3w` at 30 Hz (30 Hz, networks frozen) | is the 30 Hz search exhausted, or does the wider third unknown piece gain as the narrow one did? | probe on probe B, no new base games | ~3.5 h games, code done |
 | 6 | 047 the 20 Hz mid-network swap (20 Hz, search frozen) | does 030's V29 at 230-319 beat 036's stage 3 there under 035's search? | one probe-A arm | ~1 h games |
-| 7 | 048 the late-network re-teach at 30 Hz | do the 30 Hz networks want teaching under 041's search? | re-teach then probe | 12-15 h |
+| 7 | 048 the late-network re-teach at 30 Hz | **closed unrun 2026-11-24 on its free look** - V39' does not misprice the rising middle at 320+, so there is no value error to re-teach away (step 7 below) | free look only; no games played | spent: one free look |
 | 8 | 049 038's column-0 lead bonus at 30 Hz | **closed unrun 2026-11-23 on its free look** - a lead does not convert at 30 Hz either (step 8 below) | free look only; no games played | spent: one free look |
 | 9 | 050 a 39+ Tetris premium at 30 Hz | **closed unrun 2026-11-23 on its free look** - the agent declines 0.07 Tetrises a game, 92% of them above the cap (step 9 below) | free look only; no games played | spent: one free look |
 
@@ -200,12 +200,16 @@ while 038's only affordable arm builds 1.30 rows. Numbers and the four readings:
 [experiments/049-30hz-lead-bonus/freelook.md](experiments/049-30hz-lead-bonus/freelook.md).
 A hand-designed board bonus before 330 is now closed at both formats.
 
-What 30 Hz has left, in the order I will price it: 048 (the late-network re-teach). The
-39+ mix has now had its two cheap mechanisms priced and both failed: pre-330 board preparation
-(049) and a Tetris premium at 39+ (050), each closed unrun on its free look. Neither reopens
-search (046) or the network swap (041). The 30 Hz order is therefore 048 next, at its
-+10-20k expectation for 12-15 h, unless a cheaper idea with a mechanism turns up first; that
-choice is made next, not here.
+What 30 Hz has left: **nothing with a mechanism I can name.** 048 (the late-network
+re-teach) was the last one, and its free look closed it unrun on 2026-11-24: V39' does not
+overprice a rising middle at 320+ by anything the search could act on (matched-line bias
++30,707 on 2.7% of decisions against a 25% gate, and -32,229 once capped games are alone, so
+the sign is survivorship). The 39+ mix had its two cheap mechanisms priced and both failed:
+pre-330 board preparation (049) and a Tetris premium at 39+ (050), each closed unrun on its
+free look. Neither reopens search (046) or the network swap (041). Five mechanism-class
+levers at 30 Hz are now closed (040/046 search, 041/047 network swap, 048 teaching, 049 board
+bonus, 050 Tetris premium), so the next 30 Hz step is a structural choice, not a queued
+experiment: it goes to the owner rather than being invented here.
 
 Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
 whether a search-only premium on real four-line clears from 330 lines has anything to buy,
@@ -725,9 +729,30 @@ new; 30 Hz continues regardless.
 
 ### Step 7 - Experiment 048: the late-network re-teach at 30 Hz
 
-**Status: NEXT after 047 (2026-11-22, after 046 failed).** 046 closed 30 Hz search as a
-lever, so teaching is the only unmeasured 30 Hz lever left; the plan-change line is section
-6's order paragraph.
+**Status: CLOSED UNRUN 2026-11-24 on its free look.** 031's 500 stored 30 Hz games were
+replayed input for input (no games, no training, both GPUs were chess-model's) to ask the one
+question a re-teach of V39' could answer: does V39' overprice the board shape 050's own
+declines showed, a rising middle (max height of columns 3-6 >= 14) with the well in column 0?
+At 115,546 decisions at 320+ (488 games reach 320, 184 at the cap): the matched-line bias of
+predicted minus realised points, high middle against low at the same exact line count, is
+**+30,707** (95% +21,857 .. +39,447) - the value leg passes - but high-middle boards are
+**2.7%** of those decisions (3,174), not the 25% the gate required, and among the 184 games
+that reach the cap the same bias is **-32,229** with a high share of 0.005. The sign reverses
+once survival is conditioned away, so the +30,707 is the signature of a game about to die, not
+a value error the search can act on. The threshold sweep (cuts 8/10/12/14/16/18 rows,
+`freelook-sensitivity.py`) shows no cut both common enough (>= 25%) and worth >= 23,000, and
+capped-only is negative at every cut. Gate fixed in `freelook.py`'s docstring before the
+analysis ran: run only if the matched-line bias is >= 23,000 with a 95% interval above 0 AND
+the shape is >= 25% of decisions. Numbers and bands:
+[experiments/048-30hz-late-reteach/freelook.md](experiments/048-30hz-late-reteach/freelook.md),
+raw output `freelook-30hz.json.gz`. No game bar was predeclared because no game runs. Commit
+0974895. One side finding worth keeping: V39' under-prices 320+ boards in absolute terms
+(mean plain value 228,037 against 298,040 realised, -70,003) and the shortfall shrinks as the
+lines approach the cap - the staged value of remaining points, which is why any net comparison
+at 320+ must be at matched line counts.
+
+**Status before that (2026-11-22): NEXT after 047, once 046 failed** - 046 closed 30 Hz
+search as a lever, so teaching was the only unmeasured 30 Hz lever left.
 
 **Question, premise corrected 2026-11-22 (lead, before predeclaring).** This step first
 said the 30 Hz networks "were taught at 20 Hz" and ordered V39' first; my commit c7dd4c2
@@ -754,12 +779,11 @@ the route to it. So if step 7 ever runs, it is **V39' at 320+ under 041's search
 is where the 30 Hz money is - not V29 and not V18, whose bands are not behind. The order
 c7dd4c2 set (V29 then V18) is withdrawn for that reason, not because V39' is a 20 Hz net.
 
-**Status: NEXT at 30 Hz since 2026-11-23.** 049 and 050 were both closed unrun by their free
-looks (steps 8 and 9), so the two cheap mechanisms for the 39+ mix - board preparation and a
-Tetris premium - are both priced out, and with 044 D negative and 046 closing search there is
-no cheaper 30 Hz question left with a mechanism. This step's +10-20k for 12-15 h is the best
-30 Hz gain per day I can name, though it is modest. It does not start before `predeclared.md`
-fixes a bar.
+**How the step was ordered (2026-11-23, superseded).** 049 and 050 were both closed unrun by
+their free looks (steps 8 and 9), which left this step's +10-20k for 12-15 h as the best 30 Hz
+gain per day I could name. The free look above then showed the mechanism it would have taught
+against does not exist, so it was closed instead. The method below is kept as written: it is
+what the step would have done.
 
 **Method.** 042 A's recipe at 30 Hz, one network at a time (V39' on the 320+ rows first, as
 the paragraph above argues; V29 at 230-319 and V18 below 230 only if that lands), 036's
@@ -828,9 +852,10 @@ number; PLAN section 7's 30 Hz trigger).
 
 **What each outcome leads to.** Pass: preparing the well for 39+ is a live 30 Hz lever and the
 next step is a predeclared record attempt with the winning arm. Fail: a hand-designed board
-bonus before 330 is closed at both formats, and the open 30 Hz ideas are teaching (048) and the
-39+ mix, which has no mechanism yet. Neither outcome reopens search (046) or the network swap
-(041).
+bonus before 330 is closed at both formats; the 30 Hz ideas still open then were teaching (048)
+and the 39+ mix, which has no mechanism. Neither outcome reopens search (046) or the network
+swap (041). Both of those are now closed too: teaching (048) unrun on its free look on
+2026-11-24, and the 39+ mix by 049 and 050.
 
 **Why this ran before 048 (2026-11-22).** Gain per day: 049 was ~2.5 h of games and no
 training; 048 is 12-15 h at a +10-20k expectation with 044 D already negative, and its training
@@ -872,7 +897,8 @@ I-on-a-ready-well spawns.
 **What this closes.** A Tetris premium at 39+ at 30 Hz. With 049 it also closes the whole
 hand-authored board-bonus family at both formats: 038 at 20 Hz, 049 and 050 at 30 Hz. What it
 does not touch: 30 Hz search (046), the network swap (041), the 20 Hz mid swap (047) and the
-20 Hz levers closed in 039/047. The open 30 Hz idea is teaching (048, step 7).
+20 Hz levers closed in 039/047. The last open 30 Hz idea was teaching (048, step 7); its free
+look closed it unrun on 2026-11-24, so no 30 Hz mechanism is open.
 
 ## 7. Replan triggers
 
