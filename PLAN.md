@@ -175,6 +175,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 6 | 047 the 20 Hz mid-network swap (20 Hz, search frozen) | does 030's V29 at 230-319 beat 036's stage 3 there under 035's search? | one probe-A arm | ~1 h games |
 | 7 | 048 the late-network re-teach at 30 Hz | do the 30 Hz networks want teaching under 041's search? | re-teach then probe | 12-15 h |
 | 8 | 049 038's column-0 lead bonus at 30 Hz | **closed unrun 2026-11-23 on its free look** - a lead does not convert at 30 Hz either (step 8 below) | free look only; no games played | spent: one free look |
+| 9 | 050 a 39+ Tetris premium at 30 Hz | **closed unrun 2026-11-23 on its free look** - the agent declines 0.07 Tetrises a game, 92% of them above the cap (step 9 below) | free look only; no games played | spent: one free look |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
@@ -199,10 +200,23 @@ while 038's only affordable arm builds 1.30 rows. Numbers and the four readings:
 [experiments/049-30hz-lead-bonus/freelook.md](experiments/049-30hz-lead-bonus/freelook.md).
 A hand-designed board bonus before 330 is now closed at both formats.
 
-What 30 Hz has left, in the order I will price it: 048 (the late-network re-teach) and the
-39+ mix, which has no mechanism yet. Neither reopens search (046) or the network swap (041).
-The 30 Hz order is therefore 048 next, at its +10-20k expectation for 12-15 h, unless a
-cheaper idea with a mechanism turns up first; that choice is made next, not here.
+What 30 Hz has left, in the order I will price it: 048 (the late-network re-teach). The
+39+ mix has now had its two cheap mechanisms priced and both failed: pre-330 board preparation
+(049) and a Tetris premium at 39+ (050), each closed unrun on its free look. Neither reopens
+search (046) or the network swap (041). The 30 Hz order is therefore 048 next, at its
++10-20k expectation for 12-15 h, unless a cheaper idea with a mechanism turns up first; that
+choice is made next, not here.
+
+Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
+whether a search-only premium on real four-line clears from 330 lines has anything to buy,
+the family of 049. 031's 500 stored 30 Hz games replayed input for input: from 330 lines a
+four-line clear is reachable at 2,894 of 102,925 identified decisions (2.8%, always with an
+I), the agent plays one 5.72 times a game and declines 0.07, and paying every declined one its
+full 48,000-58,800 is **+4,234 a game (95% +2,705..+5,880) against the +15,000 bar** - 92% of
+it from games that already reached the 430 cap, and +353 with those excluded. A ready well for
+the I is not the gap either: it holds at 18.8% of decisions, flat from 320-339 to 420-439,
+and the agent cashes 94.4% of I-on-a-ready-well spawns. Numbers:
+[experiments/050-39plus-tetris-premium/freelook.md](experiments/050-39plus-tetris-premium/freelook.md).
 
 Why this order. The comparison first because every later choice depends on the true gap
 and on which band holds it, and it is cheap. **039 changed the rest (lead, 2026-11-19,
@@ -340,7 +354,7 @@ the README index row; the register's new set and its two uses.
   (section 6, A).
 * Paired comparisons, 95% bootstrap intervals, 10,000 resamples.
 
-## 6. Steps 2 to 7
+## 6. Steps 2 to 9
 
 ### Step 2 - Experiment 041: 035's search at 30 Hz
 
@@ -739,11 +753,12 @@ to it. So if step 7 ever runs, it is **V39' at 320+ under 041's search, first**,
 is where the 30 Hz money is - not V29 and not V18, whose bands are not behind. The order
 c7dd4c2 set (V29 then V18) is withdrawn for that reason, not because V39' is a 20 Hz net.
 
-**Status: NEXT at 30 Hz since 2026-11-23.** 049 was closed unrun by its free look (step 8), so
-with 044 D negative and 046 closing search there is no cheaper 30 Hz question left with a
-mechanism. This step's +10-20k for 12-15 h is now the best 30 Hz gain per day I can name,
-though it is still modest; before it starts I will price whether anything in the 39+ mix can be
-given a mechanism first. It does not start before `predeclared.md` fixes a bar.
+**Status: NEXT at 30 Hz since 2026-11-23.** 049 and 050 were both closed unrun by their free
+looks (steps 8 and 9), so the two cheap mechanisms for the 39+ mix - board preparation and a
+Tetris premium - are both priced out, and with 044 D negative and 046 closing search there is
+no cheaper 30 Hz question left with a mechanism. This step's +10-20k for 12-15 h is the best
+30 Hz gain per day I can name, though it is modest. It does not start before `predeclared.md`
+fixes a bar.
 
 **Method.** 042 A's recipe at 30 Hz, one network at a time (V39' on the 320+ rows first, as
 the paragraph above argues; V29 at 230-319 and V18 below 230 only if that lands), 036's
@@ -821,6 +836,40 @@ training; 048 is 12-15 h at a +10-20k expectation with 044 D already negative, a
 rows would need replays because the stored `d3v18` rows carry no boards. The free look then
 took 049 out of the order at no cost, which leaves 048 as the 30 Hz step - the order the
 pricing pointed to once the cheaper question had an answer.
+
+### Step 9 - Experiment 050: a 39+ Tetris premium at 30 Hz
+
+**Status: CLOSED UNRUN 2026-11-23 on its free look.** No `predeclared.md` was written and no
+arm was played. Section 3's order paragraph has the decision and its numbers;
+[experiments/050-39plus-tetris-premium/freelook.md](experiments/050-39plus-tetris-premium/freelook.md)
+has the detail and the caveats. Raw output `freelook-30hz.json.gz`, regenerated by
+`freelook-30hz.py` from 031's stored games.
+
+**Question.** The 39+ mix is the largest 30 Hz room on paper: band multiplier 45.97 against
+34.92 for 29-38 (`band_clears` least squares), Tetris share of lines 0.330 against 0.724, and
+raising the 39+ share from 0.330 to 0.40 is +65,731 on the 2,000-game mean. 046 closed 30 Hz
+search as the route to it, so the question was whether a *search-only premium on real
+four-line clears from 330 lines* - added on top of `clear_reward`, never replacing it - could
+move the agent into that room without a hand-shaped board bonus (the 049 family).
+
+**Why it was priced first, not run.** It is a hand-authored departure from true points, like
+049, and 049's free look killed that family for nothing. A premium's only honest channel is
+that the agent declines a Tetris it could take; that is countable from stored games.
+
+**What the free look found, in one paragraph.** From 330 lines a four-line clear is reachable
+at 2,894 of 102,925 identified decisions (2.8%, and always with an I); the agent plays one
+5.72 times a game and declines 0.07, i.e. 36 in 500 games. Thirty-three of the 36 are in games
+that finish at the 430 cap, at 426-429 lines, and only 2 of the 316 games dying below the cap
+contain a single decline. Paying every declined Tetris its own board's full 48,000-58,800 is
++4,234 a game (95% +2,705..+5,880) against the step's +15,000 bar, and +353 with the capped
+games excluded. The other channel - a well ready for the I - has no gap: it holds at 18.8% of
+decisions and is flat from 320-339 (0.178) to 420-439 (0.216), and the agent cashes 94.4% of
+I-on-a-ready-well spawns.
+
+**What this closes.** A Tetris premium at 39+ at 30 Hz. With 049 it also closes the whole
+hand-authored board-bonus family at both formats: 038 at 20 Hz, 049 and 050 at 30 Hz. What it
+does not touch: 30 Hz search (046), the network swap (041), the 20 Hz mid swap (047) and the
+20 Hz levers closed in 039/047. The open 30 Hz idea is teaching (048, step 7).
 
 ## 7. Replan triggers
 
