@@ -1,0 +1,76 @@
+{
+ "records": "runs/041/b_d3v18.jsonl",
+ "records_sha256": "a0d79335f1350d8a2fa528281c1faef600036996282faf7217ddeeb9cc9528d2",
+ "games": 500,
+ "mean_score": 2580002.2,
+ "multipliers": {
+  "18": 18.292771817189834,
+  "19-28": 25.33858267894923,
+  "29-38": 34.88320799167791,
+  "39+": 46.009615142491874
+ },
+ "fit": {
+  "fitted_mean": 2580054.189400278,
+  "resid_sd": 11566.245978991976,
+  "mean_abs_resid": 9227.115796912809
+ },
+ "band_39": {
+  "clears_per_game": {
+   "single": 29.926,
+   "double": 8.536,
+   "triple": 2.784,
+   "tetris": 6.83
+  },
+  "lines_per_game": 82.67,
+  "points_per_game": 496470.6,
+  "points_over_base": 44.800376110826356,
+  "tetris_share_of_lines": 0.3304705455425184,
+  "rows_per_non_tetris_event": 1.341948310139165,
+  "non_tetris_mix": {
+   "single": 0.7255491441594336,
+   "double": 0.20695340154196767,
+   "triple": 0.06749745429859864
+  },
+  "non_tetris_base": 69.9665422101537
+ },
+ "at_fixed_lines": {
+  "0.40": {
+   "share": 0.4,
+   "tetris_per_game": 8.267000000000001,
+   "lines_per_game": 82.67,
+   "clears_per_game": 45.22967555555556,
+   "base_sum": 12506.550599457996,
+   "points_per_game": 575421.5798411635,
+   "delta_vs_now": 65550.3863704913
+  },
+  "0.50": {
+   "share": 0.5,
+   "tetris_per_game": 10.33375,
+   "lines_per_game": 82.67,
+   "clears_per_game": 41.13597962962963,
+   "base_sum": 14555.625499548329,
+   "points_per_game": 669698.7273924596,
+   "delta_vs_now": 159827.5339217875
+  }
+ },
+ "at_fixed_events": {
+  "0.40": {
+   "share": 0.4,
+   "tetris_per_game": 8.787246141348497,
+   "lines_per_game": 87.87246141348497,
+   "clears_per_game": 48.076,
+   "base_sum": 13293.593624853876,
+   "points_per_game": 611633.1265402103,
+   "delta_vs_now": 101761.9330695382
+  },
+  "0.50": {
+   "share": 0.5,
+   "tetris_per_game": 12.07714923706736,
+   "lines_per_game": 96.61719389653888,
+   "clears_per_game": 48.076,
+   "base_sum": 17011.294195902585,
+   "points_per_game": 782683.0990291837,
+   "delta_vs_now": 272811.90555851156
+  }
+ }
+}

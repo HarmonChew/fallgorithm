@@ -14,11 +14,13 @@ board at the next spawn.
 
 ## Why this ran first
 
-The 39+ mix is the only 30 Hz room left that is worth real points on paper. Column band
-multipliers (4-column least squares on `band_clears`, reproduces each record mean to 42 pts)
-put 30 Hz's 39+ at 45.97 points a band clear against 34.92 for 29-38; Tetris share of lines
-in 39+ is 0.330 against 0.724 in 29-38. Raising the 39+ share to 0.40 is +65,731 and to 0.50
-is +159,733 on the 2,000-game mean. 046 closed 30 Hz search as the route to it, and search
+The 39+ mix is the only 30 Hz room left that is worth real points on paper. Band
+multipliers (4-column least squares of a game's score on its four bands' *base values*, a
+clear worth 40/100/300/1200 for 1/2/3/4 rows; on these 500 games the fit reproduces the mean
+to 54 pts, residual sd 11,566) put 30 Hz's 39+ at **46.01** against 34.88 for 29-38; Tetris
+share of lines in 39+ is 0.3305 against 0.724 in 29-38. Raising the 39+ share at held band
+lines is **+65,550** to 0.40 and **+159,828** to 0.50 on the 2,000-game mean
+(`share-arithmetic.py`, run this turn on `runs/041/b_d3v18.jsonl`). 046 closed 30 Hz search as the route to it, and search
 bonuses are the family 049 already lost. So the question is whether a *Tetris-specific*
 premium has anything to buy. This free look prices it with no games.
 
