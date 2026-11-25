@@ -176,6 +176,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 7 | 048 the late-network re-teach at 30 Hz | **closed unrun 2026-11-24 on its free look** - V39' does not misprice the rising middle at 320+, so there is no value error to re-teach away (step 7 below) | free look only; no games played | spent: one free look |
 | 8 | 049 038's column-0 lead bonus at 30 Hz | **closed unrun 2026-11-23 on its free look** - a lead does not convert at 30 Hz either (step 8 below) | free look only; no games played | spent: one free look |
 | 9 | 050 a 39+ Tetris premium at 30 Hz | **closed unrun 2026-11-23 on its free look** - the agent declines 0.07 Tetrises a game, 92% of them above the cap (step 9 below) | free look only; no games played | spent: one free look |
+| 10 | 051 the value's price of a remaining line | **closed unrun 2026-11-25 on its free look** - the slope gap is real but not identified: it is 048's level compression, and it vanishes where that bias is flat (step 10 below) | free look only; no games played | spent: one free look |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
@@ -208,8 +209,10 @@ the sign is survivorship). The 39+ mix had its two cheap mechanisms priced and b
 pre-330 board preparation (049) and a Tetris premium at 39+ (050), each closed unrun on its
 free look. Neither reopens search (046) or the network swap (041). Five mechanism-class
 levers at 30 Hz are now closed (040/046 search, 041/047 network swap, 048 teaching, 049 board
-bonus, 050 Tetris premium), so the next 30 Hz step is a structural choice, not a queued
-experiment: it goes to the owner rather than being invented here.
+bonus, 050 Tetris premium), and a sixth, 051, closed unrun on 2026-11-25 (the value's price of a
+remaining line: its slope gap passes the letter of its bar but is 048's level compression re-read,
+step 10 below). So the next 30 Hz step is a structural choice, not a queued experiment: it goes to
+the owner rather than being invented here.
 
 Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
 whether a search-only premium on real four-line clears from 330 lines has anything to buy,
@@ -357,8 +360,13 @@ the README index row; the register's new set and its two uses.
 * When re-teaching: at most 2 sweeps a network (036), with style guards on every probe
   (section 6, A).
 * Paired comparisons, 95% bootstrap intervals, 10,000 resamples.
+* A free-look gate on a **rate** (points a line, share a decision) must be shown to be
+  band-invariant, or it is a gate on a level: 051's gap fell from -2,956 to -460 as its band
+  narrowed and its interval reached 0 exactly where the level bias flattened, which is 048's
+  level compression and not a slope. Write the invariance test into the gate itself, so a
+  pass cannot be claimed on a threshold whose effect changes sign across the range.
 
-## 6. Steps 2 to 9
+## 6. Steps 2 to 10
 
 ### Step 2 - Experiment 041: 035's search at 30 Hz
 
@@ -898,7 +906,47 @@ I-on-a-ready-well spawns.
 hand-authored board-bonus family at both formats: 038 at 20 Hz, 049 and 050 at 30 Hz. What it
 does not touch: 30 Hz search (046), the network swap (041), the 20 Hz mid swap (047) and the
 20 Hz levers closed in 039/047. The last open 30 Hz idea was teaching (048, step 7); its free
-look closed it unrun on 2026-11-24, so no 30 Hz mechanism is open.
+look closed it unrun on 2026-11-24, and 051 (the value's own price of a remaining line) closed
+unrun on 2026-11-25, so **no mechanism-class lever is open at either format**.
+
+### Step 10 - Experiment 051: the value's price of a remaining line
+
+**Status: CLOSED UNRUN 2026-11-25 on its free look.** The gate was committed alone at `d04c32c`
+(`experiments/051-value-line-slope/predeclared.md`) before any code, as 045's protocol requires;
+the free look and the close are `6eb26ba`. No games, no training, no GPU. Detail, and the two
+estimator errors of mine thrown away before write-up:
+[experiments/051-value-line-slope/freelook.md](experiments/051-value-line-slope/freelook.md).
+
+**Question.** 048 measured that V39' is off by a *level* at 320+. 051 asked a different question,
+and had to be free-looked precisely because it looks like a rate: does the net systematically
+under-price each remaining line by 2,000+ points, over and above that level bias, in a way the
+search could act on? If it did, re-teaching on matched-line targets would be a new mechanism
+rather than 044's already-failed one.
+
+**The gate, and its one defect.** Primary window 320-399; gap = realised minus net points a line;
+bar minus 2,000 with a 95% interval above 0; plus (b) a rank-0 flip count on 480 boards and (c) a
+ceiling. The gap came out **-2,956 (95% -3,153..-2,756)** and passes its letter. It was not
+believed: **a per-line rate is a rate**, so it must be band-invariant, and it is not - -2,956 at
+320-399, -2,725 at 340-379, -1,856 at 360-399, -946 at 380-419, -460 at 390-419, with the
+interval reaching 0 exactly where 048's drift column is smallest (+679 at 390-419). Inside a game
+the line count *is* the variable that moves the level bias, so a within-game slope on lines cannot
+separate a rate error from a level error. Gates (b) and (c) were therefore not measured: a rank-0
+flip count on boards from the same 320-399 range would inherit the same confound.
+
+**What the free look settled on the way.** The base was reproduced first (500 games, 488 reach
+320, 184 at the cap, high-middle share 0.0275, matched-line bias +30,706.5, capped-only -32,229 -
+exactly 048's own headline), so the file is known to be the one 048 used. V39' discounts its own
+value by **1.549% a decision** on pairs that clear no line (n 66,848), and within a game it tracks
+points earned at slope 0.130 - which is why the slope has to be *fitted* rather than read off two
+decisions.
+
+**What this closes and adds.** 051 does not reopen 048: whether the level compression is
+actionable was 048's question and it stays closed on shape (2.7% of decisions) and sign reversal
+(-32,229 on capped games alone). 051 rules out "V39' under-prices each remaining line by
+2,000-3,000 points in an actionable way, over and above the level bias". Its lasting addition is
+the evidence rule now in section 5: a free-look gate on a **rate** must be shown band-invariant,
+or it is a gate on a level.
+
 
 ## 7. Replan triggers
 
