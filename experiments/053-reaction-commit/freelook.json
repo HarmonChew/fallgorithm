@@ -1,0 +1,536 @@
+{
+ "predeclared": "2943ce8",
+ "bar": 15000.0,
+ "cost_bar": 1.35,
+ "formats": {
+  "20hz": {
+   "agent": "v36",
+   "checks": {
+    "decisions": 147821,
+    "games": 250,
+    "cur_not_found": 4,
+    "cur_not_found_with_next_spawn": 0,
+    "terminal_topouts_without_legal_pose": 4,
+    "unmapped": 0,
+    "adjusted": 142394,
+    "pick_checked": 142394,
+    "pick_mismatch": 0
+   },
+   "F": {
+    "per_game_dR": {
+     "mean": 33200.53714951602,
+     "lo": 32091.230837665265,
+     "hi": 34417.54503640257
+    },
+    "per_game_dD": {
+     "mean": 29035.476775895997,
+     "lo": 27714.7899607807,
+     "hi": 30551.588151062897
+    },
+    "subbands_dR": {
+     "0-64": {
+      "mean": 5445.877934800008,
+      "lo": 4978.031352208013,
+      "hi": 5972.574655801701
+     },
+     "65-129": {
+      "mean": 5537.513135364015,
+      "lo": 4743.496157496796,
+      "hi": 6595.470696838312
+     },
+     "130-179": {
+      "mean": 9619.159372263994,
+      "lo": 9228.355191157601,
+      "hi": 10026.98373800168
+     },
+     "180-229": {
+      "mean": 12597.986707088005,
+      "lo": 11997.653119368018,
+      "hi": 13203.42073120888
+     },
+     "130-229": {
+      "mean": 22217.146079352,
+      "lo": 21477.410766609544,
+      "hi": 22986.05830482023
+     }
+    },
+    "subbands_dD": {
+     "0-64": {
+      "mean": 4456.371716076001,
+      "lo": 3927.6864690034,
+      "hi": 5111.2856622329
+     },
+     "65-129": {
+      "mean": 4790.9360112839995,
+      "lo": 3947.6823749076,
+      "hi": 6023.443941005399
+     },
+     "130-179": {
+      "mean": 8549.883045159999,
+      "lo": 8019.699777529801,
+      "hi": 9160.549088919799
+     },
+     "180-229": {
+      "mean": 11238.286003375999,
+      "lo": 10608.4863120095,
+      "hi": 11886.690546976
+     }
+    },
+    "strata": {
+     "h0-7": {
+      "decisions": 54546,
+      "mean_dR": 33.87,
+      "mean_dD": 30.36
+     },
+     "h8-11": {
+      "decisions": 67275,
+      "mean_dR": 58.52,
+      "mean_dD": 50.62
+     },
+     "h12-98": {
+      "decisions": 25996,
+      "mean_dR": 96.77,
+      "mean_dD": 84.52
+     }
+    },
+    "share_decisions_moved": 0.8744,
+    "share_dR_positive": 0.1421,
+    "mean_differing_previews_when_moved": 0.388,
+    "chosen_is_pre18_lock": 19,
+    "mean_reach_cur_when_moved": 17.12,
+    "mean_reach_chosen_when_moved": 18.71,
+    "mean_abs_dx_from_spawn_cur": 2.42,
+    "mean_abs_dx_from_spawn_chosen": 2.99,
+    "ties_with_cur": 108234,
+    "gate": {
+     "1_dR": true,
+     "2_dD": true,
+     "3_bands": true,
+     "4_cost": false,
+     "pass": false
+    }
+   },
+   "C": {
+    "per_game_dR": {
+     "mean": 20075.641828760025,
+     "lo": 16033.218043228158,
+     "hi": 23218.16577627034
+    },
+    "per_game_dD": {
+     "mean": 8005.040518560002,
+     "lo": 1213.4412337683027,
+     "hi": 13287.196607690898
+    },
+    "subbands_dR": {
+     "0-64": {
+      "mean": 3447.616156960003,
+      "lo": 2566.6444843006075,
+      "hi": 4119.490517643979
+     },
+     "65-129": {
+      "mean": 2961.822414340013,
+      "lo": 2216.577747008205,
+      "hi": 3607.249328073685
+     },
+     "130-179": {
+      "mean": 5277.497638760008,
+      "lo": 1999.9791983500102,
+      "hi": 7418.575205180111
+     },
+     "180-229": {
+      "mean": 8388.705618700002,
+      "lo": 7384.375375769591,
+      "hi": 9289.028591672193
+     },
+     "130-229": {
+      "mean": 13666.203257460009,
+      "lo": 10066.752181423637,
+      "hi": 16275.163768325398
+     }
+    },
+    "subbands_dD": {
+     "0-64": {
+      "mean": 1136.410327652,
+      "lo": -573.7639035391,
+      "hi": 2337.6283477621996
+     },
+     "65-129": {
+      "mean": 1075.5241330560002,
+      "lo": -397.6461317918999,
+      "hi": 2203.0370169442995
+     },
+     "130-179": {
+      "mean": 1320.2244723400004,
+      "lo": -4067.8871130738003,
+      "hi": 4910.8416988781
+     },
+     "180-229": {
+      "mean": 4472.881585511999,
+      "lo": 3146.3455563824004,
+      "hi": 5664.481227634
+     }
+    },
+    "strata": {
+     "h0-7": {
+      "decisions": 54546,
+      "mean_dR": 31.83,
+      "mean_dD": 26.93
+     },
+     "h8-11": {
+      "decisions": 67275,
+      "mean_dR": 48.89,
+      "mean_dD": 35.45
+     },
+     "h12-98": {
+      "decisions": 25996,
+      "mean_dR": -0.26,
+      "mean_dD": -71.26
+     }
+    },
+    "share_decisions_moved": 0.8806,
+    "share_dR_positive": 0.1303,
+    "mean_differing_previews_when_moved": 0.457,
+    "chosen_is_pre18_lock": 520,
+    "mean_reach_cur_when_moved": 17.01,
+    "mean_reach_chosen_when_moved": 18.63,
+    "mean_abs_dx_from_spawn_cur": 2.43,
+    "mean_abs_dx_from_spawn_chosen": 2.97,
+    "gate": {
+     "1_dR": true,
+     "2_dD": false,
+     "3_bands": true,
+     "4_cost": true,
+     "pass": false
+    }
+   },
+   "taps": {
+    "last_pre18_tap": {
+     "9": 31989,
+     "3": 35787,
+     "6": 28011,
+     "12": 14237,
+     "0": 31097,
+     "-1": 6590,
+     "13": 77,
+     "16": 1,
+     "17": 9,
+     "7": 2,
+     "1": 2,
+     "15": 16,
+     "11": 3
+    },
+    "taps_pre18": {
+     "4": 31996,
+     "2": 35803,
+     "3": 28028,
+     "5": 14304,
+     "1": 31100,
+     "0": 6590
+    },
+    "taps_post18": {
+     "2": 8062,
+     "0": 117045,
+     "1": 11715,
+     "3": 4361,
+     "4": 3048,
+     "5": 1834,
+     "6": 1756
+    },
+    "cur_waits_at_18": {
+     "0,0": 142393,
+     "1,1": 1
+    },
+    "cur_is_pre18_lock": 5423,
+    "F_waits_at_18": {
+     "0,0": 142961,
+     "0,2": 2,
+     "2,0": 1
+    },
+    "F_is_pre18_lock": 4853,
+    "C_waits_at_18": {
+     "0,0": 143028
+    },
+    "C_is_pre18_lock": 4789
+   },
+   "cost": {
+    "base_value_calls_per_game_054a": 39065731,
+    "extra_calls_per_game_C": 2279213,
+    "extra_calls_per_game_F": 86270650,
+    "projected_time_C": 1.058,
+    "projected_time_F": 3.208,
+    "mean_extra_calls_per_decision_C": 3855,
+    "mean_extra_calls_per_decision_F": 145904,
+    "mean_reach_runs_per_decision": 339.0,
+    "mean_poses_per_decision": 177.0,
+    "mean_placements_per_decision": 23.1,
+    "seconds_per_decision_C": 0.0204,
+    "seconds_per_decision_F": 0.7376,
+    "seconds_per_decision_D": 0.1679
+   }
+  },
+  "30hz": {
+   "agent": "d3v18",
+   "checks": {
+    "decisions": 118289,
+    "games": 200,
+    "cur_not_found": 1,
+    "cur_not_found_with_next_spawn": 0,
+    "terminal_topouts_without_legal_pose": 1,
+    "unmapped": 0,
+    "adjusted": 114790,
+    "pick_checked": 114790,
+    "pick_mismatch": 0
+   },
+   "F": {
+    "per_game_dR": {
+     "mean": 23143.703470280045,
+     "lo": 22170.63531813627,
+     "hi": 24137.345753708258
+    },
+    "per_game_dD": {
+     "mean": 19489.484544675,
+     "lo": 18559.132287758377,
+     "hi": 20451.783988553125
+    },
+    "subbands_dR": {
+     "0-64": {
+      "mean": 3207.50806778002,
+      "lo": 2829.1234556952854,
+      "hi": 3616.5048978866625
+     },
+     "65-129": {
+      "mean": 3089.6661803900015,
+      "lo": 2599.749904236366,
+      "hi": 3639.4316944550137
+     },
+     "130-179": {
+      "mean": 7307.062803020022,
+      "lo": 6837.9495857910015,
+      "hi": 7819.018000851398
+     },
+     "180-229": {
+      "mean": 9539.466419090004,
+      "lo": 8994.637670908107,
+      "hi": 10090.177809240262
+     },
+     "130-229": {
+      "mean": 16846.529222110024,
+      "lo": 16111.259192861402,
+      "hi": 17595.99790198704
+     }
+    },
+    "subbands_dD": {
+     "0-64": {
+      "mean": 2594.0549536,
+      "lo": 2256.1005645289997,
+      "hi": 2972.3719566442496
+     },
+     "65-129": {
+      "mean": 2426.1476802199995,
+      "lo": 1996.311779031375,
+      "hi": 2930.2736217985002
+     },
+     "130-179": {
+      "mean": 6246.17366324,
+      "lo": 5777.229302714001,
+      "hi": 6761.844067810249
+     },
+     "180-229": {
+      "mean": 8223.108247615,
+      "lo": 7684.89285837625,
+      "hi": 8781.957716677125
+     }
+    },
+    "strata": {
+     "h0-7": {
+      "decisions": 43963,
+      "mean_dR": 17.16,
+      "mean_dD": 15.0
+     },
+     "h8-11": {
+      "decisions": 55649,
+      "mean_dR": 40.56,
+      "mean_dD": 35.26
+     },
+     "h12-98": {
+      "decisions": 18676,
+      "mean_dR": 86.59,
+      "mean_dD": 68.34
+     }
+    },
+    "share_decisions_moved": 0.8836,
+    "share_dR_positive": 0.0925,
+    "mean_differing_previews_when_moved": 0.259,
+    "chosen_is_pre18_lock": 12,
+    "mean_reach_cur_when_moved": 19.17,
+    "mean_reach_chosen_when_moved": 20.47,
+    "mean_abs_dx_from_spawn_cur": 2.42,
+    "mean_abs_dx_from_spawn_chosen": 3.3,
+    "ties_with_cur": 93576,
+    "gate": {
+     "1_dR": true,
+     "2_dD": true,
+     "3_bands": true,
+     "4_cost": false,
+     "pass": false
+    }
+   },
+   "C": {
+    "per_game_dR": {
+     "mean": 15309.02568721007,
+     "lo": 14001.057252401444,
+     "hi": 16499.988485851976
+    },
+    "per_game_dD": {
+     "mean": 7512.828222465,
+     "lo": 5846.978640758751,
+     "hi": 8984.52044970475
+    },
+    "subbands_dR": {
+     "0-64": {
+      "mean": 1521.315193560035,
+      "lo": 673.637998067275,
+      "hi": 2223.0026303660857
+     },
+     "65-129": {
+      "mean": 1724.7324888749956,
+      "lo": 1296.7437940589907,
+      "hi": 2196.352268355843
+     },
+     "130-179": {
+      "mean": 5601.852805965026,
+      "lo": 5168.00364696302,
+      "hi": 6059.8300399896425
+     },
+     "180-229": {
+      "mean": 6461.125198810015,
+      "lo": 5887.044665679406,
+      "hi": 7042.500167015534
+     },
+     "130-229": {
+      "mean": 12062.978004775043,
+      "lo": 11334.63249946867,
+      "hi": 12792.421748861912
+     }
+    },
+    "subbands_dD": {
+     "0-64": {
+      "mean": 151.73991062500002,
+      "lo": -1104.692667107375,
+      "hi": 1113.5931043384994
+     },
+     "65-129": {
+      "mean": 597.30078806,
+      "lo": 115.58165571125001,
+      "hi": 1074.576425055875
+     },
+     "130-179": {
+      "mean": 3507.43795028,
+      "lo": 3006.7769595505,
+      "hi": 4009.8830676042494
+     },
+     "180-229": {
+      "mean": 3256.3495735000006,
+      "lo": 2529.360567633,
+      "hi": 3985.000213453
+     }
+    },
+    "strata": {
+     "h0-7": {
+      "decisions": 43963,
+      "mean_dR": 16.57,
+      "mean_dD": 14.24
+     },
+     "h8-11": {
+      "decisions": 55649,
+      "mean_dR": 33.72,
+      "mean_dD": 24.17
+     },
+     "h12-98": {
+      "decisions": 18676,
+      "mean_dR": 24.46,
+      "mean_dD": -25.1
+     }
+    },
+    "share_decisions_moved": 0.8897,
+    "share_dR_positive": 0.0851,
+    "mean_differing_previews_when_moved": 0.315,
+    "chosen_is_pre18_lock": 305,
+    "mean_reach_cur_when_moved": 19.06,
+    "mean_reach_chosen_when_moved": 20.39,
+    "mean_abs_dx_from_spawn_cur": 2.42,
+    "mean_abs_dx_from_spawn_chosen": 3.28,
+    "gate": {
+     "1_dR": true,
+     "2_dD": false,
+     "3_bands": true,
+     "4_cost": true,
+     "pass": false
+    }
+   },
+   "taps": {
+    "last_pre18_tap": {
+     "8": 11686,
+     "6": 25321,
+     "-1": 5425,
+     "0": 24799,
+     "2": 28616,
+     "4": 22425,
+     "16": 6,
+     "12": 3,
+     "14": 3,
+     "15": 4,
+     "10": 1
+    },
+    "taps_pre18": {
+     "5": 11686,
+     "4": 25325,
+     "0": 5425,
+     "1": 24799,
+     "2": 28621,
+     "3": 22433
+    },
+    "taps_post18": {
+     "1": 9273,
+     "0": 91312,
+     "2": 6589,
+     "5": 1986,
+     "6": 2362,
+     "4": 2792,
+     "3": 3975
+    },
+    "cur_waits_at_18": {
+     "0,0": 114790
+    },
+    "cur_is_pre18_lock": 3498,
+    "F_waits_at_18": {
+     "0,0": 115203,
+     "0,1": 1,
+     "1,0": 1
+    },
+    "F_is_pre18_lock": 3083,
+    "C_waits_at_18": {
+     "0,0": 115353
+    },
+    "C_is_pre18_lock": 2935
+   },
+   "cost": {
+    "base_value_calls_per_game_054a": 60513960,
+    "extra_calls_per_game_C": 2300252,
+    "extra_calls_per_game_F": 74206309,
+    "projected_time_C": 1.038,
+    "projected_time_F": 2.226,
+    "mean_extra_calls_per_decision_C": 3889,
+    "mean_extra_calls_per_decision_F": 125466,
+    "mean_reach_runs_per_decision": 244.7,
+    "mean_poses_per_decision": 81.9,
+    "mean_placements_per_decision": 23.2,
+    "seconds_per_decision_C": 0.0184,
+    "seconds_per_decision_F": 0.6062,
+    "seconds_per_decision_D": 0.1122
+   }
+  }
+ },
+ "fidelity_ok": true,
+ "build": false
+}

@@ -176,12 +176,20 @@ that check passes. One experiment at a time.
 | order | experiment | roadmap section | what it is | first check |
 |---|---|---|---|---|
 | 1 | 054A search cache | Phase 2, Part 2A | **closed unrun 2026-11-26 on its free look** - exact per-decision caches project 1.124x (`d3v18`) and 1.097x (`v36`) against the 1.25x bar; even unbounded and free, 1.259x / 1.204x | spent: 16 profiled games (~10 min) |
-| **2 - NEXT** | **053** wait-and-see commit | Phase 1 | at levels 18-28, steer toward a frame-18 pose that keeps options open until the preview shows | 2-4 h free look; bar +15k a game |
-| 3 | 054B selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, inside the current time budget (054A freed none) | ~2 h free look |
+| 2 | 053 wait-and-see commit | Phase 1 | **closed unrun 2026-11-26 on its [free look](experiments/053-reaction-commit/freelook.md)**. F cleared both gain bars at both formats but projected 3.208x / 2.226x time (20 / 30 Hz). C fit the 1.35x cap but gained only +8.0k / +7.5k under deeper evaluation (bar +15k) | spent: 250 stored 20 Hz games and 200 replayed 30 Hz games |
+| **3 - NEXT** | **054B** selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, inside the current time budget (054A freed none) | ~2 h free look |
 | 4 | 055 new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
 | 5 | 056a / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**053 closed unrun, 2026-11-26.** Under the gate fixed at `2943ce8`, steering to
+the adjust-faithful pose gained an estimated +33.2k / +23.1k in dR (20 / 30 Hz) and
++29.0k / +19.5k in the deeper dD control. F passed both gain criteria and all four
+line sub-bands. Its 3.208x / 2.226x projected game time exceeded the 1.35x cap. C
+projected 1.058x / 1.038x, but its +20.1k / +15.3k dR shrank to +8.0k / +7.5k in
+dD. Fable 5.2 independently confirmed fidelity, the timing cut and the verdict.
+Proceed to 054B. See [freelook.md](experiments/053-reaction-commit/freelook.md).
 
 **054A closed unrun, 2026-11-26 (lead decision, no games played for a bar).** The gate in
 `experiments/054a-search-cache/predeclared.md` (59f5d77) asked whether exact per-decision caches
