@@ -1,0 +1,462 @@
+{
+ "tsc_cycles_per_ns": 4.292,
+ "overhead_ns": 100.0,
+ "games": [
+  {
+   "agent": "d3v18",
+   "seed": 17452,
+   "score": 2753960,
+   "lines": 433,
+   "stored": [
+    2753960,
+    433
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 38003,
+   "score": 2835800,
+   "lines": 425,
+   "stored": [
+    2835800,
+    425
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 45155,
+   "score": 2497220,
+   "lines": 404,
+   "stored": [
+    2497220,
+    404
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 45769,
+   "score": 2749800,
+   "lines": 432,
+   "stored": [
+    2749800,
+    432
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 47365,
+   "score": 2632100,
+   "lines": 416,
+   "stored": [
+    2632100,
+    416
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 53297,
+   "score": 2656620,
+   "lines": 432,
+   "stored": [
+    2656620,
+    432
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 53924,
+   "score": 2522620,
+   "lines": 394,
+   "stored": [
+    2522620,
+    394
+   ],
+   "matches": true
+  },
+  {
+   "agent": "d3v18",
+   "seed": 55500,
+   "score": 2499900,
+   "lines": 420,
+   "stored": [
+    2499900,
+    420
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 24811,
+   "score": 1992140,
+   "lines": 334,
+   "stored": [
+    1992140,
+    334
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 41904,
+   "score": 2087340,
+   "lines": 336,
+   "stored": [
+    2087340,
+    336
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 42011,
+   "score": 2015540,
+   "lines": 334,
+   "stored": [
+    2015540,
+    334
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 44314,
+   "score": 1811200,
+   "lines": 338,
+   "stored": [
+    1811200,
+    338
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 4658,
+   "score": 2061780,
+   "lines": 334,
+   "stored": [
+    2061780,
+    334
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 5165,
+   "score": 1212760,
+   "lines": 228,
+   "stored": [
+    1212760,
+    228
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 57349,
+   "score": 1823100,
+   "lines": 333,
+   "stored": [
+    1823100,
+    333
+   ],
+   "matches": true
+  },
+  {
+   "agent": "v36",
+   "seed": 57415,
+   "score": 1867660,
+   "lines": 336,
+   "stored": [
+    1867660,
+    336
+   ],
+   "matches": true
+  }
+ ],
+ "all_match": true,
+ "formats": {
+  "d3v18": {
+   "games": 8,
+   "clean_cycles": 5336279778690,
+   "search_share_of_game": 0.9852830146264784,
+   "value_share_of_game": 0.9600910243365687,
+   "features_share_of_game": 0.09806459304265801,
+   "start_share_of_game": 0.2158551100005799,
+   "reach_share_of_game": 0.024958316854723724,
+   "bookkeeping_over_span": 0.19425053136669557,
+   "by_band": {
+    "18 commit": {
+     "decisions": 2693,
+     "share_of_search": 0.14238230247055977,
+     "value_calls_per_decision": 22951.203119197922,
+     "val_unbounded_hit": 0.08654883647785006,
+     "col_unbounded_hit": 0.1438106226112359,
+     "val65k_hit": 0.07902230130636059,
+     "col16k_hit": 0.11582812078581288,
+     "col16k_hit_on_val_miss": 0.060774220631749906,
+     "reach_unbounded_hit": 0.06874809966554118,
+     "reach4k_hit": 0.06368892353625667
+    },
+    "18 adjust": {
+     "decisions": 2668,
+     "share_of_search": 0.06534682207695239,
+     "value_calls_per_decision": 10911.454647676162,
+     "val_unbounded_hit": 0.031968522962248835,
+     "col_unbounded_hit": 0.03737578774434158,
+     "val65k_hit": 0.031101244613817764,
+     "col16k_hit": 0.033881392472272634,
+     "col16k_hit_on_val_miss": 0.00590384810171639,
+     "reach_unbounded_hit": 0.01043451099018533,
+     "reach4k_hit": 0.010130369737123317
+    },
+    "19-28 commit": {
+     "decisions": 2072,
+     "share_of_search": 0.10556211593252247,
+     "value_calls_per_decision": 22842.196428571428,
+     "val_unbounded_hit": 0.0843871703183613,
+     "col_unbounded_hit": 0.1413526721052033,
+     "val65k_hit": 0.07690983574119656,
+     "col16k_hit": 0.11350424647400874,
+     "col16k_hit_on_val_miss": 0.06034807921625423,
+     "reach_unbounded_hit": 0.06659677794478558,
+     "reach4k_hit": 0.06142950867798738
+    },
+    "19-28 adjust": {
+     "decisions": 1964,
+     "share_of_search": 0.04129955525968705,
+     "value_calls_per_decision": 9723.830957230142,
+     "val_unbounded_hit": 0.028932006339643435,
+     "col_unbounded_hit": 0.03337544332786457,
+     "val65k_hit": 0.02823778312713993,
+     "col16k_hit": 0.030499585183565436,
+     "col16k_hit_on_val_miss": 0.0048013479661154854,
+     "reach_unbounded_hit": 0.008495035215261182,
+     "reach4k_hit": 0.008286896881788644
+    },
+    "29-38 commit": {
+     "decisions": 1934,
+     "share_of_search": 0.3755727426116582,
+     "value_calls_per_decision": 89909.24146845915,
+     "val_unbounded_hit": 0.26063713003288114,
+     "col_unbounded_hit": 0.3556867553090839,
+     "val65k_hit": 0.21212337918176283,
+     "col16k_hit": 0.21345895559058917,
+     "col16k_hit_on_val_miss": 0.10554585118190678,
+     "reach_unbounded_hit": 0.3015369305616984,
+     "reach4k_hit": 0.2603999494534656
+    },
+    "29-38 adjust": {
+     "decisions": 222,
+     "share_of_search": 1.4239849721722794e-05,
+     "value_calls_per_decision": 30.32882882882883,
+     "val_unbounded_hit": 0.00044556661220851446,
+     "col_unbounded_hit": 0.00044556661220851446,
+     "val65k_hit": 0.0004455666122085252,
+     "col16k_hit": 0.0004455666122085252,
+     "col16k_hit_on_val_miss": 0.0,
+     "reach_unbounded_hit": 0.0,
+     "reach4k_hit": 0.0
+    },
+    "39+ commit": {
+     "decisions": 1845,
+     "share_of_search": 0.2698222217988984,
+     "value_calls_per_decision": 82858.79945799458,
+     "val_unbounded_hit": 0.2423012774172224,
+     "col_unbounded_hit": 0.3310726116264594,
+     "val65k_hit": 0.19700483046598652,
+     "col16k_hit": 0.19866466925465032,
+     "col16k_hit_on_val_miss": 0.09811479257152841,
+     "reach_unbounded_hit": 0.27346051683069017,
+     "reach4k_hit": 0.2341158682648136
+    }
+   },
+   "projection": {
+    "val": {
+     "saved_share": 0.147526713261886,
+     "overhead_share": 0.03893737592210878,
+     "speedup": 1.1218174090667883
+    },
+    "c16": {
+     "saved_share": 0.04937512249698448,
+     "overhead_share": 0.03893737592210878,
+     "speedup": 1.010547842279501
+    },
+    "val+c4": {
+     "saved_share": 0.1586552600560682,
+     "overhead_share": 0.07168393811013896,
+     "speedup": 1.0952558490619269
+    },
+    "val+c16": {
+     "saved_share": 0.167324272224009,
+     "overhead_share": 0.07168393811013896,
+     "speedup": 1.10575475413331
+    },
+    "reach": {
+     "saved_share": 0.003740168024117285,
+     "overhead_share": 0.0017215488526456588,
+     "speedup": 1.0020227022369854
+    },
+    "val+reach": {
+     "saved_share": 0.15126688128600327,
+     "overhead_share": 0.04065892477475444,
+     "speedup": 1.1243635552184337
+    },
+    "val+c16+reach": {
+     "saved_share": 0.17106444024812628,
+     "overhead_share": 0.07340548696278461,
+     "speedup": 1.1082284283097936
+    },
+    "val_unbounded_no_overhead": {
+     "speedup": 1.2168812855701154
+    }
+   }
+  },
+  "v36": {
+   "games": 8,
+   "clean_cycles": 4010670315205,
+   "search_share_of_game": 0.9857365472933229,
+   "value_share_of_game": 0.9455728155756322,
+   "features_share_of_game": 0.09004397539106651,
+   "start_share_of_game": 0.24450464179848114,
+   "reach_share_of_game": 0.04042333463245862,
+   "bookkeeping_over_span": 0.18190320571320373,
+   "by_band": {
+    "18 commit": {
+     "decisions": 2688,
+     "share_of_search": 0.20437484786323037,
+     "value_calls_per_decision": 22848.486979166668,
+     "val_unbounded_hit": 0.08528849947130857,
+     "col_unbounded_hit": 0.14258260855392613,
+     "val65k_hit": 0.07776243975725639,
+     "col16k_hit": 0.11464807156056314,
+     "col16k_hit_on_val_miss": 0.060767731143995835,
+     "reach_unbounded_hit": 0.06723653108375616,
+     "reach4k_hit": 0.06213054285760021
+    },
+    "18 adjust": {
+     "decisions": 2646,
+     "share_of_search": 0.09072004127590771,
+     "value_calls_per_decision": 10515.787603930461,
+     "val_unbounded_hit": 0.03001630848825587,
+     "col_unbounded_hit": 0.035442839535731685,
+     "val65k_hit": 0.02924444238073596,
+     "col16k_hit": 0.03227494318552237,
+     "col16k_hit_on_val_miss": 0.005821135302606111,
+     "reach_unbounded_hit": 0.00877916779844301,
+     "reach4k_hit": 0.008526333232541176
+    },
+    "19-28 commit": {
+     "decisions": 2062,
+     "share_of_search": 0.14770201875909406,
+     "value_calls_per_decision": 22635.536372453927,
+     "val_unbounded_hit": 0.08641571037669493,
+     "col_unbounded_hit": 0.14348645285273265,
+     "val65k_hit": 0.07886528817163369,
+     "col16k_hit": 0.11554351461813947,
+     "col16k_hit_on_val_miss": 0.06073455789110349,
+     "reach_unbounded_hit": 0.06843669160316013,
+     "reach4k_hit": 0.06324297599904116
+    },
+    "19-28 adjust": {
+     "decisions": 1915,
+     "share_of_search": 0.05550848509419415,
+     "value_calls_per_decision": 9438.823498694517,
+     "val_unbounded_hit": 0.027880183987615825,
+     "col_unbounded_hit": 0.032676717077685935,
+     "val65k_hit": 0.02726265780679065,
+     "col16k_hit": 0.03012904814496784,
+     "col16k_hit_on_val_miss": 0.005114896489789743,
+     "reach_unbounded_hit": 0.007460691792844032,
+     "reach4k_hit": 0.007289514607339288
+    },
+    "29-38 commit": {
+     "decisions": 1693,
+     "share_of_search": 0.4760960918368266,
+     "value_calls_per_decision": 88262.03721204962,
+     "val_unbounded_hit": 0.23698089327242156,
+     "col_unbounded_hit": 0.32651071509673757,
+     "val65k_hit": 0.19070344748627444,
+     "col16k_hit": 0.19255427655885513,
+     "col16k_hit_on_val_miss": 0.0965778121976976,
+     "reach_unbounded_hit": 0.2724372112137321,
+     "reach4k_hit": 0.23286821448705086
+    },
+    "29-38 adjust": {
+     "decisions": 196,
+     "share_of_search": 1.838110256485727e-05,
+     "value_calls_per_decision": 30.877551020408163,
+     "val_unbounded_hit": 0.0,
+     "col_unbounded_hit": 0.0,
+     "val65k_hit": 0.0,
+     "col16k_hit": 0.0,
+     "col16k_hit_on_val_miss": 0.0,
+     "reach_unbounded_hit": 0.0,
+     "reach4k_hit": 0.0
+    },
+    "39+ commit": {
+     "decisions": 195,
+     "share_of_search": 0.02558013406818223,
+     "value_calls_per_decision": 46670.94358974359,
+     "val_unbounded_hit": 0.20928334699874762,
+     "col_unbounded_hit": 0.3020134198689922,
+     "val65k_hit": 0.17504296858947213,
+     "col16k_hit": 0.1967654832513152,
+     "col16k_hit_on_val_miss": 0.10341622182911978,
+     "reach_unbounded_hit": 0.2251795566844178,
+     "reach4k_hit": 0.18919504025637235
+    }
+   },
+   "projection": {
+    "val": {
+     "saved_share": 0.11909820904877465,
+     "overhead_share": 0.03344480651163764,
+     "speedup": 1.0936771709708428
+    },
+    "c16": {
+     "saved_share": 0.04490122991343287,
+     "overhead_share": 0.03344480651163764,
+     "speedup": 1.0115891941164792
+    },
+    "val+c4": {
+     "saved_share": 0.13044352253103583,
+     "overhead_share": 0.0626247828516321,
+     "speedup": 1.0727527387281734
+    },
+    "val+c16": {
+     "saved_share": 0.1380376430389049,
+     "overhead_share": 0.0626247828516321,
+     "speedup": 1.0815638212343592
+    },
+    "reach": {
+     "saved_share": 0.004580135522323797,
+     "overhead_share": 0.0014827593013204412,
+     "speedup": 1.003106999768204
+    },
+    "val+reach": {
+     "saved_share": 0.12367834457109844,
+     "overhead_share": 0.03492756581295809,
+     "speedup": 1.0973946278244167
+    },
+    "val+c16+reach": {
+     "saved_share": 0.1426177785612287,
+     "overhead_share": 0.06410754215295254,
+     "speedup": 1.0851992496392624
+    },
+    "val_unbounded_no_overhead": {
+     "speedup": 1.1667131595371505
+    }
+   }
+  }
+ },
+ "gate": {
+  "bar": 1.25,
+  "passing_sets": [],
+  "build": false
+ }
+}

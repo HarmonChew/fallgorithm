@@ -1,0 +1,386 @@
+diff -ruN native/c_api.cpp runs/054a/native-profile/c_api.cpp
+--- a/native/c_api.cpp	2026-11-16 14:40:41.447623862 +0800
++++ b/native/c_api.cpp	2026-11-26 15:29:20.264550294 +0800
+@@ -1369,3 +1369,32 @@
+ FN_API double fn_clear_reward(int cleared, int lines_after, int start_level) {
+     return clear_reward(cleared, lines_after, start_level);
+ }
++
++
++// 054A free look (scratch build only).
++FN_API void fn_profile_reset() {
++    fallgorithm::prof::get() = fallgorithm::prof::Profiler{};
++    fallgorithm::prof::get().game_begin = __rdtsc();
++}
++FN_API int fn_profile_dump(const char* path) {
++    auto& p = fallgorithm::prof::get();
++    const std::uint64_t span = __rdtsc() - p.game_begin;
++    std::FILE* f = std::fopen(path, "w");
++    if (!f) return -1;
++    std::fprintf(f, "{\"span\": %llu, \"book\": %llu, \"cells\": [", (unsigned long long)span,
++                 (unsigned long long)p.book);
++    for (int i = 0; i < 8; ++i) {
++        const auto& a = p.acc[i];
++        std::fprintf(f, "%s{\"band\": %d, \"adjust\": %d", i ? ", " : "", i / 2, i % 2);
++#define F(x) std::fprintf(f, ", \"" #x "\": %llu", (unsigned long long)a.x)
++        F(decisions); F(search_cycles); F(v_calls); F(v_cycles); F(v_feat); F(v_start);
++        F(v_uniq); F(c_uniq); F(v_hit); F(v_hit_cycles); F(vu_hit_cycles); F(c4_hit); F(c4_saved);
++        F(c16_hit); F(c16_saved); F(vc4_hit); F(vc4_saved); F(vc16_hit); F(vc16_saved);
++        F(vc16_lookups); F(r_calls); F(r_cycles); F(r_uniq); F(r_hit); F(r_hit_cycles);
++#undef F
++        std::fprintf(f, "}");
++    }
++    std::fprintf(f, "]}\n");
++    std::fclose(f);
++    return 0;
++}
+diff -ruN native/net.cpp runs/054a/native-profile/net.cpp
+--- a/native/net.cpp	2026-11-12 08:26:31.182609167 +0800
++++ b/native/net.cpp	2026-11-26 15:29:20.264487286 +0800
+@@ -4,10 +4,13 @@
+ #include <algorithm>
+ #include <bit>
+ #include <cstring>
++#include <x86intrin.h>
+ 
+ 
+ namespace fallgorithm {
+ 
++std::uint64_t g_start_cycles = 0;
++
+ bool ValueNetwork::load(const unsigned char* data, std::size_t size, std::int32_t magic,
+                         int inputs) {
+     std::int32_t header[4];
+@@ -78,7 +81,9 @@
+                    int band, int lines_left, int drought, int last) {
+     const int n = net.hidden;
+     thread_local std::vector<float> h;
++    const std::uint64_t s0 = __rdtsc();
+     start(net, columns, h);
++    g_start_cycles = __rdtsc() - s0;
+     int at = net_cells;
+     for (int k = 0; k < 18; ++k) {
+         if (features[k] != 0.0) {
+diff -ruN native/netsearch.hpp runs/054a/native-profile/netsearch.hpp
+--- a/native/netsearch.hpp	2026-11-16 14:40:41.447779333 +0800
++++ b/native/netsearch.hpp	2026-11-26 15:29:31.348289746 +0800
+@@ -28,10 +28,12 @@
+ #include "reach.hpp"
+ #include "search.hpp"
+ #include "value.hpp"
++#include "profile.hpp"
+ 
+ namespace fallgorithm {
+ 
+ constexpr double net_tetris_points = 1200.0 * 19;  // experiment020.TETRIS_18
++inline std::uint64_t g_feat_cycles = 0;
+ 
+ // The value network's value of a settled board, in points (0 once the lines reach the
+ // cap): ``drought`` counts ``last``, the piece that left the board.
+@@ -40,7 +42,9 @@
+     if (lines >= line_cap) {
+         return 0.0;
+     }
++    const std::uint64_t f0 = prof::tick();
+     const auto f = board_feature_values(columns);
++    g_feat_cycles = prof::tick() - f0;
+     const int level = level_for_lines(lines, start_level);
+     const int band = level <= start_level ? 0 : level < 29 ? 1
+                      : level < double_gravity_level ? 2 : 3;
+@@ -63,9 +67,15 @@
+     // Experiment 038: while the decision being searched is in the lead bonus's window
+     // (set_lead_bonus), every value also gets beta x column 0's lead, in Tetrises at level 18.
+     double value(const Columns& columns, int lines, int drought, int last, int start_level) const {
+-        const double v = net_value(use_late_ ? *late_net_ : use_mid_ ? *mid_net_ : *net_,
++        g_feat_cycles = 0;
++        g_start_cycles = 0;
++        const std::uint64_t t0 = prof::tick();
++        const double v0 = net_value(use_late_ ? *late_net_ : use_mid_ ? *mid_net_ : *net_,
+                                    line_cap_, columns, lines, drought, last, start_level);
+-        return use_lead_ ? v + lead_beta_ * net_tetris_points * column0_lead(columns) : v;
++        const double v = use_lead_ ? v0 + lead_beta_ * net_tetris_points * column0_lead(columns) : v0;
++        const std::uint64_t t1 = prof::tick();
++        prof::get().value(columns, lines, drought, last, t1 - t0, g_feat_cycles, g_start_cycles);
++        return v;
+     }
+ 
+     // Experiment 038: min(height of column 0, 16) minus the mean height of columns 1-9.
+@@ -104,6 +114,12 @@
+     }
+ 
+     bool search(const Position& position, Choice& choice) {
++        prof::get().begin(position.level, position.next_piece >= 0);
++        const bool ok = search_impl(position, choice);
++        prof::get().end();
++        return ok;
++    }
++    bool search_impl(const Position& position, Choice& choice) {
+         use_late_ = late_net_ != nullptr && position.lines >= late_from_lines_;
+         use_mid_ = !use_late_ && mid_net_ != nullptr && position.lines >= mid_from_lines_;
+         use_lead_ = lead_beta_ != 0.0 && position.lines >= lead_from_lines_ &&
+@@ -186,8 +202,8 @@
+         double total = 0.0;
+         for (int piece = 0; piece < piece_types; ++piece) {
+             const double odds = last < 0 ? 1.0 / piece_types : nes_odds(last, piece);
+-            ply2_.run(columns, piece, Flight{}, gravity_period(level),
+-                      gravity_rows(level, double_killscreen), interval, false);
++            timed_run(ply2_, columns, piece, Flight{}, gravity_period(level),
++                      gravity_rows(level, double_killscreen), interval);
+             const int after_drought = next_drought(drought, piece);
+             children_.clear();
+             for (const Reach& placement : ply2_.placements) {
+@@ -247,8 +263,8 @@
+         double total = 0.0;
+         for (int piece = 0; piece < piece_types; ++piece) {
+             const double odds = last < 0 ? 1.0 / piece_types : nes_odds(last, piece);
+-            ply3_.run(columns, piece, Flight{}, gravity_period(level),
+-                      gravity_rows(level, double_killscreen), interval, false);
++            timed_run(ply3_, columns, piece, Flight{}, gravity_period(level),
++                      gravity_rows(level, double_killscreen), interval);
+             const int after_drought = next_drought(drought, piece);
+             children3_.clear();
+             for (const Reach& placement : ply3_.placements) {
+@@ -336,8 +352,8 @@
+         double total = 0.0;
+         for (int piece = 0; piece < piece_types; ++piece) {
+             const double odds = last < 0 ? 1.0 / piece_types : nes_odds(last, piece);
+-            ply_.run(columns, piece, Flight{}, gravity_period(level),
+-                     gravity_rows(level, double_killscreen), interval, false);
++            timed_run(ply_, columns, piece, Flight{}, gravity_period(level),
++                     gravity_rows(level, double_killscreen), interval);
+             const int after_drought = next_drought(drought, piece);
+             double best = minus_infinity;
+             Child child;
+@@ -363,6 +379,13 @@
+         return total;
+     }
+ 
++    static void timed_run(ReachSearch& r, const Columns& columns, int piece, const Flight& flight,
++                          int period, int rows, int interval) {
++        const std::uint64_t t0 = prof::tick();
++        r.run(columns, piece, flight, period, rows, interval, false);
++        prof::get().reach_call(columns, piece, period, rows, interval, prof::tick() - t0);
++    }
++
+ private:
+     // The commit decision's best ``deep2_k_`` root placements (roots_: points + backup and
+     // the order, in enumeration order) rescored by points + backup2; the first of equal
+@@ -456,8 +479,8 @@
+             const int lines = position.lines + settled.cleared;
+             const double first = clear_reward(settled.cleared, lines, start);
+             const int level = level_for_lines(lines, start);
+-            ply_.run(settled.columns, position.next_piece, Flight{}, gravity_period(level),
+-                     gravity_rows(level, position.double_killscreen), position.interval, false);
++            timed_run(ply_, settled.columns, position.next_piece, Flight{}, gravity_period(level),
++                     gravity_rows(level, position.double_killscreen), position.interval);
+             // The drought after both pieces, as in best_preview.
+             const int drought = position.next_piece == I ? 0
+                                 : position.drought == 0 ? 1 : position.drought + 1;
+@@ -556,8 +579,8 @@
+     double best_preview(const Columns& columns, int lines, const Position& position) {
+         const int start = position.start_level;
+         const int level = level_for_lines(lines, start);
+-        ply_.run(columns, position.next_piece, Flight{}, gravity_period(level),
+-                 gravity_rows(level, position.double_killscreen), position.interval, false);
++        timed_run(ply_, columns, position.next_piece, Flight{}, gravity_period(level),
++                 gravity_rows(level, position.double_killscreen), position.interval);
+         // The drought after both pieces. With the preview known the agent's drought is 0
+         // when either piece is an I, else it counts the current piece.
+         const int drought = position.next_piece == I ? 0
+diff -ruN native/profile.hpp runs/054a/native-profile/profile.hpp
+--- a/native/profile.hpp	1970-01-01 07:30:00.000000000 +0730
++++ b/native/profile.hpp	2026-11-26 15:29:01.985916929 +0800
+@@ -0,0 +1,193 @@
++// 054A free look: repeat-rate and time profile of NetSearcher's value and reach calls.
++// Scratch instrumentation only (never in the tracked native/).
++#pragma once
++
++#include <x86intrin.h>
++
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <cstring>
++#include <unordered_set>
++#include <vector>
++
++#include "board.hpp"
++
++namespace fallgorithm {
++
++extern std::uint64_t g_start_cycles;  // net.cpp: start() of the last net_forward
++
++namespace prof {
++
++inline std::uint64_t tick() { return __rdtsc(); }
++
++inline std::uint64_t mix(std::uint64_t x) {
++    x += 0x9e3779b97f4a7c15ULL;
++    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
++    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
++    return x ^ (x >> 31);
++}
++
++inline std::uint64_t hash_cols(const Columns& c, std::uint64_t seed) {
++    std::uint64_t h = seed;
++    for (int i = 0; i < width; ++i) {
++        h = mix(h ^ c[i]);
++    }
++    return h;
++}
++
++struct Key {
++    Columns c{};
++    std::int32_t a = 0, b = 0, d = 0, e = 0, f = 0;
++    bool operator==(const Key& o) const {
++        return c == o.c && a == o.a && b == o.b && d == o.d && e == o.e && f == o.f;
++    }
++};
++
++inline std::uint64_t hash_key(const Key& k, std::uint64_t seed) {
++    std::uint64_t h = hash_cols(k.c, seed);
++    h = mix(h ^ static_cast<std::uint32_t>(k.a));
++    h = mix(h ^ static_cast<std::uint32_t>(k.b));
++    h = mix(h ^ static_cast<std::uint32_t>(k.d));
++    h = mix(h ^ static_cast<std::uint32_t>(k.e));
++    h = mix(h ^ static_cast<std::uint32_t>(k.f));
++    return h;
++}
++
++// A direct-mapped cache simulation: generation-tagged so a decision's clear is O(1).
++struct DM {
++    std::vector<Key> keys;
++    std::vector<std::uint32_t> gen;
++    std::uint64_t mask = 0;
++    explicit DM(std::size_t n) : keys(n), gen(n, 0), mask(n - 1) {}
++    // true on a hit; a miss overwrites the slot
++    bool probe(const Key& k, std::uint32_t g) {
++        const std::size_t s = hash_key(k, 0x5157ULL) & mask;
++        if (gen[s] == g && keys[s] == k) {
++            return true;
++        }
++        gen[s] = g;
++        keys[s] = k;
++        return false;
++    }
++};
++
++// Accumulators by cell = band (0: 18, 1: 19-28, 2: 29-38, 3: 39+) x kind (0 commit, 1 adjust).
++struct Acc {
++    std::uint64_t decisions = 0, search_cycles = 0;
++    std::uint64_t v_calls = 0, v_cycles = 0, v_feat = 0, v_start = 0;
++    std::uint64_t v_uniq = 0, c_uniq = 0;          // unbounded per decision
++    std::uint64_t v_hit = 0, v_hit_cycles = 0;     // ValCache 65,536
++    std::uint64_t vu_hit_cycles = 0;               // unbounded full-key hits' cycles
++    std::uint64_t c4_hit = 0, c4_saved = 0;        // ColCache 4,096 alone
++    std::uint64_t c16_hit = 0, c16_saved = 0;      // ColCache 16,384 alone
++    std::uint64_t vc4_hit = 0, vc4_saved = 0;      // ColCache 4,096 on ValCache misses
++    std::uint64_t vc16_hit = 0, vc16_saved = 0;    // ColCache 16,384 on ValCache misses
++    std::uint64_t vc16_lookups = 0;                // ValCache misses (ColCache lookups)
++    std::uint64_t r_calls = 0, r_cycles = 0, r_uniq = 0, r_hit = 0, r_hit_cycles = 0;
++};
++
++struct Profiler {
++    std::array<Acc, 8> acc{};
++    std::uint64_t book = 0, game_begin = 0;
++    std::uint32_t gen = 0;
++    int cell = 0;
++    std::uint64_t search_t0 = 0;
++    DM val{65536}, c4{4096}, c16{16384}, vc4{4096}, vc16{16384}, reach{4096};
++    std::unordered_set<std::uint64_t> seen_v, seen_c, seen_r;
++
++    void begin(int level, bool adjust) {
++        const std::uint64_t t0 = tick();
++        ++gen;
++        seen_v.clear();
++        seen_c.clear();
++        seen_r.clear();
++        const int band = level <= 18 ? 0 : level < 29 ? 1 : level < 39 ? 2 : 3;
++        cell = band * 2 + (adjust ? 1 : 0);
++        acc[cell].decisions += 1;
++        const std::uint64_t t1 = tick();
++        book += t1 - t0;
++        search_t0 = t1;
++    }
++    void end() {
++        acc[cell].search_cycles += tick() - search_t0;
++    }
++    void value(const Columns& cols, int lines, int drought, int last, std::uint64_t cycles,
++               std::uint64_t feat, std::uint64_t start) {
++        const std::uint64_t t0 = tick();
++        Acc& a = acc[cell];
++        Key full;
++        full.c = cols;
++        full.a = lines;
++        full.b = drought;
++        full.d = last;
++        Key col;
++        col.c = cols;
++        a.v_calls += 1;
++        a.v_cycles += cycles;
++        a.v_feat += feat;
++        a.v_start += start;
++        const std::uint64_t part = feat + start;
++        if (seen_v.insert(hash_key(full, 1)).second) {
++            a.v_uniq += 1;
++        } else {
++            a.vu_hit_cycles += cycles;
++        }
++        if (seen_c.insert(hash_cols(cols, 2)).second) {
++            a.c_uniq += 1;
++        }
++        const bool vhit = val.probe(full, gen);
++        if (vhit) {
++            a.v_hit += 1;
++            a.v_hit_cycles += cycles;
++        } else {
++            a.vc16_lookups += 1;
++            if (vc4.probe(col, gen)) {
++                a.vc4_hit += 1;
++                a.vc4_saved += part;
++            }
++            if (vc16.probe(col, gen)) {
++                a.vc16_hit += 1;
++                a.vc16_saved += part;
++            }
++        }
++        if (c4.probe(col, gen)) {
++            a.c4_hit += 1;
++            a.c4_saved += part;
++        }
++        if (c16.probe(col, gen)) {
++            a.c16_hit += 1;
++            a.c16_saved += part;
++        }
++        book += tick() - t0;
++    }
++    void reach_call(const Columns& cols, int piece, int period, int rows, int interval,
++                    std::uint64_t cycles) {
++        const std::uint64_t t0 = tick();
++        Acc& a = acc[cell];
++        Key k;
++        k.c = cols;
++        k.a = piece;
++        k.b = period;
++        k.d = rows;
++        k.e = interval;
++        a.r_calls += 1;
++        a.r_cycles += cycles;
++        if (seen_r.insert(hash_key(k, 3)).second) {
++            a.r_uniq += 1;
++        }
++        if (reach.probe(k, gen)) {
++            a.r_hit += 1;
++            a.r_hit_cycles += cycles;
++        }
++        book += tick() - t0;
++    }
++};
++
++inline Profiler& get() {
++    static Profiler p;
++    return p;
++}
++
++}  // namespace prof
++}  // namespace fallgorithm

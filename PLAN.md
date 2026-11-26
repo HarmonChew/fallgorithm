@@ -175,13 +175,27 @@ that check passes. One experiment at a time.
 
 | order | experiment | roadmap section | what it is | first check |
 |---|---|---|---|---|
-| **1 - NEXT** | **054A** search cache | Phase 2, Part 2A | exact per-decision caching in `native/netsearch.hpp`: same moves, faster; must replay stored games bit for bit | ~15 min profile of repeat rates; build only if >= 1.25x projected speedup |
-| 2 | 053 wait-and-see commit | Phase 1 | at levels 18-28, steer toward a frame-18 pose that keeps options open until the preview shows | 2-4 h free look; bar +15k a game |
-| 3 | 054B selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, using the time 054A frees | ~2 h free look |
+| 1 | 054A search cache | Phase 2, Part 2A | **closed unrun 2026-11-26 on its free look** - exact per-decision caches project 1.124x (`d3v18`) and 1.097x (`v36`) against the 1.25x bar; even unbounded and free, 1.259x / 1.204x | spent: 16 profiled games (~10 min) |
+| **2 - NEXT** | **053** wait-and-see commit | Phase 1 | at levels 18-28, steer toward a frame-18 pose that keeps options open until the preview shows | 2-4 h free look; bar +15k a game |
+| 3 | 054B selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, inside the current time budget (054A freed none) | ~2 h free look |
 | 4 | 055 new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
 | 5 | 056a / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**054A closed unrun, 2026-11-26 (lead decision, no games played for a bar).** The gate in
+`experiments/054a-search-cache/predeclared.md` (59f5d77) asked whether exact per-decision caches
+would make whole games at least 1.25x faster at both formats. Sixteen whole games on an
+instrumented scratch build (8 `d3v18` on probe B, 8 `v36` on probe A, all ending on their stored
+score and lines) show the search re-values the same board in 3-9% of value calls at 18-28 and
+21-26% at 29+. The roadmap's transpositions mostly do not repeat, because the last piece is a
+network input. The best tier set (value + reach cache) projects 1.124x and 1.097x, and an
+independent review (Fable 5.2) confirmed the verdict and bounded every per-decision exact cache
+at 1.259x / 1.204x even with free lookups
+([freelook.md](experiments/054a-search-cache/freelook.md)). The review also measured caches kept
+*across* decisions at about 1.29x / 1.25x with unbounded tables. That is outside 054A's question
+and is noted there, not queued. 054B (selective deepening) still stands: the repeated time sits in
+`deep3`'s 29+ commits, which is what 054B targets, but it no longer has 054A's freed time to spend.
 
 Why 054A first: it cannot change play, it makes every later experiment cheaper, and its check
 costs minutes. Roadmap numbers are its own estimates and are unverified (two of its stated
