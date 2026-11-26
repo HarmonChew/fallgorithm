@@ -204,7 +204,10 @@ def identity(path: Path) -> dict:
 
 def run(workers: int) -> None:
     RUN.mkdir(parents=True, exist_ok=True)
-    games = {20: list(experiment040.stored().values()), 30: sources30()}
+    games = {
+        20: [episode | episode["result"] for episode in experiment040.stored().values()],
+        30: sources30(),
+    }
     metadata = {
         "predeclaration": "206401c",
         "fallgorithm": identity(ROOT),
