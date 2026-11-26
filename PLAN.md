@@ -178,10 +178,23 @@ that check passes. One experiment at a time.
 | 1 | 054A search cache | Phase 2, Part 2A | **closed unrun 2026-11-26 on its free look** - exact per-decision caches project 1.124x (`d3v18`) and 1.097x (`v36`) against the 1.25x bar; even unbounded and free, 1.259x / 1.204x | spent: 16 profiled games (~10 min) |
 | 2 | 053 wait-and-see commit | Phase 1 | **closed unrun 2026-11-26 on its [free look](experiments/053-reaction-commit/freelook.md)**. F cleared both gain bars at both formats but projected 3.208x / 2.226x time (20 / 30 Hz). C fit the 1.35x cap but gained only +8.0k / +7.5k under deeper evaluation (bar +15k) | spent: 250 stored 20 Hz games and 200 replayed 30 Hz games |
 | 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
-| **4 - NEXT** | **055** new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
-| 5 | 056a / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
+| 4 | 055 new inputs + training | Phase 3 | **closed unrun 2026-11-27 on its [offline gate](experiments/055-v2-features-and-loss/notes.md)**. V2 + HL-Gauss + ranking KL gained +1.37 pts of agreement with `d3_18` (bar +2.0, p 0.007 against 10⁻⁶) and left the risk bias at 42.5 (control 41.2, bar halved) | spent: 30,000 sibling decisions (76 min CPU) and five offline fits |
+| **5 - NEXT** | **056a** / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**055 closed unrun, 2026-11-27.** The Step 3.0 gate fixed at `e3a5a76` compared the
+roadmap's FeatureSet V2 (336 inputs) and Training V2 with 044's control on 044's 6,000
+votes. The control reproduced exactly: 4,901, with byte-identical weights. The gate arm
+(V2, residual HL-Gauss, sibling-ranking KL on 30,000 genuine `d3_18` sibling groups)
+matched 4,983 (+1.37 pts, 95% +0.40..+2.33, p 0.007), short of +2.0 at p < 10⁻⁶. It also
+kept the risk bias at 42.536 against 41.243, where the bar was halving it. Both bands and
+all three rounds were positive. The ranking loss carried the gain (+469 matches over the
+same arm without it); V2 inputs alone and HL-Gauss lost to the warm-started control.
+Fable 5.2 independently re-derived every number and confirmed the verdict. Track A/B
+(`V39_v2`, `V29_v2`) is not started. The ranking-loss signal is recorded for re-planning,
+not queued. 056a (CPU NNUE, Phase 4A) is next; its own free look decides whether it runs.
+See [notes](experiments/055-v2-features-and-loss/notes.md).
 
 **054B closed unrun, 2026-11-26.** The gate fixed at `206401c` was tested on
 1,500 decisions after verifying 700 stored replays. Clear commits retained
@@ -190,7 +203,7 @@ Wide deep3 and selective deep4 changed 1.21% / 3.63% of critical picks at 20 Hz
 and 2.83% each at 30 Hz, against 10%. After charging the full backup2 ranking
 and rerank work, both policies exceeded the standing time budget. Raw records
 and the audit are retained with the [report](experiments/054-selective-search/notes.md).
-055 is next.
+055 followed.
 
 **053 closed unrun, 2026-11-26.** Under the gate fixed at `2943ce8`, steering to
 the adjust-faithful pose gained an estimated +33.2k / +23.1k in dR (20 / 30 Hz) and

@@ -71,3 +71,7 @@ choices many times; treat them as screening or development only, never as confir
 054B reused 036's 500 stored 20 Hz probe A games and the first 200 of 041's
 30 Hz probe B games, from the frame inputs recovered by 053. It sampled
 only stored commits and closed before the probe. [054B report](../054-selective-search/notes.md)
+
+055 used no seeds and played no games. It refitted V18 offline on 036 stage 2's
+stored rounds 0-2 and evaluated on rounds 3-5's stored boards, exactly as 043/044.
+[055 notes](../055-v2-features-and-loss/notes.md)
