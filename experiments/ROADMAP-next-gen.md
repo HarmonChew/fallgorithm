@@ -1,4 +1,6 @@
-# Fallgorithm Next-Generation Implementation Plan (Experiments 052–057)
+# Fallgorithm Next-Generation Implementation Plan (Experiments 053–058)
+
+> **Renumbered 2026-11-26.** This roadmap was written numbering its phases 052-057. Experiment 052 went to the well-feature free look (`experiments/052-well-column-repoint/`, closed unrun), so every number here is shifted by one: **Phase 1 = 053, Phase 2 = 054 (2A cache = 054A, 2B selective deepening = 054B), Phase 3 = 055, Phase 4 = 056 (4A = 056a, 4B = 056b), Phase 5 = 057, Phase 6 = 058.** Nothing else in the text changed. The order of work is in PLAN.md section 3, "Next steps"; it runs 054A before 053.
 
 > **Purpose:** A self-contained, engineering-ready technical plan for advancing Fallgorithm beyond `d3v18` (30 Hz) and `v36` (20 Hz). It replaces piecemeal tuning of the 2026-10-31 dense MLP with six structural upgrades — all strictly inside the project's **deep expectimax + learned value function** architecture, ordered so that high-leverage CPU-only phases execute immediately while GPUs are occupied by `chess-model`.
 
@@ -32,7 +34,7 @@
 
 ### Hard Rules & Engineering Invariants
 1. **Algorithmic boundary (`../PLAN.md` §1):** Deep expectimax with a learned value function (RL is permitted *only* to train/improve the search agent). **No** actor-critic policy network replacing search; **no** copying StackRabbit's hand-built evaluation.
-2. **Predeclaration before code/games (`../PLAN.md` §5):** Every experiment (`052`–`057`) commits `experiments/0NN-.../predeclared.md` (with exact gates, metrics, stop rules, and band-invariance tests for any rate gate) **in its own commit BEFORE writing/running the evaluation script or playing games**.
+2. **Predeclaration before code/games (`../PLAN.md` §5):** Every experiment (`053`–`058`) commits `experiments/0NN-.../predeclared.md` (with exact gates, metrics, stop rules, and band-invariance tests for any rate gate) **in its own commit BEFORE writing/running the evaluation script or playing games**.
 3. **Bit-exact backward compatibility:** Never mutate existing `ValueNetwork` (`net_magic = 0x30323046`, 231 inputs) or break existing `fn_*` entry points in `native/c_api.cpp`. Put every new feature set, search mode, or neural architecture behind **additive entry points / new magic headers** and bump `abi_version` cleanly (`29 → 30 → …`). Every native build must pass a **28/28 input-for-input stored-game gate** on `v36` and `v39r`/`d3v18` with new options turned off.
 4. **Save frame inputs on all new record/probe runs:** Unlike `041`'s JSONL rows (which dropped `inputs`), store compressed base64 `inputs` on every probe B, development, and held-out run so future free looks can replay the *actual* record agent instead of falling back to `v39r`.
 5. **Seed hygiene ([register/SEEDS.md](register/SEEDS.md)):**
@@ -54,13 +56,13 @@
 
 ```mermaid
 flowchart TD
-    P1["Phase 1 (052): Frame-18 Reaction-Aware Commit Search<br/>CPU only · Pure search · Targets 18 and 19-28"]
-    P2["Phase 2 (053): Transposition / L1 Cache + Selective Deepening<br/>CPU only · 2x+ speedup + margin-gated deep3/deep4"]
-    P3["Phase 3 (054): Well-Agnostic Features V2 + Clean Training V2<br/>CPU/GPU · Fixes col-9 trap, 1% explore bias, and MSE ranking"]
-    P4A["Phase 4A (055a): Quantized AVX-512 VNNI NNUE<br/>CPU fast · Runs while GPUs are busy"]
-    P4B["Phase 4B (055b): Spatial 20x1/1x10 ConvNet + Two-Tier/GPU Search<br/>Needs free RTX 3090"]
-    P5["Phase 5 (056): Unified Clean TreeStrap Iteration + All-Band Test<br/>Both 30 Hz and 20 Hz record attempts"]
-    P6["Phase 6 (057, Stretch): Clean-Board Expectimax Tablebase + Value Boundary<br/>Long-term ceiling push"]
+    P1["Phase 1 (053): Frame-18 Reaction-Aware Commit Search<br/>CPU only · Pure search · Targets 18 and 19-28"]
+    P2["Phase 2 (054): Transposition / L1 Cache + Selective Deepening<br/>CPU only · 2x+ speedup + margin-gated deep3/deep4"]
+    P3["Phase 3 (055): Well-Agnostic Features V2 + Clean Training V2<br/>CPU/GPU · Fixes col-9 trap, 1% explore bias, and MSE ranking"]
+    P4A["Phase 4A (056a): Quantized AVX-512 VNNI NNUE<br/>CPU fast · Runs while GPUs are busy"]
+    P4B["Phase 4B (056b): Spatial 20x1/1x10 ConvNet + Two-Tier/GPU Search<br/>Needs free RTX 3090"]
+    P5["Phase 5 (057): Unified Clean TreeStrap Iteration + All-Band Test<br/>Both 30 Hz and 20 Hz record attempts"]
+    P6["Phase 6 (058, Stretch): Clean-Board Expectimax Tablebase + Value Boundary<br/>Long-term ceiling push"]
 
     P1 --> P2
     P2 --> P3
@@ -72,15 +74,15 @@ flowchart TD
 ```
 
 **Why this exact order:**
-1. **Phase 1 (`052`)** needs zero training and targets the single band (`19–28`) where BetaTetris currently outperforms both records in Tetris efficiency.
-2. **Phase 2 (`053`)** speeds up the C++ search engine and replaces uniform-depth waste with margin-based deepening — paying compound dividends on every subsequent training round and evaluation.
-3. **Phase 3 (`054`)** fixes the root defects in features and value learning (broken `well_column = 9` at 39+, right-well local optimum at 20 Hz 29–38, exploration-poisoned `lambda`-returns, and scalar-MSE sibling-ranking degradation) *before* investing in heavier neural architectures.
-4. **Phase 4 (`055`)** introduces genuine spatial representation at fast inference speeds (AVX-512 NNUE on CPU immediately; Spatial ConvNet once a GPU is free).
-5. **Phase 5 (`056`)** combines all validated upgrades into a clean multi-generation TreeStrap cycle across both formats, and **Phase 6 (`057`)** pushes the theoretical ceiling via a value-backed clean-board tablebase.
+1. **Phase 1 (`053`)** needs zero training and targets the single band (`19–28`) where BetaTetris currently outperforms both records in Tetris efficiency.
+2. **Phase 2 (`054`)** speeds up the C++ search engine and replaces uniform-depth waste with margin-based deepening — paying compound dividends on every subsequent training round and evaluation.
+3. **Phase 3 (`055`)** fixes the root defects in features and value learning (broken `well_column = 9` at 39+, right-well local optimum at 20 Hz 29–38, exploration-poisoned `lambda`-returns, and scalar-MSE sibling-ranking degradation) *before* investing in heavier neural architectures.
+4. **Phase 4 (`056`)** introduces genuine spatial representation at fast inference speeds (AVX-512 NNUE on CPU immediately; Spatial ConvNet once a GPU is free).
+5. **Phase 5 (`057`)** combines all validated upgrades into a clean multi-generation TreeStrap cycle across both formats, and **Phase 6 (`058`)** pushes the theoretical ceiling via a value-backed clean-board tablebase.
 
 ---
 
-## 2. Phase 1 (Experiment 052): Frame-18 Reaction-Aware Commit Expectimax
+## 2. Phase 1 (Experiment 053): Frame-18 Reaction-Aware Commit Expectimax
 
 ### Problem Statement & Mechanism
 In `native/agent.hpp`, at spawn (`frame == 0`, preview unknown) the agent runs `decide(game, false)` to choose a **final lock placement** `(orientation, x, y)` and immediately walks toward it on frames `0..17`. At `frame == 18`, the preview appears and `decide(game, true)` re-plans from whatever mid-flight pose the piece happened to reach.
@@ -98,7 +100,7 @@ Do **NOT** evaluate the neural net separately for each candidate $z_{18}$:
 3. Compute $U(z_{18})$ as a tiny inner loop taking the max of precomputed $Q_{\text{known}}[a, p]$ over $a \in A(z_{18})$ — microseconds per decision.
 
 ### Step 1.0 — Free Look (No Games, ~2–4 CPU Hours)
-1. **Commit `experiments/052-reaction-commit/predeclared.md` first** (alone, before writing `freelook.py`).
+1. **Commit `experiments/053-reaction-commit/predeclared.md` first** (alone, before writing `freelook.py`).
 2. **Data:**
    - 20 Hz: replay `experiments/038-level39-20hz/games/v36-A.json.gz` (500 probe A games of `v36`, bands `18` and `19–28`).
    - 30 Hz: replay 200 probe A games of `d3v18` (dump `inputs` via `experiment041` on probe A seeds `14,200–14,399` if not stored — never tune on `development`).
@@ -135,7 +137,7 @@ Do **NOT** evaluate the neural net separately for each candidate $z_{18}$:
   - All existing `fn_*` entry points remain byte-for-byte compatible.
 
 ### Step 1.2 — Verification, Screening & Record Attempt
-1. **Unit tests (`tests/test_experiment052.py`):**
+1. **Unit tests (`tests/test_experiment053.py`):**
    - Frame-18 pose landing parity against `blocks::Game` across 50 random boards (20 Hz & 30 Hz, levels 18 & 25).
    - Dominance pruning correctness (pruned poses never beat their dominator).
    - Constructed board test: a board where `I` wants col 9 and `O` wants col 1 — verify `reaction_commit` holds center at frame 18 instead of committing to col 9.
@@ -148,7 +150,7 @@ Do **NOT** evaluate the neural net separately for each candidate $z_{18}$:
 
 ---
 
-## 3. Phase 2 (Experiment 053): Transposition / Layer-1 Caching + Selective Margin-Based Deepening
+## 3. Phase 2 (Experiment 054): Transposition / Layer-1 Caching + Selective Margin-Based Deepening
 
 ### Problem Statement & Mechanism
 Per [035 batched-evaluator.md](035-20hz-search-probes/batched-evaluator.md), **93.5%** of search time is board evaluation (`86.4%` `net.cpp`/`net_layer2.cpp`, `7.1%` `value.hpp` features) and `4.0%` is `reach.hpp`. `NetSearcher` currently has **zero caching** across transpositions (piece `A` then `B` reaching the same settled board as `B` then `A`, or repeated boards across roots in `backup2`/`backup3`), and runs **uniform `deep3` on 100% of decisions at 29+** regardless of margin.
@@ -166,7 +168,7 @@ Instrument a scratch bench on 200 decisions (50 each from bands `18`, `19–28`,
 ### Part 2B — Selective Margin-Based Deepening & Budget Reallocation
 
 #### Step 2B.0 — Margin-Flip Free Look (~2 h CPU)
-Commit `experiments/053-selective-search/predeclared.md` first. On 500 sampled decisions per band (`18–28`, `29–38`, `39+`):
+Commit `experiments/054-selective-search/predeclared.md` first. On 500 sampled decisions per band (`18–28`, `29–38`, `39+`):
 1. Compute `backup2` scores for all roots $r_0, r_1, \dots$ and measure the gap $g = r_0 - r_1$ (in level-18 Tetrises).
 2. Run wide `deep3` (`roots=6, k=4, k2=3`) and selective `deep4` (`roots=2, k=2, k2=2, k3=2`) on the same boards.
 3. Tabulate **flip rate & expected value gain** bucketed by margin $g \in [0, 0.25), [0.25, 0.5), [0.5, 1.0), [1.0, 2.0), [2.0, \infty)$ and by danger (`max_height >= 10` or `drought >= 8`).
@@ -185,7 +187,7 @@ In `native/netsearch.hpp` (configured via `SearchConfigV2`):
 
 ---
 
-## 4. Phase 3 (Experiment 054): Well-Agnostic Spatial Features + Clean Off-Policy Ranking/Distributional Training
+## 4. Phase 3 (Experiment 055): Well-Agnostic Spatial Features + Clean Off-Policy Ranking/Distributional Training
 
 **This is the highest-impact ML phase of the plan.** It directly fixes all four root causes behind the stagnation of `036` stage 2, `037`, `042 B`, `044 D`, `048`, and `051`:
 1. **Broken hardcoded right-well features** (`well_column = 9` in `native/board.hpp` / `native/value.hpp`) that actively fight the agent's real **column-2 well** at 30 Hz 39+ and trap 20 Hz 29–38 in a suboptimal column-9 well.
@@ -238,7 +240,7 @@ Create a new header `native/features_v2.hpp` (plus exact Python twin `src/block_
    - **Total Loss:** $\mathcal{L} = \mathcal{L}_{\text{val}} + \alpha \, \mathcal{L}_{\text{rank}}$ (start with $\alpha = 2.0$, ablate $\alpha \in \{0.0, 1.0, 2.0, 4.0\}$ on offline validation rounds).
 
 ### Step 3.0 — Offline Proof-of-Concept Gate (Before Any New Games, ~1–2 h CPU)
-Commit `experiments/054-v2-features-and-loss/predeclared.md` first.
+Commit `experiments/055-v2-features-and-loss/predeclared.md` first.
 Test `FeatureSet V2` + `Training V2` **offline on `044`'s exact cached dataset** (`runs/036-data/stage2/` rounds 0–2 + `experiments/044-deep-targets/deep-targets-1494152.npz`, evaluated on rounds 3–5's 6,000 votes — the exact benchmark where `044 D` scored **-1.38 pp** and `043` wide scored **+0.50 pp**):
 - **Ablation matrix (all same 336-256-128 size first to isolate representation + loss from capacity):**
   1. `legacy_ctrl`: existing 231 inputs, scalar MSE (reproduces `044` control: `81.68%`).
@@ -269,7 +271,7 @@ Test `FeatureSet V2` + `Training V2` **offline on `044`'s exact cached dataset**
 
 ---
 
-## 5. Phase 4 (Experiment 055): Next-Gen Spatial Neural Architectures (CPU NNUE + GPU ConvNet)
+## 5. Phase 4 (Experiment 056): Next-Gen Spatial Neural Architectures (CPU NNUE + GPU ConvNet)
 
 Once `FeatureSet V2` and `Training V2` are proven in Phase 3, replace the flat dense MLP with architectures that have **spatial inductive bias** without blowing up search time.
 
@@ -322,7 +324,7 @@ The Ryzen 9 9950X supports `avx512_vnni` (`_mm512_dpbusd_epi32`), executing **64
 
 ---
 
-## 6. Phase 5 (Experiment 056): Unified Clean TreeStrap / Expert-Iteration Cycle + All-Band Ablation
+## 6. Phase 5 (Experiment 057): Unified Clean TreeStrap / Expert-Iteration Cycle + All-Band Ablation
 
 Once the winning search (Phases 1–2) and winning architecture + loss (Phases 3–4) are validated:
 
@@ -339,7 +341,7 @@ Once the winning search (Phases 1–2) and winning architecture + loss (Phases 3
 
 ---
 
-## 7. Phase 6 (Experiment 057, Stretch Goal): Clean-Board Backward Expectimax Tablebase Backed by Our Value Net
+## 7. Phase 6 (Experiment 058, Stretch Goal): Clean-Board Backward Expectimax Tablebase Backed by Our Value Net
 
 Only start Phase 6 after Phases 1–5 have landed new records and if targeting theoretical optimality (**2.65M–2.75M+ at 30 Hz** and **2.00M+ at 20 Hz**).
 
@@ -355,25 +357,25 @@ Only start Phase 6 after Phases 1–5 have landed new records and if targeting t
 
 | Phase | New / Modified C++ Files | New / Modified Python Files | Experiment Folder & Tests |
 |---|---|---|---|
-| **1 (052)** | `native/reach.hpp`, `native/netsearch.hpp`, `native/c_api.cpp` (ABI 30 + `SearchConfigV2`) | `src/block_stack_ai/native.py`, `experiment052.py`, `experiment052eval.py` | `experiments/052-reaction-commit/`, `tests/test_experiment052.py` |
-| **2 (053)** | `native/netsearch.hpp` (caches + margin deepening + `backup4`), `native/c_api.cpp` | `src/block_stack_ai/native.py`, `experiment053.py` | `experiments/053-selective-search/`, `tests/test_experiment053.py` |
-| **3 (054)** | `native/features_v2.hpp`, `native/net_v2.hpp`, `native/net_v2.cpp`, `native/CMakeLists.txt`, `native/agent.hpp` (`explored` flag), `native/c_api.cpp` (ABI 31) | `features_v2.py`, `train_v2.py`, `experiment054.py`, `experiment054eval.py` | `experiments/054-v2-features-and-loss/`, `tests/test_features_v2.py`, `tests/test_experiment054.py` |
-| **4A (055a)** | `native/nnue_features.hpp`, `native/net_nnue.hpp`, `native/net_nnue.cpp` (AVX-512 VNNI), `native/CMakeLists.txt`, `native/c_api.cpp` (ABI 32) | `nnue.py`, `experiment055a.py` | `experiments/055a-avx512-nnue/`, `tests/test_nnue.py` |
-| **4B (055b)** | `native/batch_eval.hpp` (level-sync / two-tier IPC hook), `native/netsearch.hpp` | `spatial_net.py`, `gpu_eval_server.py`, `experiment055b.py` | `experiments/055b-spatial-convnet/`, `tests/test_spatial_net.py` |
-| **5 (056)** | None (uses ABI 32+) | `experiment056.py`, `experiment056eval.py` | `experiments/056-clean-treestrap/`, `tests/test_experiment056.py` |
-| **6 (057)** | `native/tablebase/` (separate CMake target) | `experiment057.py` | `experiments/057-value-tablebase/` |
+| **1 (053)** | `native/reach.hpp`, `native/netsearch.hpp`, `native/c_api.cpp` (ABI 30 + `SearchConfigV2`) | `src/block_stack_ai/native.py`, `experiment053.py`, `experiment053eval.py` | `experiments/053-reaction-commit/`, `tests/test_experiment053.py` |
+| **2 (054)** | `native/netsearch.hpp` (caches + margin deepening + `backup4`), `native/c_api.cpp` | `src/block_stack_ai/native.py`, `experiment054.py` | `experiments/054-selective-search/`, `tests/test_experiment054.py` |
+| **3 (055)** | `native/features_v2.hpp`, `native/net_v2.hpp`, `native/net_v2.cpp`, `native/CMakeLists.txt`, `native/agent.hpp` (`explored` flag), `native/c_api.cpp` (ABI 31) | `features_v2.py`, `train_v2.py`, `experiment055.py`, `experiment055eval.py` | `experiments/055-v2-features-and-loss/`, `tests/test_features_v2.py`, `tests/test_experiment055.py` |
+| **4A (056a)** | `native/nnue_features.hpp`, `native/net_nnue.hpp`, `native/net_nnue.cpp` (AVX-512 VNNI), `native/CMakeLists.txt`, `native/c_api.cpp` (ABI 32) | `nnue.py`, `experiment056a.py` | `experiments/056a-avx512-nnue/`, `tests/test_nnue.py` |
+| **4B (056b)** | `native/batch_eval.hpp` (level-sync / two-tier IPC hook), `native/netsearch.hpp` | `spatial_net.py`, `gpu_eval_server.py`, `experiment056b.py` | `experiments/056b-spatial-convnet/`, `tests/test_spatial_net.py` |
+| **5 (057)** | None (uses ABI 32+) | `experiment057.py`, `experiment057eval.py` | `experiments/057-clean-treestrap/`, `tests/test_experiment057.py` |
+| **6 (058)** | `native/tablebase/` (separate CMake target) | `experiment058.py` | `experiments/058-value-tablebase/` |
 
 ### Summary of Compute Budgets, Gates & Stop Rules
 
 | Phase | Free Look / Offline Gate Cost | Full Run Cost | Compute | Predeclared Go/No-Go Gate | Expected Upside |
 |---|---|---|---|---|---|
-| **1 (052)** | 2–4 h CPU | 1–1.5 d code + ~8 h games | CPU only | $\sum \Delta U \ge +15\text{k}$/game (CI > 0, band-invariant) → probe ≥ `+15k` | `+15k to +40k` (both formats, 18–28) |
-| **2 (053)** | 2 h CPU | 1 d code + ~6 h games | CPU only | Cache ≥ `1.25×` bit-exact speedup; selective search ≥ `+15k` at ≤ base game time | `1.5–2.5×` speed + `+15k to +35k` |
-| **3 (054)** | 2 h CPU (on 044 cache) | 2 d code + 1–2 d CPU/GPU | CPU (or free GPU) | Offline ≥ `+2.0 pp` sibling agreement + calibration pass → probe ≥ `+15k` (30 Hz) / `+20k` (20 Hz) | `+40k–80k` (30 Hz 39+) & `+40k–100k` (20 Hz 29–38) |
-| **4A (055a)** | 2 h CPU | 2–3 d code + 1 d train/probe | CPU only (AVX-512) | ≤ `1.5 µs`/board + beats/ties Phase 3 offline at ≥ 2× speed → probe ≥ `+15k` | `2–4×` faster + `+20k to +50k` |
-| **4B (055b)** | 4 h GPU | 3 d code + 1–2 d GPU train | Needs 1 free 3090 | Offline ≥ `+2.5 pp` over 4A NNUE → probe ≥ `+15k` | `+30k to +70k` (esp. digging & 39+) |
-| **5 (056)** | Per-sweep auto guards | 2–3 d games + train | CPU + optional GPU | Record rule: dev ≥ `+15k` & CI > 0, held-out CI > 0, then `comparison` | Consolidates gains across all bands |
-| **6 (057)** | 10M-board prototype (1 d) | 3–5 d build + eval | CPU + SSD + GPU | Prototype clean-band gain ≥ `+20k` at 18–36 | Ceiling push (`2.65M+` / `2.0M+`) |
+| **1 (053)** | 2–4 h CPU | 1–1.5 d code + ~8 h games | CPU only | $\sum \Delta U \ge +15\text{k}$/game (CI > 0, band-invariant) → probe ≥ `+15k` | `+15k to +40k` (both formats, 18–28) |
+| **2 (054)** | 2 h CPU | 1 d code + ~6 h games | CPU only | Cache ≥ `1.25×` bit-exact speedup; selective search ≥ `+15k` at ≤ base game time | `1.5–2.5×` speed + `+15k to +35k` |
+| **3 (055)** | 2 h CPU (on 044 cache) | 2 d code + 1–2 d CPU/GPU | CPU (or free GPU) | Offline ≥ `+2.0 pp` sibling agreement + calibration pass → probe ≥ `+15k` (30 Hz) / `+20k` (20 Hz) | `+40k–80k` (30 Hz 39+) & `+40k–100k` (20 Hz 29–38) |
+| **4A (056a)** | 2 h CPU | 2–3 d code + 1 d train/probe | CPU only (AVX-512) | ≤ `1.5 µs`/board + beats/ties Phase 3 offline at ≥ 2× speed → probe ≥ `+15k` | `2–4×` faster + `+20k to +50k` |
+| **4B (056b)** | 4 h GPU | 3 d code + 1–2 d GPU train | Needs 1 free 3090 | Offline ≥ `+2.5 pp` over 4A NNUE → probe ≥ `+15k` | `+30k to +70k` (esp. digging & 39+) |
+| **5 (057)** | Per-sweep auto guards | 2–3 d games + train | CPU + optional GPU | Record rule: dev ≥ `+15k` & CI > 0, held-out CI > 0, then `comparison` | Consolidates gains across all bands |
+| **6 (058)** | 10M-board prototype (1 d) | 3–5 d build + eval | CPU + SSD + GPU | Prototype clean-band gain ≥ `+20k` at 18–36 | Ceiling push (`2.65M+` / `2.0M+`) |
 
 ### Key Risks & Mitigations
 - **Bit-exact replay breakage when modifying `native/`:** Keep all legacy `fn_*` and `ValueNetwork` paths untouched; isolate new SIMD/quantized kernels in dedicated `.cpp` translation units (`net_v2.cpp`, `net_nnue.cpp`); run a mandatory 28/28 stored-game gate on `v36` and `d3v18` after every native build.
@@ -387,6 +389,6 @@ Only start Phase 6 after Phases 1–5 have landed new records and if targeting t
 ## 9. Immediate Kickoff Checklist for the Next Agent
 
 1. Confirm clean repo (`git status`) and run the two baseline unit-test commands from Section 0.
-2. Create `experiments/052-reaction-commit/predeclared.md` with the exact Step 1.0 gate and commit it **alone** before writing any script.
+2. Create `experiments/053-reaction-commit/predeclared.md` with the exact Step 1.0 gate and commit it **alone** before writing any script.
 3. Run the Step 1.0 Frame-18 reaction-commit free look (20 Hz `v36-A.json.gz` + 200 30 Hz `d3v18` probe A games with saved `inputs`), and in parallel run Step 2A.0's 15-minute transposition/layer-1 cache hit-rate profiler.
 4. Report both free-look tables; implement whichever clears its gate first (ideally Phase 2A exact caching + Phase 1 reaction-commit together in ABI 30 `SearchConfigV2` so the native library rebuilds once), then move directly into Phase 3 (`FeatureSet V2` + `Training V2` offline proof on `044`'s cached 1.49M rows).

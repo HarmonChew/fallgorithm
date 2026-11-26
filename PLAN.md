@@ -6,7 +6,8 @@ that file, [ROADMAP-after-024.md](experiments/ROADMAP-after-024.md) and
 [DIRECTION-deep-expectimax.md](experiments/DIRECTION-deep-expectimax.md) stay as background
 and for the rules of evidence.
 
-How to use it: follow the steps in order.
+How to use it: follow the steps in order. **What to do next is in section 3, "Next steps"**
+(experiments 053-058 come from `experiments/ROADMAP-next-gen.md`, renumbered).
 
 **Working rule - lead autonomy (owner, 2026-11-19).** The lead works on its own judgement
 towards the best result it can get. Research and plan calls are the lead's: it decides,
@@ -164,6 +165,31 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 
 ## 3. The order
 
+### Next steps (owner, 2026-11-26)
+
+The 040-052 levers are closed, so work now follows the next-gen roadmap
+([experiments/ROADMAP-next-gen.md](experiments/ROADMAP-next-gen.md)), **renumbered by one**
+because 052 went to the well-feature free look. Each experiment starts with its cheap check
+(a gate in `predeclared.md` committed alone, then a free look with no games). It is built only if
+that check passes. One experiment at a time.
+
+| order | experiment | roadmap section | what it is | first check |
+|---|---|---|---|---|
+| **1 - NEXT** | **054A** search cache | Phase 2, Part 2A | exact per-decision caching in `native/netsearch.hpp`: same moves, faster; must replay stored games bit for bit | ~15 min profile of repeat rates; build only if >= 1.25x projected speedup |
+| 2 | 053 wait-and-see commit | Phase 1 | at levels 18-28, steer toward a frame-18 pose that keeps options open until the preview shows | 2-4 h free look; bar +15k a game |
+| 3 | 054B selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, using the time 054A frees | ~2 h free look |
+| 4 | 055 new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
+| 5 | 056a / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
+| 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
+| 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+Why 054A first: it cannot change play, it makes every later experiment cheaper, and its check
+costs minutes. Roadmap numbers are its own estimates and are unverified (two of its stated
+facts were checked in `experiments/audit-roadmap-next-gen/`: one was 3x high). Measure before
+relying on them.
+
+### Steps 0-11 (done)
+
 | step | experiment | question | kind | cost |
 |---|---|---|---|---|
 | 0 | housekeeping | - | docs | 1 hour |
@@ -249,7 +275,7 @@ features pointed at the deepest own well. Held-out MSE is **3.84% worse** with t
 measured is real on the board but not a defect of the value net, which sees the 200 cells. The
 audit's caveat that V39' is the 114-weight linear model was wrong (it is the 231-256-128-1
 network) and is corrected in the gate. Numbering from here: the roadmap's 052-057 are 053-058.
-So the next structural step is again the owner's four-option question.
+The owner then chose to follow the roadmap, starting with 054A (section 3, "Next steps").
 
 Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
 whether a search-only premium on real four-line clears from 330 lines has anything to buy,
