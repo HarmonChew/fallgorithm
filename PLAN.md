@@ -214,6 +214,30 @@ remaining line: its slope gap passes the letter of its bar but is 048's level co
 step 10 below). So the next 30 Hz step is a structural choice, not a queued experiment: it goes to
 the owner rather than being invented here.
 
+**Audit of the roadmap document, 2026-11-26 (lead decision, no games played).**
+`experiments/ROADMAP-next-gen.md` (6481716, 2026-11-25 17:45, the owner's git identity) plans
+experiments 052-057. It is a document, not an instruction: it changes no bar, no step here and no
+goal. Two of its statements bore on the *reason* I had given the owner for recommending option (a),
+so both were measured on stored games before I leaned on either
+([experiments/audit-roadmap-next-gen/notes.md](experiments/audit-roadmap-next-gen/notes.md)).
+
+* Its "hidden rows are non-empty on only 0.95% of 320+ boards" is **0.32%** on 031's 500 stored
+  30 Hz games (370 of 115,546 decisions), and 93.5% of those die within 5 pieces (the roadmap's
+  survival number, right). The gate fixed before that run said at most 2% means my own question's
+  premise is thin, so **I withdraw the sentence "the 320+ net cannot see the top of the stack"**
+  from question_1a19ecd8d74ef559ac50. My error, not the roadmap's.
+* Its "the hardcoded well_column is broken" is **real and measurable**: `native/board.hpp:23` fixes
+  the well at column 9, while at 30 Hz the deepest well at 320+ is column 2 in 41.5% of decisions
+  and column 9 in only 15.4% (mean depth 0.80 against 2.53; column 9 equal-or-deeper in 29.2%).
+  At 20 Hz it is the other way round: column 9 deepest in 56.3%, mean 2.44 against 3.06. Three of
+  the 18 value features (well depth f[9], well reserve f[10], the well column's height f[11]) and
+  the exclusion of column 9 from holes, aggregate height, bumpiness and pits all key on it.
+
+So option (a)'s stated case is withdrawn and replaced by a smaller one: repoint the well features at
+the deepest well, priced offline on 031's cached 320+ rows before any game or any training. That is
+the free look now committed as experiment 052; the owner's four-option question still stands and is
+the thing that decides whether anything is built on top of it.
+
 Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
 whether a search-only premium on real four-line clears from 330 lines has anything to buy,
 the family of 049. 031's 500 stored 30 Hz games replayed input for input: from 330 lines a
