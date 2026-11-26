@@ -177,6 +177,7 @@ BLOCK_STACK_ROOT=../block-stack-legacy-8ca4158 PYTHONPATH=src .venv/bin/python -
 | 8 | 049 038's column-0 lead bonus at 30 Hz | **closed unrun 2026-11-23 on its free look** - a lead does not convert at 30 Hz either (step 8 below) | free look only; no games played | spent: one free look |
 | 9 | 050 a 39+ Tetris premium at 30 Hz | **closed unrun 2026-11-23 on its free look** - the agent declines 0.07 Tetrises a game, 92% of them above the cap (step 9 below) | free look only; no games played | spent: one free look |
 | 10 | 051 the value's price of a remaining line | **closed unrun 2026-11-25 on its free look** - the slope gap is real but not identified: it is 048's level compression, and it vanishes where that bias is flat (step 10 below) | free look only; no games played | spent: one free look |
+| 11 | 052 the well features at the deepest well | **closed unrun 2026-11-26 on its free look** - refitted from scratch with the six well-keyed features at the deepest well, V39' predicts 3.8% worse on held-out rows (95% -7.6%..-0.0%) and ranks no better; the net already reads the well from the cells | free look only; no games played | spent: one free look (~90 s CPU) |
 
 Experiment numbers follow the order run, so the search experiment that
 ROADMAP-after-037 called 039 is 040 here.
@@ -237,6 +238,18 @@ So option (a)'s stated case is withdrawn and replaced by a smaller one: repoint 
 the deepest well, priced offline on 031's cached 320+ rows before any game or any training. That is
 the free look now committed as experiment 052; the owner's four-option question still stands and is
 the thing that decides whether anything is built on top of it.
+
+**052 closed unrun, 2026-11-26 (lead decision, no games played).** The free look fixed in
+`experiments/052-well-column-repoint/predeclared.md` (4a8f637) refitted V39' from scratch on sweep
+5's own 665,104 rows twice, three seeds each: stored column-9 features against the six well-keyed
+features pointed at the deepest own well. Held-out MSE is **3.84% worse** with the repoint (95%
+-7.62%..-0.03%), 6.05% worse on the rows it changes, and the 39+ commit odd loss is 20.57 against
+20.27. Both gates fail
+([freelook.md](experiments/052-well-column-repoint/freelook.md)). The well mismatch the audit
+measured is real on the board but not a defect of the value net, which sees the 200 cells. The
+audit's caveat that V39' is the 114-weight linear model was wrong (it is the 231-256-128-1
+network) and is corrected in the gate. Numbering from here: the roadmap's 052-057 are 053-058.
+So the next structural step is again the owner's four-option question.
 
 Step 9 was written in and closed unrun on 2026-11-23 (lead decision, reported). 050 asked
 whether a search-only premium on real four-line clears from 330 lines has anything to buy,
