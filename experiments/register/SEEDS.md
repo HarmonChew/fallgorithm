@@ -67,3 +67,7 @@ left).
 
 Earlier seed sets (probe seeds, dev 0-99 and 100-199 and others) have been used to make
 choices many times; treat them as screening or development only, never as confirmation.
+
+054B reused 036's 500 stored 20 Hz probe A games and the first 200 of 041's
+30 Hz probe B games, from the frame inputs recovered by 053. It sampled
+only stored commits and closed before the probe. [054B report](../054-selective-search/notes.md)

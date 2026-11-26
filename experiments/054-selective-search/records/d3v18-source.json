@@ -1,0 +1,1202 @@
+[
+  {
+    "seed": 38003,
+    "score": 2835800,
+    "lines": 425,
+    "final_state_hash": "74fd3e35d2c58836"
+  },
+  {
+    "seed": 55500,
+    "score": 2499900,
+    "lines": 420,
+    "final_state_hash": "58a8e5e0898303bd"
+  },
+  {
+    "seed": 53297,
+    "score": 2656620,
+    "lines": 432,
+    "final_state_hash": "a7abbc8827d12ae6"
+  },
+  {
+    "seed": 45769,
+    "score": 2749800,
+    "lines": 432,
+    "final_state_hash": "859b58c5d1123dae"
+  },
+  {
+    "seed": 45155,
+    "score": 2497220,
+    "lines": 404,
+    "final_state_hash": "acaccd4085e6310f"
+  },
+  {
+    "seed": 17452,
+    "score": 2753960,
+    "lines": 433,
+    "final_state_hash": "b78e192e3c2239a1"
+  },
+  {
+    "seed": 53924,
+    "score": 2522620,
+    "lines": 394,
+    "final_state_hash": "85ed1f6aff06d49f"
+  },
+  {
+    "seed": 47365,
+    "score": 2632100,
+    "lines": 416,
+    "final_state_hash": "a4a4cbe8e92aa1ae"
+  },
+  {
+    "seed": 26041,
+    "score": 2455620,
+    "lines": 424,
+    "final_state_hash": "dd2680fe5c050230"
+  },
+  {
+    "seed": 33749,
+    "score": 1371160,
+    "lines": 248,
+    "final_state_hash": "d71e45b8a9236299"
+  },
+  {
+    "seed": 3458,
+    "score": 2650620,
+    "lines": 433,
+    "final_state_hash": "6f80435f0db35e81"
+  },
+  {
+    "seed": 39961,
+    "score": 2041100,
+    "lines": 343,
+    "final_state_hash": "85b2b74999e4f346"
+  },
+  {
+    "seed": 16439,
+    "score": 2712300,
+    "lines": 427,
+    "final_state_hash": "4e9eb420881eea4e"
+  },
+  {
+    "seed": 19842,
+    "score": 2572740,
+    "lines": 430,
+    "final_state_hash": "78f3797ac44c3df2"
+  },
+  {
+    "seed": 63266,
+    "score": 2523420,
+    "lines": 422,
+    "final_state_hash": "ab9a4b6d7c01e0cf"
+  },
+  {
+    "seed": 27858,
+    "score": 2618680,
+    "lines": 415,
+    "final_state_hash": "ed92027e3e2c442c"
+  },
+  {
+    "seed": 27014,
+    "score": 2827220,
+    "lines": 432,
+    "final_state_hash": "9916d3999c80f23a"
+  },
+  {
+    "seed": 20799,
+    "score": 2477340,
+    "lines": 432,
+    "final_state_hash": "93722f6d4a58db6f"
+  },
+  {
+    "seed": 61960,
+    "score": 2303320,
+    "lines": 388,
+    "final_state_hash": "e2316da24e70b37c"
+  },
+  {
+    "seed": 51682,
+    "score": 2459040,
+    "lines": 429,
+    "final_state_hash": "e4808fade23eac86"
+  },
+  {
+    "seed": 16995,
+    "score": 2799320,
+    "lines": 430,
+    "final_state_hash": "9b23a96751bcc581"
+  },
+  {
+    "seed": 6693,
+    "score": 2360500,
+    "lines": 394,
+    "final_state_hash": "72996bbc9a26a7fe"
+  },
+  {
+    "seed": 64223,
+    "score": 2698760,
+    "lines": 433,
+    "final_state_hash": "2614b4e3c177989c"
+  },
+  {
+    "seed": 55871,
+    "score": 2457120,
+    "lines": 422,
+    "final_state_hash": "e2920be8a4f93dab"
+  },
+  {
+    "seed": 13191,
+    "score": 2573140,
+    "lines": 425,
+    "final_state_hash": "e1c49ee279eea49c"
+  },
+  {
+    "seed": 45057,
+    "score": 2777520,
+    "lines": 426,
+    "final_state_hash": "81455e2bc3bc6d6a"
+  },
+  {
+    "seed": 65462,
+    "score": 2881460,
+    "lines": 431,
+    "final_state_hash": "4594761a705ee825"
+  },
+  {
+    "seed": 30425,
+    "score": 2762020,
+    "lines": 429,
+    "final_state_hash": "91db1c47d409fdbd"
+  },
+  {
+    "seed": 25710,
+    "score": 2817820,
+    "lines": 433,
+    "final_state_hash": "ebf7708120d745ca"
+  },
+  {
+    "seed": 59304,
+    "score": 2470600,
+    "lines": 391,
+    "final_state_hash": "d1af654bd6a991e1"
+  },
+  {
+    "seed": 14682,
+    "score": 2437940,
+    "lines": 402,
+    "final_state_hash": "d01c05d7296adee4"
+  },
+  {
+    "seed": 36276,
+    "score": 2801500,
+    "lines": 433,
+    "final_state_hash": "5a1870f332eeaedb"
+  },
+  {
+    "seed": 17505,
+    "score": 2765160,
+    "lines": 431,
+    "final_state_hash": "7dc218e8a427c24b"
+  },
+  {
+    "seed": 23377,
+    "score": 2494880,
+    "lines": 419,
+    "final_state_hash": "3e520a0a1582998b"
+  },
+  {
+    "seed": 9011,
+    "score": 2704200,
+    "lines": 433,
+    "final_state_hash": "10ebd879dd6a3714"
+  },
+  {
+    "seed": 64965,
+    "score": 2209060,
+    "lines": 366,
+    "final_state_hash": "add64ad10f9829bc"
+  },
+  {
+    "seed": 16925,
+    "score": 2307800,
+    "lines": 432,
+    "final_state_hash": "4a40983289595f3a"
+  },
+  {
+    "seed": 22796,
+    "score": 2810740,
+    "lines": 432,
+    "final_state_hash": "ba1dd998ceb421e3"
+  },
+  {
+    "seed": 29184,
+    "score": 2035160,
+    "lines": 329,
+    "final_state_hash": "ab95f8c98f737248"
+  },
+  {
+    "seed": 13007,
+    "score": 2725860,
+    "lines": 433,
+    "final_state_hash": "60eb0a83410bf16e"
+  },
+  {
+    "seed": 36439,
+    "score": 2730680,
+    "lines": 433,
+    "final_state_hash": "20854eca99398725"
+  },
+  {
+    "seed": 58430,
+    "score": 2972980,
+    "lines": 433,
+    "final_state_hash": "d158824200a56990"
+  },
+  {
+    "seed": 16546,
+    "score": 2457580,
+    "lines": 426,
+    "final_state_hash": "143a65d1297c7c14"
+  },
+  {
+    "seed": 29993,
+    "score": 2761140,
+    "lines": 430,
+    "final_state_hash": "f2205df2a1f27968"
+  },
+  {
+    "seed": 57308,
+    "score": 2377080,
+    "lines": 431,
+    "final_state_hash": "b88557b344af2bdf"
+  },
+  {
+    "seed": 57299,
+    "score": 2702400,
+    "lines": 432,
+    "final_state_hash": "0b2ca451cd9068e9"
+  },
+  {
+    "seed": 42244,
+    "score": 2576060,
+    "lines": 430,
+    "final_state_hash": "e8ed0b6c85af198e"
+  },
+  {
+    "seed": 38346,
+    "score": 2465540,
+    "lines": 406,
+    "final_state_hash": "b3efee9dc753d64d"
+  },
+  {
+    "seed": 3304,
+    "score": 2107920,
+    "lines": 335,
+    "final_state_hash": "3de3fe0b70ea6298"
+  },
+  {
+    "seed": 23953,
+    "score": 1873100,
+    "lines": 308,
+    "final_state_hash": "049e10d21066bc67"
+  },
+  {
+    "seed": 35589,
+    "score": 2800560,
+    "lines": 430,
+    "final_state_hash": "f6f7ea22b9a254e8"
+  },
+  {
+    "seed": 59089,
+    "score": 2840020,
+    "lines": 433,
+    "final_state_hash": "a002cf480f5beb70"
+  },
+  {
+    "seed": 43922,
+    "score": 2468740,
+    "lines": 433,
+    "final_state_hash": "3a17feff07f62928"
+  },
+  {
+    "seed": 41988,
+    "score": 2731120,
+    "lines": 401,
+    "final_state_hash": "9f1874531d483fa1"
+  },
+  {
+    "seed": 17110,
+    "score": 2273640,
+    "lines": 389,
+    "final_state_hash": "bf099184de334720"
+  },
+  {
+    "seed": 41685,
+    "score": 2752400,
+    "lines": 433,
+    "final_state_hash": "4b4a73c92d28a8e5"
+  },
+  {
+    "seed": 63396,
+    "score": 2690100,
+    "lines": 429,
+    "final_state_hash": "aee7acbdd10f5295"
+  },
+  {
+    "seed": 35296,
+    "score": 2913280,
+    "lines": 423,
+    "final_state_hash": "b490b4ad3136f408"
+  },
+  {
+    "seed": 1034,
+    "score": 2678560,
+    "lines": 427,
+    "final_state_hash": "52c138c64a4c8e5e"
+  },
+  {
+    "seed": 51360,
+    "score": 2578480,
+    "lines": 433,
+    "final_state_hash": "59582bbfa7fa21be"
+  },
+  {
+    "seed": 29963,
+    "score": 2682280,
+    "lines": 414,
+    "final_state_hash": "0ad730db623e4df5"
+  },
+  {
+    "seed": 65464,
+    "score": 2712260,
+    "lines": 429,
+    "final_state_hash": "3eb124e98c4f9b31"
+  },
+  {
+    "seed": 61527,
+    "score": 2488140,
+    "lines": 432,
+    "final_state_hash": "b0e6e24453f2c913"
+  },
+  {
+    "seed": 8847,
+    "score": 2211880,
+    "lines": 368,
+    "final_state_hash": "17164981fd4e3467"
+  },
+  {
+    "seed": 30283,
+    "score": 2778540,
+    "lines": 427,
+    "final_state_hash": "927417f84c4bd744"
+  },
+  {
+    "seed": 18915,
+    "score": 2598600,
+    "lines": 429,
+    "final_state_hash": "a4e68c467726751d"
+  },
+  {
+    "seed": 62850,
+    "score": 2663540,
+    "lines": 428,
+    "final_state_hash": "69f3be50052be61a"
+  },
+  {
+    "seed": 13502,
+    "score": 2809600,
+    "lines": 433,
+    "final_state_hash": "9c2f3089547a81f0"
+  },
+  {
+    "seed": 31513,
+    "score": 2051900,
+    "lines": 361,
+    "final_state_hash": "37c803b5fb02a002"
+  },
+  {
+    "seed": 23565,
+    "score": 2650080,
+    "lines": 429,
+    "final_state_hash": "16b1d3bcf1b8277f"
+  },
+  {
+    "seed": 49856,
+    "score": 2634500,
+    "lines": 425,
+    "final_state_hash": "0bce7bcbbc5c35ec"
+  },
+  {
+    "seed": 46350,
+    "score": 2969500,
+    "lines": 433,
+    "final_state_hash": "cf9cfe6fbb73e005"
+  },
+  {
+    "seed": 48442,
+    "score": 2608120,
+    "lines": 430,
+    "final_state_hash": "36f33f236576df2b"
+  },
+  {
+    "seed": 34990,
+    "score": 2796500,
+    "lines": 433,
+    "final_state_hash": "977da701c2b6b075"
+  },
+  {
+    "seed": 26103,
+    "score": 2896480,
+    "lines": 433,
+    "final_state_hash": "60fbfd53d416c99c"
+  },
+  {
+    "seed": 23945,
+    "score": 2787940,
+    "lines": 433,
+    "final_state_hash": "c3c97fd35af0e77a"
+  },
+  {
+    "seed": 12587,
+    "score": 2745840,
+    "lines": 433,
+    "final_state_hash": "59c35ab42749f4f5"
+  },
+  {
+    "seed": 64857,
+    "score": 2673140,
+    "lines": 422,
+    "final_state_hash": "bdc86f13270d66f2"
+  },
+  {
+    "seed": 62089,
+    "score": 2582320,
+    "lines": 432,
+    "final_state_hash": "4844fe7809231c82"
+  },
+  {
+    "seed": 50133,
+    "score": 2751820,
+    "lines": 430,
+    "final_state_hash": "c17da4fbd1446254"
+  },
+  {
+    "seed": 31119,
+    "score": 2616620,
+    "lines": 432,
+    "final_state_hash": "ebfb45c6682f6246"
+  },
+  {
+    "seed": 25802,
+    "score": 264860,
+    "lines": 61,
+    "final_state_hash": "5a383ed5d75f7b07"
+  },
+  {
+    "seed": 28006,
+    "score": 2321480,
+    "lines": 371,
+    "final_state_hash": "0c15ed176d561eb0"
+  },
+  {
+    "seed": 35274,
+    "score": 2492760,
+    "lines": 412,
+    "final_state_hash": "95d9114bc928652b"
+  },
+  {
+    "seed": 25647,
+    "score": 2685800,
+    "lines": 420,
+    "final_state_hash": "88b00818bca09a7f"
+  },
+  {
+    "seed": 35377,
+    "score": 2560480,
+    "lines": 427,
+    "final_state_hash": "5aa134fc7df763d2"
+  },
+  {
+    "seed": 38457,
+    "score": 2113660,
+    "lines": 351,
+    "final_state_hash": "36060986ff9694ea"
+  },
+  {
+    "seed": 16130,
+    "score": 2739500,
+    "lines": 429,
+    "final_state_hash": "855ab2d24b829dc2"
+  },
+  {
+    "seed": 7524,
+    "score": 2799540,
+    "lines": 433,
+    "final_state_hash": "bba66c0185faf14d"
+  },
+  {
+    "seed": 50290,
+    "score": 2473780,
+    "lines": 429,
+    "final_state_hash": "f6b9da419b6e3970"
+  },
+  {
+    "seed": 9644,
+    "score": 1978880,
+    "lines": 351,
+    "final_state_hash": "d5f0ab994da1e87e"
+  },
+  {
+    "seed": 59462,
+    "score": 2250060,
+    "lines": 378,
+    "final_state_hash": "a0ade9b6088d79dd"
+  },
+  {
+    "seed": 9533,
+    "score": 2305240,
+    "lines": 375,
+    "final_state_hash": "0d5d0fff7d621ba9"
+  },
+  {
+    "seed": 49460,
+    "score": 2856280,
+    "lines": 432,
+    "final_state_hash": "c974156158c49462"
+  },
+  {
+    "seed": 11370,
+    "score": 2520720,
+    "lines": 433,
+    "final_state_hash": "13c4b49a6ccb5e8a"
+  },
+  {
+    "seed": 14670,
+    "score": 2666840,
+    "lines": 429,
+    "final_state_hash": "ae6f2f75b1f54b11"
+  },
+  {
+    "seed": 15748,
+    "score": 2677400,
+    "lines": 432,
+    "final_state_hash": "e72155d100e63425"
+  },
+  {
+    "seed": 45619,
+    "score": 2752780,
+    "lines": 433,
+    "final_state_hash": "a19d6db6da3b539c"
+  },
+  {
+    "seed": 3523,
+    "score": 2196580,
+    "lines": 370,
+    "final_state_hash": "afb80e34a3bf39da"
+  },
+  {
+    "seed": 56539,
+    "score": 2653200,
+    "lines": 426,
+    "final_state_hash": "e5d47a842a8021ee"
+  },
+  {
+    "seed": 27805,
+    "score": 2163660,
+    "lines": 377,
+    "final_state_hash": "63b66585c88a7045"
+  },
+  {
+    "seed": 62916,
+    "score": 2754660,
+    "lines": 433,
+    "final_state_hash": "f368b51155cf9718"
+  },
+  {
+    "seed": 62433,
+    "score": 2656620,
+    "lines": 403,
+    "final_state_hash": "0700c8dd550d9893"
+  },
+  {
+    "seed": 5077,
+    "score": 2223600,
+    "lines": 394,
+    "final_state_hash": "5c774a19161f7059"
+  },
+  {
+    "seed": 59692,
+    "score": 2565360,
+    "lines": 405,
+    "final_state_hash": "e535b2bf8b98c46a"
+  },
+  {
+    "seed": 10662,
+    "score": 2189740,
+    "lines": 354,
+    "final_state_hash": "0bc511a09b3bdb81"
+  },
+  {
+    "seed": 38809,
+    "score": 2399020,
+    "lines": 392,
+    "final_state_hash": "8f076dc2d61109a2"
+  },
+  {
+    "seed": 54826,
+    "score": 2069440,
+    "lines": 335,
+    "final_state_hash": "1b5e820372dd8550"
+  },
+  {
+    "seed": 34984,
+    "score": 2158080,
+    "lines": 344,
+    "final_state_hash": "43003b5c05391e82"
+  },
+  {
+    "seed": 28557,
+    "score": 2482300,
+    "lines": 429,
+    "final_state_hash": "0f31c0ddd6795dbb"
+  },
+  {
+    "seed": 14022,
+    "score": 2867160,
+    "lines": 433,
+    "final_state_hash": "3a2dfd1664837581"
+  },
+  {
+    "seed": 60066,
+    "score": 2883900,
+    "lines": 433,
+    "final_state_hash": "e7612f4d01fda8ea"
+  },
+  {
+    "seed": 36454,
+    "score": 2765080,
+    "lines": 429,
+    "final_state_hash": "656c24342b7e0412"
+  },
+  {
+    "seed": 50251,
+    "score": 1997580,
+    "lines": 360,
+    "final_state_hash": "c300f326f8fadb28"
+  },
+  {
+    "seed": 11802,
+    "score": 2495360,
+    "lines": 433,
+    "final_state_hash": "b709c4754d35d7b4"
+  },
+  {
+    "seed": 733,
+    "score": 2688760,
+    "lines": 433,
+    "final_state_hash": "73ed944294fcdcdf"
+  },
+  {
+    "seed": 24706,
+    "score": 2644040,
+    "lines": 433,
+    "final_state_hash": "8b34cd98b05d1801"
+  },
+  {
+    "seed": 26939,
+    "score": 2356920,
+    "lines": 407,
+    "final_state_hash": "09d4012711173252"
+  },
+  {
+    "seed": 1337,
+    "score": 2700340,
+    "lines": 433,
+    "final_state_hash": "9c76d212dddd3665"
+  },
+  {
+    "seed": 10461,
+    "score": 2798560,
+    "lines": 431,
+    "final_state_hash": "7d9cb5b14d38f414"
+  },
+  {
+    "seed": 525,
+    "score": 2990260,
+    "lines": 433,
+    "final_state_hash": "3d73739834266c25"
+  },
+  {
+    "seed": 41984,
+    "score": 2801680,
+    "lines": 429,
+    "final_state_hash": "15f935eb7811c816"
+  },
+  {
+    "seed": 41887,
+    "score": 2887560,
+    "lines": 431,
+    "final_state_hash": "8444cc720a4e1631"
+  },
+  {
+    "seed": 57845,
+    "score": 2417200,
+    "lines": 389,
+    "final_state_hash": "d50a4d60e3c95f12"
+  },
+  {
+    "seed": 16901,
+    "score": 2639620,
+    "lines": 414,
+    "final_state_hash": "ce7d923ddee50357"
+  },
+  {
+    "seed": 24588,
+    "score": 2558940,
+    "lines": 433,
+    "final_state_hash": "edffc47cbc871b9a"
+  },
+  {
+    "seed": 68,
+    "score": 2608880,
+    "lines": 416,
+    "final_state_hash": "fad72125cab59c55"
+  },
+  {
+    "seed": 14848,
+    "score": 2603940,
+    "lines": 424,
+    "final_state_hash": "9a5b66efebd37c6c"
+  },
+  {
+    "seed": 22465,
+    "score": 2383400,
+    "lines": 386,
+    "final_state_hash": "73f8ffc429989df2"
+  },
+  {
+    "seed": 50195,
+    "score": 2746880,
+    "lines": 433,
+    "final_state_hash": "fb09d95414e01817"
+  },
+  {
+    "seed": 51394,
+    "score": 2790840,
+    "lines": 433,
+    "final_state_hash": "7f17608e4aea7b41"
+  },
+  {
+    "seed": 46727,
+    "score": 2593200,
+    "lines": 433,
+    "final_state_hash": "564e7fb37984b8d5"
+  },
+  {
+    "seed": 54165,
+    "score": 2580140,
+    "lines": 433,
+    "final_state_hash": "e558d507c7b1c5be"
+  },
+  {
+    "seed": 19253,
+    "score": 2782120,
+    "lines": 429,
+    "final_state_hash": "e1b887552b87a628"
+  },
+  {
+    "seed": 2384,
+    "score": 2403480,
+    "lines": 406,
+    "final_state_hash": "ee72b7ca8e99c318"
+  },
+  {
+    "seed": 136,
+    "score": 2811780,
+    "lines": 432,
+    "final_state_hash": "9f24825a60b39e6f"
+  },
+  {
+    "seed": 15733,
+    "score": 2814800,
+    "lines": 431,
+    "final_state_hash": "bb3a8bfef3e4495c"
+  },
+  {
+    "seed": 50743,
+    "score": 2072340,
+    "lines": 342,
+    "final_state_hash": "101ef56dba290f4d"
+  },
+  {
+    "seed": 30251,
+    "score": 2791840,
+    "lines": 432,
+    "final_state_hash": "1a0f6d52d8095fc6"
+  },
+  {
+    "seed": 57267,
+    "score": 2568860,
+    "lines": 429,
+    "final_state_hash": "7c7077f62879b879"
+  },
+  {
+    "seed": 48291,
+    "score": 2675460,
+    "lines": 433,
+    "final_state_hash": "b6e9a29fe042a37f"
+  },
+  {
+    "seed": 30642,
+    "score": 2206180,
+    "lines": 346,
+    "final_state_hash": "3d1e5d4037cd0f94"
+  },
+  {
+    "seed": 58328,
+    "score": 2201380,
+    "lines": 367,
+    "final_state_hash": "0714f13aa758eeb1"
+  },
+  {
+    "seed": 26408,
+    "score": 2772320,
+    "lines": 433,
+    "final_state_hash": "a98669b1f182ac28"
+  },
+  {
+    "seed": 46662,
+    "score": 2303640,
+    "lines": 384,
+    "final_state_hash": "3c67e5c3b04c7af1"
+  },
+  {
+    "seed": 513,
+    "score": 2701360,
+    "lines": 432,
+    "final_state_hash": "eee8a96da38d8b3e"
+  },
+  {
+    "seed": 15452,
+    "score": 2814580,
+    "lines": 426,
+    "final_state_hash": "7b5b8db75185dcd9"
+  },
+  {
+    "seed": 59452,
+    "score": 2547320,
+    "lines": 426,
+    "final_state_hash": "e988a701b9126ce5"
+  },
+  {
+    "seed": 43827,
+    "score": 2902480,
+    "lines": 433,
+    "final_state_hash": "ad5916fde6604229"
+  },
+  {
+    "seed": 3547,
+    "score": 2574600,
+    "lines": 430,
+    "final_state_hash": "9ac2fc6995ce3f19"
+  },
+  {
+    "seed": 7386,
+    "score": 2771120,
+    "lines": 433,
+    "final_state_hash": "8ac27a850adaa2b4"
+  },
+  {
+    "seed": 38321,
+    "score": 2581980,
+    "lines": 430,
+    "final_state_hash": "1620d4f4649c1b6b"
+  },
+  {
+    "seed": 49298,
+    "score": 2650240,
+    "lines": 424,
+    "final_state_hash": "f96310bb46dee705"
+  },
+  {
+    "seed": 43433,
+    "score": 2532260,
+    "lines": 414,
+    "final_state_hash": "f2fc5dd8502cef4a"
+  },
+  {
+    "seed": 6454,
+    "score": 2248260,
+    "lines": 364,
+    "final_state_hash": "de4c565282252c66"
+  },
+  {
+    "seed": 38090,
+    "score": 2512020,
+    "lines": 431,
+    "final_state_hash": "5ef58029ea205979"
+  },
+  {
+    "seed": 41279,
+    "score": 2518580,
+    "lines": 425,
+    "final_state_hash": "38104de2d54d6c07"
+  },
+  {
+    "seed": 1298,
+    "score": 2554260,
+    "lines": 433,
+    "final_state_hash": "e93a08c38a96004d"
+  },
+  {
+    "seed": 32305,
+    "score": 2865880,
+    "lines": 433,
+    "final_state_hash": "e5d224255feca14d"
+  },
+  {
+    "seed": 45880,
+    "score": 2505980,
+    "lines": 398,
+    "final_state_hash": "51c9d62b535c9a74"
+  },
+  {
+    "seed": 58260,
+    "score": 2502260,
+    "lines": 429,
+    "final_state_hash": "69379f48f5f954ad"
+  },
+  {
+    "seed": 8983,
+    "score": 2635900,
+    "lines": 429,
+    "final_state_hash": "6039ff64e426e6bc"
+  },
+  {
+    "seed": 37896,
+    "score": 2962640,
+    "lines": 431,
+    "final_state_hash": "105287a71cebb2d5"
+  },
+  {
+    "seed": 25024,
+    "score": 2895120,
+    "lines": 433,
+    "final_state_hash": "f1f627156e6f1178"
+  },
+  {
+    "seed": 34785,
+    "score": 2190380,
+    "lines": 366,
+    "final_state_hash": "8d25a753571bb751"
+  },
+  {
+    "seed": 12633,
+    "score": 2619140,
+    "lines": 432,
+    "final_state_hash": "c9e53bce668866c8"
+  },
+  {
+    "seed": 39870,
+    "score": 2636020,
+    "lines": 431,
+    "final_state_hash": "c2655d7738f124f8"
+  },
+  {
+    "seed": 61637,
+    "score": 2720300,
+    "lines": 433,
+    "final_state_hash": "21b31cdf7c05257e"
+  },
+  {
+    "seed": 34905,
+    "score": 2012880,
+    "lines": 341,
+    "final_state_hash": "eda36e8ca5e4bb74"
+  },
+  {
+    "seed": 59019,
+    "score": 2211280,
+    "lines": 356,
+    "final_state_hash": "08f639caa1173a7f"
+  },
+  {
+    "seed": 58034,
+    "score": 2761980,
+    "lines": 433,
+    "final_state_hash": "89bb58e031af5998"
+  },
+  {
+    "seed": 27066,
+    "score": 2710240,
+    "lines": 430,
+    "final_state_hash": "383d0451802c72e6"
+  },
+  {
+    "seed": 18913,
+    "score": 2891240,
+    "lines": 429,
+    "final_state_hash": "aa9e2575dfaeced2"
+  },
+  {
+    "seed": 17523,
+    "score": 2640580,
+    "lines": 433,
+    "final_state_hash": "6cfae76ae8e4b917"
+  },
+  {
+    "seed": 45159,
+    "score": 2596980,
+    "lines": 433,
+    "final_state_hash": "cfdb4f4011a63f4a"
+  },
+  {
+    "seed": 40428,
+    "score": 2769940,
+    "lines": 433,
+    "final_state_hash": "0805048a5c497879"
+  },
+  {
+    "seed": 11062,
+    "score": 2649720,
+    "lines": 428,
+    "final_state_hash": "60c5063861665e2d"
+  },
+  {
+    "seed": 31673,
+    "score": 2841240,
+    "lines": 432,
+    "final_state_hash": "6041f5fe86f8330d"
+  },
+  {
+    "seed": 13684,
+    "score": 2141400,
+    "lines": 333,
+    "final_state_hash": "622a37c20fd85367"
+  },
+  {
+    "seed": 14335,
+    "score": 2132420,
+    "lines": 332,
+    "final_state_hash": "59a014553318e2c5"
+  },
+  {
+    "seed": 38214,
+    "score": 2891440,
+    "lines": 431,
+    "final_state_hash": "1c4f5d11fe605c86"
+  },
+  {
+    "seed": 16450,
+    "score": 2783880,
+    "lines": 429,
+    "final_state_hash": "a47051a780b6df2e"
+  },
+  {
+    "seed": 9803,
+    "score": 2373580,
+    "lines": 384,
+    "final_state_hash": "d003d1ebe32c657f"
+  },
+  {
+    "seed": 11297,
+    "score": 2244980,
+    "lines": 384,
+    "final_state_hash": "d21931d6324c985c"
+  },
+  {
+    "seed": 55714,
+    "score": 2404340,
+    "lines": 358,
+    "final_state_hash": "d5070ed6664453e3"
+  },
+  {
+    "seed": 41764,
+    "score": 2998040,
+    "lines": 433,
+    "final_state_hash": "9414b76efeb40de0"
+  },
+  {
+    "seed": 13226,
+    "score": 2618580,
+    "lines": 420,
+    "final_state_hash": "3fdf0eb1541aebdc"
+  },
+  {
+    "seed": 10143,
+    "score": 2642520,
+    "lines": 426,
+    "final_state_hash": "56ff2a7e823dae29"
+  },
+  {
+    "seed": 24403,
+    "score": 2672100,
+    "lines": 433,
+    "final_state_hash": "43cbc1a8f3176f2e"
+  },
+  {
+    "seed": 12998,
+    "score": 2784560,
+    "lines": 433,
+    "final_state_hash": "9590668f5977d474"
+  },
+  {
+    "seed": 27216,
+    "score": 2793660,
+    "lines": 432,
+    "final_state_hash": "7f75627d4b27d220"
+  },
+  {
+    "seed": 1717,
+    "score": 2365800,
+    "lines": 430,
+    "final_state_hash": "2dd7e2bae79614e3"
+  },
+  {
+    "seed": 51746,
+    "score": 2716220,
+    "lines": 433,
+    "final_state_hash": "313d1249533e2404"
+  },
+  {
+    "seed": 24745,
+    "score": 2521260,
+    "lines": 418,
+    "final_state_hash": "5b48c137dd85e35e"
+  },
+  {
+    "seed": 3982,
+    "score": 2695980,
+    "lines": 429,
+    "final_state_hash": "c33e02b0f3112703"
+  },
+  {
+    "seed": 35114,
+    "score": 2891340,
+    "lines": 432,
+    "final_state_hash": "52a2ba1f244009c0"
+  },
+  {
+    "seed": 42533,
+    "score": 2452660,
+    "lines": 416,
+    "final_state_hash": "9e782c41c2dd66d6"
+  },
+  {
+    "seed": 40423,
+    "score": 2464760,
+    "lines": 433,
+    "final_state_hash": "0615064dba7c780a"
+  },
+  {
+    "seed": 34357,
+    "score": 2390220,
+    "lines": 398,
+    "final_state_hash": "223d89aef8bdabec"
+  },
+  {
+    "seed": 18413,
+    "score": 2790860,
+    "lines": 429,
+    "final_state_hash": "2e9136562bda5c03"
+  }
+]

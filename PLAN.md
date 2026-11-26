@@ -177,11 +177,20 @@ that check passes. One experiment at a time.
 |---|---|---|---|---|
 | 1 | 054A search cache | Phase 2, Part 2A | **closed unrun 2026-11-26 on its free look** - exact per-decision caches project 1.124x (`d3v18`) and 1.097x (`v36`) against the 1.25x bar; even unbounded and free, 1.259x / 1.204x | spent: 16 profiled games (~10 min) |
 | 2 | 053 wait-and-see commit | Phase 1 | **closed unrun 2026-11-26 on its [free look](experiments/053-reaction-commit/freelook.md)**. F cleared both gain bars at both formats but projected 3.208x / 2.226x time (20 / 30 Hz). C fit the 1.35x cap but gained only +8.0k / +7.5k under deeper evaluation (bar +15k) | spent: 250 stored 20 Hz games and 200 replayed 30 Hz games |
-| **3 - NEXT** | **054B** selective deepening | Phase 2, Part 2B | search deeper only on close or dangerous decisions, inside the current time budget (054A freed none) | ~2 h free look |
-| 4 | 055 new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
+| 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
+| **4 - NEXT** | **055** new inputs + training | Phase 3 | symmetric per-column features, clean exploration, ranking loss | ~2 h offline test on 044's stored data. 052 already showed the column-9 well inputs do not hurt V39', so its first listed defect is not a reason any more |
 | 5 | 056a / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**054B closed unrun, 2026-11-26.** The gate fixed at `206401c` was tested on
+1,500 decisions after verifying 700 stored replays. Clear commits retained
+100% of estimated deep3 value and saved 1.38% / 0.56% of its calls (20 / 30 Hz).
+Wide deep3 and selective deep4 changed 1.21% / 3.63% of critical picks at 20 Hz
+and 2.83% each at 30 Hz, against 10%. After charging the full backup2 ranking
+and rerank work, both policies exceeded the standing time budget. Raw records
+and the audit are retained with the [report](experiments/054-selective-search/notes.md).
+055 is next.
 
 **053 closed unrun, 2026-11-26.** Under the gate fixed at `2943ce8`, steering to
 the adjust-faithful pose gained an estimated +33.2k / +23.1k in dR (20 / 30 Hz) and
@@ -189,7 +198,7 @@ the adjust-faithful pose gained an estimated +33.2k / +23.1k in dR (20 / 30 Hz) 
 line sub-bands. Its 3.208x / 2.226x projected game time exceeded the 1.35x cap. C
 projected 1.058x / 1.038x, but its +20.1k / +15.3k dR shrank to +8.0k / +7.5k in
 dD. Fable 5.2 independently confirmed fidelity, the timing cut and the verdict.
-Proceed to 054B. See [freelook.md](experiments/053-reaction-commit/freelook.md).
+054B followed. See [freelook.md](experiments/053-reaction-commit/freelook.md).
 
 **054A closed unrun, 2026-11-26 (lead decision, no games played for a bar).** The gate in
 `experiments/054a-search-cache/predeclared.md` (59f5d77) asked whether exact per-decision caches
@@ -202,8 +211,8 @@ independent review (Fable 5.2) confirmed the verdict and bounded every per-decis
 at 1.259x / 1.204x even with free lookups
 ([freelook.md](experiments/054a-search-cache/freelook.md)). The review also measured caches kept
 *across* decisions at about 1.29x / 1.25x with unbounded tables. That is outside 054A's question
-and is noted there, not queued. 054B (selective deepening) still stands: the repeated time sits in
-`deep3`'s 29+ commits, which is what 054B targets, but it no longer has 054A's freed time to spend.
+and is noted there, not queued. 054B tested selective deepening in `deep3`'s 29+
+commits with zero time credit from 054A.
 
 Why 054A first: it cannot change play, it makes every later experiment cheaper, and its check
 costs minutes. Roadmap numbers are its own estimates and are unverified (two of its stated
