@@ -291,3 +291,38 @@ def test_standardisation_replaces_constant_inputs():
     mean, std = e55f.standardisation(X)
     assert mean[0].item() == pytest.approx(4.5) and std[0].item() == pytest.approx(np.arange(10).std())
     assert (std[1:] == 1).all()
+
+
+# ---------------------------------------------------------------- P6 from the npz
+
+def sibling_npz(tmp_path, n=30, eq_bad=0, join_bad=0, rounds=None):
+    rounds = np.repeat([0, 1, 2], n // 3) if rounds is None else rounds
+    eq = np.ones(n, bool)
+    eq[:eq_bad] = False
+    q = np.zeros(n)
+    q[:join_bad] = 1e-3
+    path = tmp_path / "s.npz"
+    np.savez(path, cache_row=np.arange(n), round=rounds, cascade_equals_commit=eq,
+             method044=np.zeros(n, np.int8), q_commit=q, deep044=np.zeros(n))
+    return path
+
+
+def test_p6_from_arrays_passes_and_fails(tmp_path):
+    rec = {"decisions": 30, "pilot": {"cut_to": None}}
+    got = e55f.p6_from_arrays(sibling_npz(tmp_path), rec, smoke=True)
+    assert got["value_join_ok"] == 30 and got["cascade_equals_commit_share"] == 1.0
+    with pytest.raises(e55f.PreconditionError):  # 10% cascade mismatches
+        e55f.p6_from_arrays(sibling_npz(tmp_path, eq_bad=3), rec, smoke=True)
+    with pytest.raises(e55f.PreconditionError):  # one value-join failure
+        e55f.p6_from_arrays(sibling_npz(tmp_path, join_bad=1), rec, smoke=True)
+    with pytest.raises(e55f.PreconditionError):  # a real run needs 30,000 decisions
+        e55f.p6_from_arrays(sibling_npz(tmp_path), rec, smoke=False)
+    with pytest.raises(e55f.PreconditionError):  # record disagrees with the arrays
+        e55f.p6_from_arrays(sibling_npz(tmp_path), rec | {"decisions": 29}, smoke=True)
+    cut = {"decisions": 30, "pilot": {"cut_to": 30}}
+    assert e55f.p6_from_arrays(sibling_npz(tmp_path), cut, smoke=False)["decisions"] == 30
+
+
+def test_pinned_round_shas_are_full():
+    for r in range(3, 6):
+        assert len(e55f.INPUTS[f"runs/036-data/stage2/round{r}.npz"]) == 64

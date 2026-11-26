@@ -304,6 +304,7 @@ def finish(s: dict[str, Any], results: list[dict[str, Any]], total: int, rounds:
     commit_in_roots = commit_idx >= 0
     cascade_eq = (cascade_idx == commit_idx) & commit_in_roots
     pos = s["pos_of"][order]
+    assert (pos >= 0).all(), "a sampled decision is not a joined fitting row"
     rec = s["rec"]
     method = np.asarray(rec["method"])[pos]
     deep = np.asarray(rec["deep"], np.float64)[pos]

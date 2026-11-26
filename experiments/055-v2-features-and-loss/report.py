@@ -105,9 +105,20 @@ def check_paired(prefix: str, got: dict, want: dict) -> None:
 def main(argv: list[str]) -> int:
     root = Path(argv[1]) if len(argv) > 1 else Path(__file__).resolve().parent
     result = json.loads((root / "result.json").read_text())
+    import hashlib
+    want_sha = result["votes_file"]["sha256"]
+    got_sha = hashlib.sha256((root / "votes.npz").read_bytes()).hexdigest()
+    check("votes.npz sha256", got_sha, want_sha)
     votes = np.load(root / "votes.npz")
     rounds, lines = votes["round"], votes["parent_lines"]
     n = len(rounds)
+    check("votes total", n, 6000)
+    for r in ROUNDS:
+        check(f"votes in round {r}", int((rounds == r).sum()), 2000)
+    if problems:
+        for line in problems:
+            print("  " + line, file=sys.stderr)
+        return 1
     check("votes", n, result["preconditions"]["P3"]["votes"])
     flags = {}
     for arm in ARMS:

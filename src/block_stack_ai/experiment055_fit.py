@@ -61,9 +61,12 @@ INPUTS: dict[str, str] = {
     "runs/036-data/stage2/round0.npz": "f9a31815",
     "runs/036-data/stage2/round1.npz": "8f037948",
     "runs/036-data/stage2/round2.npz": "1ea2b739",
-    "runs/036-data/stage2/round3.npz": "344a8d09",
-    "runs/036-data/stage2/round4.npz": "ae66240d",
-    "runs/036-data/stage2/round5.npz": "7573866f",
+    "runs/036-data/stage2/round3.npz":
+        "344a8d0903e3087711bab31396f8898891ee4d33075eca97ae335744f9872820",
+    "runs/036-data/stage2/round4.npz":
+        "ae66240d1a018a9db507394a137f7416e9b4499d0f8cc8f9a63c8349c86e3d81",
+    "runs/036-data/stage2/round5.npz":
+        "7573866ff2067d4c95393d48a91fd110a7591e28468e66dccd81b5fd2d1cd73b",
     "experiments/044-deep-targets/step0a.json":
         "7f897ab53da6b10b1e09756a447d612e93640d0477b94953e3197aae9992551e",
     "experiments/044-deep-targets/step0b-1494152.json":
@@ -655,12 +658,19 @@ def round_votes(index: int, arm: dict[str, Any], jobs: int, cache: Path | None) 
 
 def all_votes(jobs: int, cache: Path | None) -> dict[str, Any]:
     arm = e44.arms()[e44.TEACHER]
+    step0b = e36._load(e44.OUT / "step0b-1494152.json")
     per = {}
     for index in VOTE_ROUNDS:
         per[index] = round_votes(index, arm, jobs, cache)
         if per[index]["self_check"]["d3_18_differs"] != STEP0A_DIFFERS[str(index)]:
             raise PreconditionError(f"P3: round {index} self-check differs from the spec's "
                                     f"{STEP0A_DIFFERS[str(index)]}")
+        want = step0b["rounds"][str(index)]["d3_18_differs_from_stored"]
+        if per[index]["no_d3_18_choice"] != 0 or per[index]["d3_18_differs_from_stored"] != want:
+            raise PreconditionError(
+                f"P3: round {index}: no_d3_18_choice {per[index]['no_d3_18_choice']} (want 0), "
+                f"d3_18 differs from stored on {per[index]['d3_18_differs_from_stored']} of "
+                f"{per[index]['boards']} votes, step0b-1494152.json has {want}")
         print(f"round {index}: votes ready ({'cache' if per[index]['from_cache'] else 'computed'}, "
               f"d3_18 {per[index]['d3_18_seconds']} s)", flush=True)
     cat = lambda k: np.concatenate([per[i][k] for i in VOTE_ROUNDS])  # noqa: E731
@@ -778,6 +788,43 @@ def plain(x: Any) -> Any:
     return x
 
 
+def p6_from_arrays(npz: Path, rec: dict[str, Any], smoke: bool) -> dict[str, Any]:
+    """P6 recomputed from the sibling npz itself: the cascade equals ``net_commit`` on at
+    least 99.5% of decisions, the commit's Q joins 044's deep value within 1e-6 on every
+    method-0 (searched) decision, and the decision count is 30,000 (10,000 a round) unless
+    the pilot recorded a cut."""
+    d = np.load(npz)
+    n = len(d["cache_row"])
+    eq = d["cascade_equals_commit"]
+    share = float(eq.mean())
+    searched = d["method044"] == e44.SEARCHED
+    diff = d["q_commit"] - d["deep044"]
+    joined = searched & np.isfinite(diff) & (np.abs(diff) <= 1e-6)
+    cut = rec["pilot"].get("cut_to")
+    if smoke:
+        want = n
+    elif cut is None:
+        want = 30_000
+        per = {int(k): int((d["round"] == k).sum()) for k in (0, 1, 2)}
+        if per != {0: 10_000, 1: 10_000, 2: 10_000}:
+            raise PreconditionError(f"P6: decisions by round {per}, not 10,000 each")
+    else:
+        want = int(cut)
+    problems = []
+    if n != want or n != rec["decisions"]:
+        problems.append(f"{n} decisions, want {want} (record {rec['decisions']})")
+    if share < 0.995:
+        problems.append(f"cascade equals commit on {share:.4f}")
+    if int(joined.sum()) != int(searched.sum()):
+        problems.append(f"value join {int(joined.sum())}/{int(searched.sum())}")
+    if problems:
+        raise PreconditionError("P6 (recomputed from the npz): " + "; ".join(problems))
+    return {"decisions": n, "cascade_equals_commit_share": share,
+            "value_join_ok": int(joined.sum()), "searched_decisions": int(searched.sum()),
+            "by_round": {str(k): int((d["round"] == k).sum()) for k in (0, 1, 2)},
+            "pilot_cut": cut}
+
+
 def read_siblings_record(npz: Path, record: Path, smoke: bool) -> dict[str, Any]:
     """P6 from the sibling run's own record, after checking the npz's sha against it."""
     if not npz.is_file() or not record.is_file():
@@ -793,6 +840,7 @@ def read_siblings_record(npz: Path, record: Path, smoke: bool) -> dict[str, Any]
     if not ok:
         raise PreconditionError(f"P6: cascade {p6['cascade_equals_commit_share']:.4f}, value join "
                                 f"{p6['value_join_ok']}/{p6['searched_decisions']}")
+    direct = p6_from_arrays(npz, rec, smoke)
     return {"passed": True, "sha256": got, "decisions": rec["decisions"],
             "cascade_equals_commit": p6["cascade_equals_commit"],
             "cascade_share": p6["cascade_equals_commit_share"],
@@ -801,7 +849,7 @@ def read_siblings_record(npz: Path, record: Path, smoke: bool) -> dict[str, Any]
             "fewer_than_2_roots": p6["fewer_than_2_roots"], "pilot": rec["pilot"],
             "argmax_differs_share": p6["argmax_differs_share"],
             "exact_tie_in_max_share": p6["exact_tie_in_max_share"],
-            "sibling_smoke_flag": rec["smoke"]}
+            "sibling_smoke_flag": rec["smoke"], "recomputed_from_npz": direct}
 
 
 def main_run(jobs: int, smoke: bool = False, smoke_steps: int = 20,
@@ -848,7 +896,8 @@ def main_run(jobs: int, smoke: bool = False, smoke_steps: int = 20,
     votes = all_votes(jobs, RUNS / "votes-d3_18.npz")
     pre["P3"] = {"passed": True, "rounds": votes["per_round"], "votes": int(len(votes["round"])),
                  "no_d3_18_choice": int((votes["deep_lines"] < 0).sum()),
-                 "cache": str(RUNS / "votes-d3_18.npz")}
+                 "cache": str(RUNS / "votes-d3_18.npz"),
+                 "cache_sha256": _sha(RUNS / "votes-d3_18.npz")}
     stamp("votes (P3)", tick)
     n_votes = len(votes["round"])
     parent_lines = votes["parent_rows"][:, native.WIDTH].astype(np.int64)
