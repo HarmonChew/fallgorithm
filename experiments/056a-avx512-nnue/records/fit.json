@@ -1,0 +1,143 @@
+{
+  "versions": {
+    "engine": {
+      "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+      "dirty": false,
+      "kind": "committed"
+    },
+    "fallgorithm": {
+      "commit": "3231633ed63104192c27a6872b4849bc2674cb77",
+      "dirty": false,
+      "kind": "committed"
+    }
+  },
+  "library": {
+    "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+    "sha256": "f6576730a4ee6d63075d3ad3a195e87ec8c4e2bdd8c41a91dd3af8f44536215b",
+    "abi_version": 32
+  },
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.4",
+  "settings": {
+    "seed": 226,
+    "threads": 8,
+    "steps": 2915,
+    "batch": 4096,
+    "groups": 64,
+    "lr": 0.001,
+    "weight_decay": 0.01
+  },
+  "hl": {
+    "lo": -30.0,
+    "hi": 15.0,
+    "bins": 51,
+    "sigma_ratio": 0.75
+  },
+  "ranking": {
+    "tau": 0.2,
+    "alpha": 2.0,
+    "groups_per_step": 64
+  },
+  "sha256": {
+    "experiments/055-v2-features-and-loss/result.json": "509d56b0a782ec8bf91d0b9aed167109fef1f08a21c3086daaa53cb8064670cb",
+    "runs/036-data/stage2/targets3.npz": "929b37dfaa24dcbd4475c66a303556a79079a1524b766dcf7d3dd907cca175c9",
+    "runs/036-data/stage2/round0.npz": "f9a318155916600502b5543082638352c1ebabf0015682fc702129355a50c272",
+    "runs/036-data/stage2/round1.npz": "8f0379489f9ee63458d8b792fa46dee7e2151eb9ae70cfa187dc9647dbd697c8",
+    "runs/036-data/stage2/round2.npz": "1ea2b7395d1dfb73860bdb695cfaa8ea6d3321c78d8f394fafad5462f2a886e9",
+    "experiments/044-deep-targets/deep-targets-1494152.npz": "ce02ffe0cb0e0504d6b11ac3274b44744dbd1c6352a3f37bcdeae5b82a8cbbd5",
+    "runs/055/siblings.npz": "d4fb57dc10e665bc79b8b141b0b66048e214086da1c34bfca5a8766b02c73191"
+  },
+  "value_rows": 1492687,
+  "sibling_groups": 29999,
+  "usable_roots": 694872,
+  "p6": {
+    "decisions": 30000,
+    "cascade_equals_commit_share": 0.9999666666666667,
+    "value_join_ok": 30000,
+    "searched_decisions": 30000,
+    "by_round": {
+      "0": 10000,
+      "1": 10000,
+      "2": 10000
+    },
+    "pilot_cut": null
+  },
+  "fit_log": [
+    {
+      "step": 250,
+      "value_loss": 1.430476188659668,
+      "ranking_kl": 0.1770092248916626,
+      "seconds": 8.6
+    },
+    {
+      "step": 500,
+      "value_loss": 1.4199674129486084,
+      "ranking_kl": 0.17869310081005096,
+      "seconds": 17.5
+    },
+    {
+      "step": 750,
+      "value_loss": 1.3903452157974243,
+      "ranking_kl": 0.15886682271957397,
+      "seconds": 26.0
+    },
+    {
+      "step": 1000,
+      "value_loss": 1.386115312576294,
+      "ranking_kl": 0.15163712203502655,
+      "seconds": 35.1
+    },
+    {
+      "step": 1250,
+      "value_loss": 1.3797208070755005,
+      "ranking_kl": 0.13799938559532166,
+      "seconds": 44.1
+    },
+    {
+      "step": 1500,
+      "value_loss": 1.3848557472229004,
+      "ranking_kl": 0.11221367865800858,
+      "seconds": 52.7
+    },
+    {
+      "step": 1750,
+      "value_loss": 1.3863070011138916,
+      "ranking_kl": 0.08858799189329147,
+      "seconds": 62.0
+    },
+    {
+      "step": 2000,
+      "value_loss": 1.3815785646438599,
+      "ranking_kl": 0.07962432503700256,
+      "seconds": 71.2
+    },
+    {
+      "step": 2250,
+      "value_loss": 1.3848767280578613,
+      "ranking_kl": 0.10841808468103409,
+      "seconds": 80.2
+    },
+    {
+      "step": 2500,
+      "value_loss": 1.3867979049682617,
+      "ranking_kl": 0.07570186257362366,
+      "seconds": 88.9
+    },
+    {
+      "step": 2750,
+      "value_loss": 1.380061149597168,
+      "ranking_kl": 0.07043997943401337,
+      "seconds": 97.6
+    },
+    {
+      "step": 2915,
+      "value_loss": 1.3864268064498901,
+      "ranking_kl": 0.07320910692214966,
+      "seconds": 103.6
+    }
+  ],
+  "weights": {
+    "nnue.pt": "c6d8eef13defdbe9999486d167aa8e381ebe4b1366e7a57852233fdd8d50e2c6",
+    "nnue.bin": "662c4491e756344607e636e84bda69f78aacc599a9bba4993e6bb12aceabae80"
+  }
+}

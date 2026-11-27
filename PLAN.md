@@ -179,9 +179,16 @@ that check passes. One experiment at a time.
 | 2 | 053 wait-and-see commit | Phase 1 | **closed unrun 2026-11-26 on its [free look](experiments/053-reaction-commit/freelook.md)**. F cleared both gain bars at both formats but projected 3.208x / 2.226x time (20 / 30 Hz). C fit the 1.35x cap but gained only +8.0k / +7.5k under deeper evaluation (bar +15k) | spent: 250 stored 20 Hz games and 200 replayed 30 Hz games |
 | 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
 | 4 | 055 new inputs + training | Phase 3 | **closed unrun 2026-11-27 on its [offline gate](experiments/055-v2-features-and-loss/notes.md)**. V2 + HL-Gauss + ranking KL gained +1.37 pts of agreement with `d3_18` (bar +2.0, p 0.007 against 10⁻⁶) and left the risk bias at 42.5 (control 41.2, bar halved) | spent: 30,000 sibling decisions (76 min CPU) and five offline fits |
-| **5 - NEXT** | **056a** / 056b faster or bigger networks | Phase 4 | CPU NNUE (056a); convolutional net once a GPU is free (056b) | offline benchmark |
+| 5 | 056a / 056b faster or bigger networks | Phase 4 | **056a closed on the offline gate**. V18 NNUE ran at 1.361 µs/board with −0.30 pp teacher agreement and 95.58% float32 move parity. | 056a probe skipped. 056b requires a free GPU. |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**056a closed, 2026-11-27.** The CPU NNUE cleared the 1.50 µs/board speed gate.
+Against 044's float32 control its V18 matched 4,883 of 6,000 teacher moves
+(control 4,901, paired −0.30 pp, 95% CI −1.37..+0.78). It kept 95.58% of its
+float32 choices against a 99% bar. Both sets of 28 legacy wiring replays
+matched input for input. The predeclared rule stopped the experiment before
+the paired probe. [056a notes](experiments/056a-avx512-nnue/notes.md)
 
 **055 closed unrun, 2026-11-27.** The Step 3.0 gate fixed at `e3a5a76` compared the
 roadmap's FeatureSet V2 (336 inputs) and Training V2 with 044's control on 044's 6,000

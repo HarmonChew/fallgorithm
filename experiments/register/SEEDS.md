@@ -75,3 +75,8 @@ only stored commits and closed before the probe. [054B report](../054-selective-
 055 used no seeds and played no games. It refitted V18 offline on 036 stage 2's
 stored rounds 0-2 and evaluated on rounds 3-5's stored boards, exactly as 043/044.
 [055 notes](../055-v2-features-and-loss/notes.md)
+
+056a reused 055's stored training rows and held-out votes. The native
+wiring check replayed the first 28 games of probe A with `v36` at 20 Hz
+and the first 28 of probe B with `d3v18` at 30 Hz. The offline gate closed
+056a before its paired probe. [056a notes](../056a-avx512-nnue/notes.md)
