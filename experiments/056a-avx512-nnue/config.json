@@ -1,0 +1,41 @@
+{
+  "experiment": "056a-avx512-nnue",
+  "protocol": "predeclared.md",
+  "candidate": "NNUE-V1 V18",
+  "comparator": "experiments/055-v2-features-and-loss/legacy_ctrl.bin",
+  "teacher": "d3_18",
+  "game": {
+    "tap_hz": 20,
+    "reaction_ms": 300,
+    "start_level": 18,
+    "line_cap": 430
+  },
+  "fit": {
+    "seed": 226,
+    "threads": 8,
+    "steps": 2915,
+    "batch": 4096,
+    "groups": 64,
+    "lr": 0.001,
+    "weight_decay": 0.01
+  },
+  "timing": {
+    "warmup": 16,
+    "passes": 128,
+    "trials": 9
+  },
+  "gate": {
+    "max_us_per_board": 1.5,
+    "max_value_difference_tetrises_exclusive": 0.002,
+    "min_float32_move_agreement": 0.99,
+    "min_additional_teacher_matches": 60,
+    "tied_agreement_min_projected_game_speedup": 2.0
+  },
+  "probe": {
+    "conditional": true,
+    "seeds": "035 probe A",
+    "games": 500,
+    "comparator": "v36",
+    "min_points_per_game_gain": 15000
+  }
+}

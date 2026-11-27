@@ -15,7 +15,7 @@ set(BLOCK_STACK_BUILD_PYTHON OFF)
 set(BLOCK_STACK_BUILD_TESTS OFF)
 add_subdirectory("${BLOCK_STACK_ROOT}" block-stack EXCLUDE_FROM_ALL)
 
-add_library(fallgorithm_native SHARED c_api.cpp net.cpp net_layer2.cpp)
+add_library(fallgorithm_native SHARED c_api.cpp net.cpp net_layer2.cpp net_nnue.cpp)
 target_link_libraries(fallgorithm_native PRIVATE blocks_core)
 set_target_properties(fallgorithm_native PROPERTIES CXX_VISIBILITY_PRESET hidden
                       VISIBILITY_INLINES_HIDDEN ON)

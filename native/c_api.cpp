@@ -2,6 +2,7 @@
 //
 // Bad arguments return -1 instead of reaching undefined behaviour, because the
 // tests call these with generated input.
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <exception>
@@ -16,6 +17,7 @@
 #include "rollout.hpp"
 #include "value.hpp"
 #include "net.hpp"
+#include "net_nnue.hpp"
 #include "netsearch.hpp"
 #include "hybrid.hpp"
 
@@ -29,7 +31,7 @@ using namespace fallgorithm;
 
 namespace {
 
-constexpr int abi_version = 29;
+constexpr int abi_version = 32;
 
 Columns load_columns(const std::uint32_t* columns) {
     Columns out{};
@@ -820,6 +822,58 @@ FN_API int fn_dump_game(int agent_kind, const Params* params, const char* rulese
     }
 }
 
+namespace {
+
+double legacy_board_value(const NetSearcher& searcher, const std::int32_t* row, int start_level) {
+    Columns columns{};
+    for (int column = 0; column < width; ++column) {
+        columns[column] = static_cast<std::uint32_t>(row[column]) << hidden_rows;
+    }
+    return searcher.value(columns, row[width], row[width + 2], row[width + 3], start_level);
+}
+
+bool valid_nnue_rows(const std::int32_t* rows, int count) {
+    if (!rows || count <= 0) {
+        return false;
+    }
+    for (int i = 0; i < count; ++i, rows += dump_stride) {
+        if (rows[width] < 0 || rows[width + 2] < 0 ||
+            rows[width + 3] < -1 || rows[width + 3] >= piece_types ||
+            std::any_of(rows, rows + width, [](int col) { return col < 0 || col >= (1 << height); })) {
+            return false;
+        }
+    }
+    return true;
+}
+
+Columns nnue_columns(const std::int32_t* row) {
+    Columns columns;
+    std::copy_n(row, width, columns.begin());
+    return columns;
+}
+
+template<class Evaluate>
+void time_board_values(const std::int32_t* rows, int count, int warmup, int passes,
+                       Evaluate value, double* ns_per_board, double* checksum) {
+    double sum = 0;
+    const auto run = [&](int repeats) {
+        for (int j = 0; j < repeats; ++j) {
+            for (int i = 0; i < count; ++i) {
+                sum += value(rows + static_cast<std::size_t>(i) * dump_stride);
+            }
+        }
+    };
+    run(warmup);
+    const auto start = std::chrono::steady_clock::now();
+    run(passes);
+    const auto end = std::chrono::steady_clock::now();
+    *ns_per_board = std::chrono::duration<double, std::nano>(end - start).count()
+        / (static_cast<double>(passes) * count);
+    *checksum = sum;
+}
+
+}  // namespace
+
 // Experiment 020: the value network's values, in points, of ``count`` boards (for the
 // tests), each as fn_dump_game's row layout's first 14 numbers (columns' visible rows,
 // lines, score, drought, last piece). ``net`` is experiment020.export's bytes. Returns 0,
@@ -837,17 +891,81 @@ FN_API int fn_net_values(const unsigned char* net, int net_size, const std::int3
     NetSearcher searcher(&network, line_cap);
     for (int index = 0; index < count; ++index) {
         const std::int32_t* row = rows + static_cast<std::size_t>(index) * dump_stride;
-        Columns columns{};
-        for (int column = 0; column < width; ++column) {
-            columns[column] = static_cast<std::uint32_t>(row[column]) << hidden_rows;
-        }
         if (row[width] < 0 || row[width + 3] < -1 || row[width + 3] >= piece_types) {
             return -1;
         }
-        out[index] = searcher.value(columns, row[width], row[width + 2], row[width + 3],
-                                    start_level);
+        out[index] = legacy_board_value(searcher, row, start_level);
     }
     return 0;
+}
+
+// 056a: visible columns in dump layout, level-18 Tetrises out. Feature mode
+// emits 691 binary values then 32 byte-quantized context values per board.
+FN_API int fn_nnue_has_vnni() { return nnue_has_vnni() ? 1 : 0; }
+
+FN_API int fn_nnue_values(const unsigned char* net, int net_size, const std::int32_t* rows,
+                         int count, int scalar, float* values, std::uint8_t* features) {
+    try {
+        NnueNetwork network;
+        if (!net || net_size < 0 || (!values && !features) || !valid_nnue_rows(rows, count) ||
+            !network.load(net, static_cast<std::size_t>(net_size))) {
+            return -1;
+        }
+        const auto evaluate = nnue_forward(scalar != 0);
+        for (int i = 0; i < count; ++i, rows += dump_stride) {
+            const auto columns = nnue_columns(rows);
+            const int lines = rows[width], drought = rows[width + 2], last = rows[width + 3];
+            if (values) {
+                values[i] = evaluate(network, columns, lines, drought, last);
+            }
+            if (features) {
+                const auto active = nnue_features(columns, network.ceiling, lines);
+                std::fill_n(features, nnue_sparse, 0);
+                for (int j = 0; j < active.size; ++j) {
+                    features[active.indices[j]] = 1;
+                }
+                const auto context = nnue_context_bytes(network.stage, lines, drought, last);
+                std::copy(context.begin(), context.end(), features + nnue_sparse);
+                features += nnue_sparse + nnue_context;
+            }
+        }
+        return 0;
+    } catch (const std::exception&) {
+        return -1;
+    }
+}
+
+FN_API int fn_nnue_bench(const unsigned char* net, int net_size, const std::int32_t* rows,
+                        int count, int use_nnue, int warmup, int passes,
+                        double* ns_per_board, double* checksum) {
+    try {
+        if (!net || net_size < 0 || !ns_per_board || !checksum || warmup < 0 || passes < 1 ||
+            !valid_nnue_rows(rows, count)) {
+            return -1;
+        }
+        if (use_nnue) {
+            NnueNetwork network;
+            if (!network.load(net, static_cast<std::size_t>(net_size))) {
+                return -1;
+            }
+            const auto evaluate = nnue_forward(false);
+            time_board_values(rows, count, warmup, passes, [&](const std::int32_t* row) {
+                return evaluate(network, nnue_columns(row), row[width], row[width + 2], row[width + 3]);
+            }, ns_per_board, checksum);
+        } else {
+            ValueNetwork network;
+            if (!network.load(net, static_cast<std::size_t>(net_size))) {
+                return -1;
+            }
+            const NetSearcher searcher(&network, nnue_cap);
+            time_board_values(rows, count, warmup, passes, [&](const std::int32_t* row) {
+                return legacy_board_value(searcher, row, 18);
+            }, ns_per_board, checksum);
+        }
+        return 0;
+    } catch (const std::exception&) {
+        return -1;
+    }
 }
 
 // Experiment 023: NetSearcher::backup of ``count`` boards in fn_dump_game's row layout
