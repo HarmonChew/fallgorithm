@@ -19,7 +19,9 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -32,6 +34,9 @@
 namespace fallgorithm {
 
 constexpr double net_tetris_points = 1200.0 * 19;  // experiment020.TETRIS_18
+constexpr int frontier_stride = width + 3;  // visible columns, lines, drought, last
+constexpr int frontier_v18_end = 230;
+using FrontierValues = int (*)(const std::int32_t*, int, double*);
 
 // The value network's value of a settled board, in points (0 once the lines reach the
 // cap): ``drought`` counts ``last``, the piece that left the board.
@@ -49,6 +54,21 @@ inline double net_value(const ValueNetwork& net, int line_cap, const Columns& co
 }
 
 class NetSearcher {
+    // A native-backed score and the shallow board value it is corrected against.
+    struct FrontierLeaf {
+        Columns columns;
+        int lines, drought, last;
+        double prior, score;
+    };
+    struct FrontierGroup {
+        std::size_t end;
+        double odds;
+    };
+    struct Frontier {
+        std::vector<FrontierLeaf> leaves;
+        std::vector<FrontierGroup> groups;
+    };
+
 public:
     NetSearcher(const ValueNetwork* net, int line_cap) : net_(net), line_cap_(line_cap) {}
     NetSearcher(const ValueNetwork* net, int line_cap, const Params& params, int prefilter)
@@ -102,6 +122,8 @@ public:
         mid_net_ = mid;
         mid_from_lines_ = from_lines;
     }
+
+    void set_frontier(FrontierValues evaluate) { frontier_values_ = evaluate; }
 
     bool search(const Position& position, Choice& choice) {
         use_late_ = late_net_ != nullptr && position.lines >= late_from_lines_;
@@ -177,7 +199,8 @@ public:
     // with nowhere to go adds 0. 0 once the lines reach the cap. Uses ply2_ (backup uses
     // ply_). ``k`` above 0 is used in place of ``deep2_k_`` (Experiment 035's backup3).
     double backup2(const Columns& columns, int lines, int drought, int last, int start_level,
-                   bool double_killscreen, int interval, int k = 0) {
+                   bool double_killscreen, int interval, int k = 0,
+                   Frontier* frontier = nullptr) {
         if (lines >= line_cap_) {
             return 0.0;
         }
@@ -211,9 +234,17 @@ public:
             double best = minus_infinity;
             for (std::size_t i = 0; i < kept; ++i) {
                 const Deep2Child& child = children_[i];
-                best = std::max(best, child.points +
-                                backup(child.columns, child.lines, after_drought, piece,
-                                       start_level, double_killscreen, interval));
+                const double score = child.points +
+                    backup(child.columns, child.lines, after_drought, piece,
+                           start_level, double_killscreen, interval);
+                if (frontier) {
+                    add_frontier(*frontier, child.columns, child.lines, after_drought, piece,
+                                 start_level, score);
+                }
+                best = std::max(best, score);
+            }
+            if (frontier) {
+                frontier->groups.push_back({frontier->leaves.size(), odds});
             }
             total += odds * best;
         }
@@ -364,6 +395,55 @@ public:
     }
 
 private:
+    bool use_frontier(const Position& position) const {
+        return frontier_values_ != nullptr && position.lines < frontier_v18_end;
+    }
+
+    void add_frontier(Frontier& frontier, const Columns& columns, int lines, int drought,
+                      int last, int start, double score) const {
+        const double prior = lines < frontier_v18_end ? value(columns, lines, drought, last, start)
+                                                      : 0.0;
+        frontier.leaves.push_back({columns, lines, drought, last, prior, score});
+    }
+
+    void correct_frontier(Frontier& frontier) const {
+        std::vector<std::int32_t> rows;
+        rows.reserve(frontier.leaves.size() * frontier_stride);
+        for (const auto& leaf : frontier.leaves) {
+            if (leaf.lines >= frontier_v18_end) {
+                continue;
+            }
+            for (auto column : leaf.columns) {
+                rows.push_back(static_cast<std::int32_t>(column >> hidden_rows));
+            }
+            rows.insert(rows.end(), {leaf.lines, leaf.drought, leaf.last});
+        }
+        if (rows.empty()) {
+            return;
+        }
+        std::vector<double> values(rows.size() / frontier_stride);
+        if (frontier_values_(rows.data(), static_cast<int>(values.size()), values.data()) != 0) {
+            throw std::runtime_error("frontier evaluation failed");
+        }
+        std::size_t i = 0;
+        for (auto& leaf : frontier.leaves) {
+            if (leaf.lines < frontier_v18_end) {
+                if (!std::isfinite(values[i])) {
+                    throw std::runtime_error("nonfinite frontier value");
+                }
+                leaf.score += values[i++] - leaf.prior;
+            }
+        }
+    }
+
+    static double frontier_max(const Frontier& frontier, std::size_t& leaf, std::size_t end) {
+        double best = minus_infinity;
+        for (; leaf < end; ++leaf) {
+            best = std::max(best, frontier.leaves[leaf].score);
+        }
+        return best;
+    }
+
     // The commit decision's best ``deep2_k_`` root placements (roots_: points + backup and
     // the order, in enumeration order) rescored by points + backup2; the first of equal
     // rescored values wins. Experiment 035 (set_deep3): the best ``deep3_roots_`` of those
@@ -379,16 +459,23 @@ private:
         double best_value = minus_infinity;
         const bool deep3 = deep3_roots_ > 0 && position.level >= deep3_level_ &&
                            position.level <= deep3_to_level_;
+        Frontier frontier;
+        Frontier* collect = use_frontier(position) && !deep3 ? &frontier : nullptr;
+        std::vector<std::pair<double, std::size_t>> frontier_roots;
         rescored_.clear();
         for (std::size_t r = 0; r < kept; ++r) {
             const Reach& placement = root_.placements[roots_[r].second];
             const Settled settled = settle(position.columns, position.piece,
                                            placement.orientation, placement.x, placement.y);
             const int lines = position.lines + settled.cleared;
-            const double value_of = clear_reward(settled.cleared, lines, start) +
+            const double points = clear_reward(settled.cleared, lines, start);
+            const double value_of = points +
                                     backup2(settled.columns, lines, position.drought,
                                             position.piece, start, position.double_killscreen,
-                                            position.interval);
+                                            position.interval, 0, collect);
+            if (collect) {
+                frontier_roots.emplace_back(points, frontier.groups.size());
+            }
             if (value_of > best_value) {
                 best_value = value_of;
                 best = roots_[r].second;
@@ -396,6 +483,25 @@ private:
             if (deep3) {
                 rescored_.emplace_back(value_of, roots_[r].second);
             }
+        }
+        if (collect) {
+            correct_frontier(frontier);
+            std::size_t leaf = 0, group = 0;
+            best = roots_[0].second;
+            best_value = minus_infinity;
+            for (std::size_t r = 0; r < kept; ++r) {
+                const auto [points, last_group] = frontier_roots[r];
+                double expected = 0.0;
+                for (; group < last_group; ++group) {
+                    const auto [end, odds] = frontier.groups[group];
+                    expected += odds * frontier_max(frontier, leaf, end);
+                }
+                if (points + expected > best_value) {
+                    best_value = points + expected;
+                    best = roots_[r].second;
+                }
+            }
+            return best;
         }
         if (rescored_.size() < 2) {
             return best;
@@ -497,6 +603,8 @@ private:
             return pairs_[a.first].total > pairs_[b.first].total;
         });
         const std::size_t kept = std::min(ranges.size(), static_cast<std::size_t>(adjust_k_));
+        Frontier frontier;
+        const bool collect = use_frontier(position);
         double best_value = minus_infinity;
         pick = pairs_[ranges[0].first].order;
         for (std::size_t r = 0; r < kept; ++r) {
@@ -505,15 +613,33 @@ private:
             double value_of = minus_infinity;
             for (std::size_t i = ranges[r].first; i < end; ++i) {
                 const Pair& pair = pairs_[i];
-                value_of = std::max(value_of,
-                                    pair.first + (pair.second +
-                                    backup(pair.columns, pair.lines, pair.drought,
-                                           position.next_piece, start, position.double_killscreen,
-                                           position.interval)));
+                const double score = pair.first + (pair.second +
+                    backup(pair.columns, pair.lines, pair.drought, position.next_piece,
+                           start, position.double_killscreen, position.interval));
+                if (collect) {
+                    add_frontier(frontier, pair.columns, pair.lines, pair.drought,
+                                 position.next_piece, start, score);
+                }
+                value_of = std::max(value_of, score);
+            }
+            if (collect) {
+                frontier.groups.push_back({frontier.leaves.size(), 1.0});
             }
             if (value_of > best_value) {
                 best_value = value_of;
                 pick = pairs_[ranges[r].first].order;
+            }
+        }
+        if (collect) {
+            correct_frontier(frontier);
+            std::size_t leaf = 0;
+            best_value = minus_infinity;
+            for (std::size_t r = 0; r < kept; ++r) {
+                const double score = frontier_max(frontier, leaf, frontier.groups[r].end);
+                if (score > best_value) {
+                    best_value = score;
+                    pick = pairs_[ranges[r].first].order;
+                }
             }
         }
         return true;
@@ -576,6 +702,7 @@ private:
 
     const ValueNetwork* net_;
     int line_cap_;
+    FrontierValues frontier_values_ = nullptr;
     const ValueNetwork* late_net_ = nullptr;  // Experiment 029
     int late_from_lines_ = 1 << 30;
     bool use_late_ = false;

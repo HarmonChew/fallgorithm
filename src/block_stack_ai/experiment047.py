@@ -145,9 +145,10 @@ def networks(setting: str) -> dict[str, dict[str, str]]:
             for role, path in network_paths(setting).items()}
 
 
-def _game(seed: int, setting: str) -> dict[str, Any]:
+def _game(seed: int, setting: str, *, frontier: native.FrontierValues | None = None) -> dict[str, Any]:
     """040's game (``experiment036._game``'s arguments) with ``setting``'s networks."""
     paths, search, (frozen, _) = network_paths(setting), search_of(setting), e33._frozen()
+    options = {} if frontier is None else {"frontier": frontier}
     played, _ = native.late_hybrid_game(
         e36._bytes(paths["early"]), frozen["game"], seed, late=e36._bytes(paths["late"]),
         late_from_lines=e36.LATE_FROM, mid=e36._bytes(paths["mid"]),
@@ -157,7 +158,7 @@ def _game(seed: int, setting: str) -> dict[str, Any]:
         line_cap=frozen["line_cap"], frame_cap=frozen["frame_cap"],
         limits=e36.e13._limits(frozen), params=native.params(frozen["params"]), explore=0.0,
         explore_from_lines=0, explore_to_lines=0, explore_seed=seed,
-        deep3=tuple(search["deep3"]))
+        deep3=tuple(search["deep3"]), **options)
     return played
 
 

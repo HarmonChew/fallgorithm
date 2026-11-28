@@ -16,6 +16,22 @@ Intervals are paired bootstraps over the same votes.
 | 044 float32 control | 4,901 | +5.45 | +4.48 to +6.42 |
 | 055 ranking arm | 4,983 | +4.08 | +3.28 to +4.93 |
 
+| Slice | Spatial matches | Gain vs 056a NNUE | Gain vs float32 control | Gain vs 055 ranking arm |
+|---|---:|---:|---:|---:|
+| Round 3 | 1,745 / 2,000 | +6.00 [4.45, 7.65] | +5.45 [3.85, 7.00] | +4.05 [2.70, 5.40] |
+| Round 4 | 1,778 / 2,000 | +5.70 [4.10, 7.30] | +5.80 [4.10, 7.55] | +4.35 [2.90, 5.85] |
+| Round 5 | 1,705 / 2,000 | +5.55 [3.95, 7.15] | +5.10 [3.30, 6.85] | +3.85 [2.35, 5.35] |
+| 0–129 lines | 3,057 / 3,516 | +5.72 [4.49, 6.91] | +6.00 [4.72, 7.25] | +4.29 [3.21, 5.38] |
+| 130–229 lines | 2,171 / 2,484 | +5.80 [4.39, 7.17] | +4.67 [3.14, 6.20] | +3.78 [2.50, 5.07] |
+
+Each gain is in percentage points with a paired 95% interval. Round 5 had
+the lowest absolute spatial agreement (85.25%), but the gain over each
+comparator remained positive. Agreement was similar across line bands
+(86.95% and 87.40%). Against the float32 control, the point estimate was
+larger at 0–129 lines and the two intervals overlap. The gate measures
+the teacher's local choices. The paired games measure downstream score,
+including the boards and survival handed to V29.
+
 The 5,830-step fit took **283.961 seconds** on the RTX 3090 on
 2026-11-28. Preparation, fit, voting and verification took about
 **5 minutes 12 seconds** after the watcher selected the card. The fit
@@ -23,9 +39,11 @@ record names clean fallgorithm producer `2815985` and the native vote
 path used ABI 32. The [retained result](result.json) includes the fit,
 input and output hashes and the full paired statistics.
 
-This qualifies the existing checkpoint for the shortlisted V18
-frontier timing pilot and the conditional 500-game probe against
-`v36`.
+The [frontier predeclaration](predeclared-frontier.md) fixes the online use
+of this checkpoint. At commit it corrects the backed-up scores of the
+first unknown piece's shortlisted afterstates. At adjust it corrects the
+shortlisted current/preview pairs. Both paths use the spatial value minus
+the native value at that afterstate, preserving the deeper native backup.
 
 ## Preparation
 
