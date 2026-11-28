@@ -80,3 +80,10 @@ stored rounds 0-2 and evaluated on rounds 3-5's stored boards, exactly as 043/04
 wiring check replayed the first 28 games of probe A with `v36` at 20 Hz
 and the first 28 of probe B with `d3v18` at 30 Hz. The offline gate closed
 056a before its paired probe. [056a notes](../056a-avx512-nnue/notes.md)
+
+056b's CPU wiring check re-ran the first 28 `v36` games from 036's 20 Hz
+probe A (029 training-list indices 14,200–14,699). Probe A has 500 unique
+native start states and zero overlap with the development, held-out and
+comparison sets. The queued timing pilot uses the first four probe seeds
+and the conditional paired run uses all 500 once each.
+[056b notes](../056b-spatial-convnet/notes.md)

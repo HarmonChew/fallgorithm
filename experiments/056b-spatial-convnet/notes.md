@@ -74,3 +74,34 @@ UUID of one idle GPU before `run`. The output directory defaults to
 The verifier recomputes the decision gate and paired statistics from
 the retained boards and checks the output hashes. An independent
 invocation after the run reproduced the service's verdict.
+
+## Frontier timing and probe A
+
+The new native build reproduced all 28 stored `v36` games input for
+input (1,077,238 frames), with matching replay counters and state hashes.
+The check ran in 183.7 seconds on fallgorithm `3e3cbcc` and Block Stack
+`4d46782`. A separate native-prior test fed the original float32 values
+through the batch interface and reproduced the full game. The 500 probe
+A seeds have distinct native start states and zero overlap with the 500
+development, 1,000 held-out and 2,000 comparison states.
+[Wiring evidence](frontier-wiring.json)
+
+<!-- 056b-frontier status -->
+**Timing queued, 2026-11-28.** Both GPUs were occupied by other projects
+after the wiring check. The local `fallgorithm-056b-frontier.service`
+waits for an idle card, runs the 24-game timing pilot, and starts the
+500 paired games only if the measured mean is at most 350 seconds per
+game. Probe score and timing are pending.
+<!-- /056b-frontier status -->
+
+Run stages with the retained checkpoint and a clean checkout. Set
+`CUDA_VISIBLE_DEVICES` to the idle card's UUID for `time` and `probe`.
+The run commands write to `runs/056b/`. Replay verification defaults to
+the retained experiment directory.
+
+```sh
+.venv/bin/python -m block_stack_ai.experiment056b_frontier wiring
+.venv/bin/python -m block_stack_ai.experiment056b_frontier time
+.venv/bin/python -m block_stack_ai.experiment056b_frontier probe
+.venv/bin/python -m block_stack_ai.experiment056b_frontier verify --out runs/056b
+```
