@@ -179,9 +179,16 @@ that check passes. One experiment at a time.
 | 2 | 053 wait-and-see commit | Phase 1 | **closed unrun 2026-11-26 on its [free look](experiments/053-reaction-commit/freelook.md)**. F cleared both gain bars at both formats but projected 3.208x / 2.226x time (20 / 30 Hz). C fit the 1.35x cap but gained only +8.0k / +7.5k under deeper evaluation (bar +15k) | spent: 250 stored 20 Hz games and 200 replayed 30 Hz games |
 | 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
 | 4 | 055 new inputs + training | Phase 3 | **closed unrun 2026-11-27 on its [offline gate](experiments/055-v2-features-and-loss/notes.md)**. V2 + HL-Gauss + ranking KL gained +1.37 pts of agreement with `d3_18` (bar +2.0, p 0.007 against 10⁻⁶) and left the risk bias at 42.5 (control 41.2, bar halved) | spent: 30,000 sibling decisions (76 min CPU) and five offline fits |
-| 5 | 056a / 056b faster or bigger networks | Phase 4 | **056a closed on the offline gate**. V18 NNUE ran at 1.361 µs/board with −0.30 pp teacher agreement and 95.58% float32 move parity. | 056a probe skipped. 056b requires a free GPU. |
+| 5 | 056a / 056b faster or bigger networks | Phase 4 | **056b passed the offline gate** with 5,228 / 6,000 matches against a 5,033 bar. 056a closed on its offline gate. | Predeclare and time the 056b V18 shortlist before the paired probe against `v36`. |
 | 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+
+**056b offline gate passed, 2026-11-28.** The spatial V18 matched 5,228 / 6,000
+teacher moves after a 284-second fit on the RTX 3090. It gained +5.75 pp over
+056a's NNUE (95% CI +4.83..+6.65) and +5.45 pp over the float32 control
+(+4.48..+6.42). The next step is the shortlisted GPU frontier timing pilot
+and conditional 500-game 20 Hz probe against `v36`. The probe requires
++15k/game at ≤350 s/game. [056b notes](experiments/056b-spatial-convnet/notes.md)
 
 **056a closed, 2026-11-27.** The CPU NNUE cleared the 1.50 µs/board speed gate.
 Against 044's float32 control its V18 matched 4,883 of 6,000 teacher moves
