@@ -1,0 +1,169 @@
+{
+  "identity": {
+    "protocol_sha256": "91d43de8f6c8cef44e7a71357b9da2723d73c005a9c99fc1cd1d05df41a4ec1b",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "d6807965156e6c956196e21d7735f57626a85dec",
+        "dirty": false,
+        "kind": "committed"
+      }
+    },
+    "library": {
+      "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+      "sha256": "05c794a224d17dccf746fab6881a0268d41f620d55b2cb8fc23dbf6bcc5a3711",
+      "abi_version": 32
+    },
+    "search": {
+      "commit_level": 18,
+      "adjust_k": 8,
+      "adjust_max_level": 28,
+      "deep2_level": 18,
+      "deep2_k": 4,
+      "deep3": [
+        29,
+        1000,
+        2,
+        2,
+        2
+      ]
+    },
+    "networks": {
+      "early": {
+        "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+        "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+      },
+      "mid": {
+        "path": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+        "sha256": "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166"
+      },
+      "late": {
+        "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+        "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+      }
+    },
+    "checkpoint_sha256": "12e64b2202aac577347a743467305eb0ba7f831b44cba01e46c6eb1a5b4d7f63",
+    "stored_v36_sha256": "a23096817be65b4ec76e08848e484c815591aab001cf461578b6f5b4f039c93b",
+    "seed_file_sha256": "cda4ebfc5e3f509b0b1dfe57d782467a754cd2221edbf48173f3edf57a903a06",
+    "exclusions": {
+      "development": {
+        "seeds": 500,
+        "overlap": 0
+      },
+      "heldout": {
+        "seeds": 1000,
+        "overlap": 0
+      },
+      "comparison": {
+        "seeds": 2000,
+        "overlap": 0
+      }
+    },
+    "jobs": 24
+  },
+  "runtime_last_session": {
+    "gpu_before": {
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "uuid": "GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1",
+      "driver_version": "595.99.02",
+      "pci.bus_id": "00000000:03:00.0",
+      "utilization.gpu": "0",
+      "memory.used": "31"
+    },
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+    "cpu_threads": 32,
+    "warmup_seconds": 0.39144106197636575,
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "precision": "FP16 forward, FP32 residual expectation",
+    "wall_seconds": 157.1645346310106
+  },
+  "gpu_uuid": "GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1",
+  "games_sha256": "bdf8afc47b227d8059aab43da2a2e03d2ec70f14a4100ba9c80d42d1e1146870",
+  "paired": {
+    "score": {
+      "mean": -1895993.0,
+      "ci95_low": -1918954.96,
+      "ci95_high": -1871652.72,
+      "resamples": 10000,
+      "rng_seed": 12
+    },
+    "lines": {
+      "mean": -317.014,
+      "ci95_low": -320.148,
+      "ci95_high": -313.66,
+      "resamples": 10000,
+      "rng_seed": 12
+    },
+    "wins": {
+      "higher": 0,
+      "lower": 500,
+      "equal": 0
+    },
+    "bands": {
+      "18": {
+        "mean": -620355.88,
+        "ci95_low": -629608.84,
+        "ci95_high": -610857.72,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "19-28": {
+        "mean": -621269.68,
+        "ci95_low": -628155.28,
+        "ci95_high": -613583.32,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "29-38": {
+        "mean": -649192.56,
+        "ci95_low": -663742.96,
+        "ci95_high": -634037.36,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "39+": {
+        "mean": -5174.88,
+        "ci95_low": -5874.92,
+        "ci95_high": -4530.56,
+        "resamples": 10000,
+        "rng_seed": 12
+      }
+    },
+    "games": 500,
+    "base_mean_same_seeds": 1934859.68,
+    "mix": {
+      "18": {
+        "tetris_share_of_lines": -0.20471616912638835,
+        "points_per_line": -1018.827279640781,
+        "base_tetris_share_of_lines": 0.8573654542399292,
+        "base_points_per_line": 5029.773452895617
+      },
+      "19-28": {
+        "tetris_share_of_lines": 0.06316515081548113,
+        "points_per_line": -289.27735726571245,
+        "base_tetris_share_of_lines": 0.8035015158511856,
+        "base_points_per_line": 6243.9440239323785
+      },
+      "29-38": {
+        "tetris_share_of_lines": null,
+        "points_per_line": null,
+        "base_tetris_share_of_lines": 0.5926590224841458,
+        "base_points_per_line": 6930.930753955545
+      },
+      "39+": {
+        "tetris_share_of_lines": null,
+        "points_per_line": null,
+        "base_tetris_share_of_lines": 0.02618657937806874,
+        "base_points_per_line": 2117.381342062193
+      }
+    }
+  },
+  "mean_seconds_per_game": 6.846557679380058,
+  "passed": false,
+  "level_synchronous_score_qualified": false
+}

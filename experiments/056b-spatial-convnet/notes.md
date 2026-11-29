@@ -87,11 +87,9 @@ development, 1,000 held-out and 2,000 comparison states.
 [Wiring evidence](frontier-wiring.json)
 
 <!-- 056b-frontier status -->
-**Timing queued, 2026-11-28.** Both GPUs were occupied by other projects
-after the wiring check. The local `fallgorithm-056b-frontier.service`
-waits for an idle card, runs the 24-game timing pilot, and starts the
-500 paired games only if the measured mean is at most 350 seconds per
-game. Probe score and timing are pending.
+**2026-11-29.** The 24-game pilot on the NVIDIA GeForce RTX 3090 Ti averaged **3.9 s/game**. The 500 replay-verified probe A pairs averaged **-1,895,993 points/game** (paired 95% interval -1,918,955 to -1,871,653) at **6.8 s/game**. The spatial mean was 38,867 against 1,934,860 for `v36`. The probe missed the gate. Level-synchronous search remains gated by the probe result.
+
+[Timing result](frontier-timing.json) · [Timing inputs](frontier-timing-games.json.gz) · [Production wiring](frontier-wiring-production.json) [Paired result](frontier-probe.json) · [Probe inputs](frontier-probe-games.json.gz)
 <!-- /056b-frontier status -->
 
 Run stages with the retained checkpoint and a clean checkout. Set

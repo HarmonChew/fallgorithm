@@ -84,6 +84,5 @@ and the first 28 of probe B with `d3v18` at 30 Hz. The offline gate closed
 056b's CPU wiring check re-ran the first 28 `v36` games from 036's 20 Hz
 probe A (029 training-list indices 14,200–14,699). Probe A has 500 unique
 native start states and zero overlap with the development, held-out and
-comparison sets. The queued timing pilot uses the first four probe seeds
-and the conditional paired run uses all 500 once each.
+comparison sets. The timing pilot used six repetitions of each of the first four seeds. The paired probe replay-verified all 500 seeds.
 [056b notes](../056b-spatial-convnet/notes.md)
