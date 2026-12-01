@@ -37,8 +37,8 @@ search margin. Freeze the two constants before any candidate games.
    `58315`), one game per seed, paired with the SHA-pinned `v36` archive.
    Use the first 24 distinct games as a timing and survival pilot and count
    them in the final 100. Stop if the pilot exceeds 350 seconds per game
-   or reaches 130 lines in more than one fewer game than `v36` did on the
-   same 24 seeds. Include GPU waits and replay validation in game time.
+   or its count of games reaching 130 lines trails the paired control by
+   two or more. Include GPU waits and replay validation in game time.
 3. Replay every candidate game and retain its frame inputs, score,
    line total, state hashes, and timing. Require a paired mean gain of
    at least 15,000 points/game, a paired 95% interval above zero (10,000

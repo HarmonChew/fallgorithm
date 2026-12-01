@@ -86,3 +86,8 @@ probe A (029 training-list indices 14,200–14,699). Probe A has 500 unique
 native start states and zero overlap with the development, held-out and
 comparison sets. The timing pilot used six repetitions of each of the first four seeds. The paired probe replay-verified all 500 seeds.
 [056b notes](../056b-spatial-convnet/notes.md)
+
+057's replay audit reused the first four probe A seeds (`41904`, `57415`,
+`42011`, `24811`) and their retained 20 Hz inputs. It used no fresh states.
+The prospective paired screen reserves probe A positions 5–104 in stored
+order for screening only. [057 audit](../057-v18-calibration/notes.md)

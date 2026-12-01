@@ -180,7 +180,7 @@ that check passes. One experiment at a time.
 | 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
 | 4 | 055 new inputs + training | Phase 3 | **closed unrun 2026-11-27 on its [offline gate](experiments/055-v2-features-and-loss/notes.md)**. V2 + HL-Gauss + ranking KL gained +1.37 pts of agreement with `d3_18` (bar +2.0, p 0.007 against 10⁻⁶) and left the risk bias at 42.5 (control 41.2, bar halved) | spent: 30,000 sibling decisions (76 min CPU) and five offline fits |
 | 5 | 056a / 056b faster or bigger networks | Phase 4 | **056b probe missed the gate.** 056a closed on its offline gate. | -1,895,993 points/game at 6.8 s/game. |
-| 6 | 057 retrain everything | Phase 5 | clean multi-band retraining, record attempts at both formats | per-sweep guards |
+| 6 | 057 guarded V18 frontier | Phase 5 first check | **replay audit complete.** One V18-only screen at 20 Hz before multi-band retraining | 100 paired games, score and survival gates |
 | 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
 
 **056b offline gate passed, 2026-11-28.** The spatial V18 matched 5,228 / 6,000
@@ -193,6 +193,13 @@ games reproduced their stored inputs. [056b notes](experiments/056b-spatial-conv
 <!-- 056b-frontier status -->
 **056b probe missed the gate, 2026-11-29.** -1,895,993 points/game vs `v36` (paired 95% -1,918,955 to -1,871,653), 6.8 s/game on 500 replay-verified pairs. [056b notes](experiments/056b-spatial-convnet/notes.md)
 <!-- /056b-frontier status -->
+
+**057 replay audit, 2026-12-01.** The CPU worker reproduced all 256 archived
+GPU input frames per seed on four probe A openings. The original frontier
+correction changed every opening commit. Close to top-out it raised a
+zero native backup to 1,229,621 points on a board where no next piece had a
+legal move. The [guarded V18 screen](experiments/057-v18-calibration/predeclared.md)
+precedes multi-band retraining. [057 audit](experiments/057-v18-calibration/notes.md)
 
 **056a closed, 2026-11-27.** The CPU NNUE cleared the 1.50 µs/board speed gate.
 Against 044's float32 control its V18 matched 4,883 of 6,000 teacher moves
