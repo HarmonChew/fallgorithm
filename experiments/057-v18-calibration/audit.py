@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+from collections import deque
 from contextlib import contextmanager, nullcontext
 import gzip
 import json
@@ -133,6 +134,42 @@ def opening(seed, frozen, rows, points, prior, net):
             "corrected_pick": int(corrected.argmax()), "native_backup_points": backup.tolist()}
 
 
+def near_topout(episode, frozen, net, evaluate, legacy):
+    """Score the four boards preceding the last four piece spawns of the actual run."""
+    samples = deque(maxlen=4)
+    last, drought, piece_count = -1, 0, -1
+    with engine.create_game(**frozen["game"], seed=episode["seed"]) as game:
+        for action in base64.b64decode(episode["inputs"]):
+            state = game.state
+            if state.phase == "active" and state.piece_count != piece_count:
+                piece_count = state.piece_count
+                columns = [sum(bool(row[x]) << y for y, row in enumerate(state.board))
+                           for x in range(native.WIDTH)]
+                samples.append((state.frame, state.score, state.current_piece,
+                                columns + [state.lines, drought, last]))
+                last = state.piece_id
+                drought = 0 if state.current_piece == "I" else drought + 1
+            game.step(action)
+    compact = np.array([row for _, _, _, row in samples], dtype=np.int32)
+    if compact.shape != (4, frontier.STRIDE) or (compact[:, -1] < 0).any():
+        raise ValueError("Expected four spawn boards with a previous piece")
+    native_points = legacy(compact)
+    spatial_points = evaluate(compact)
+    backup, children = native.backup_values(net, dump_rows(compact), line_cap=430, start_level=18,
+                                            double_killscreen=True, tap_interval=3, children=True)
+    children = np.frombuffer(children, dtype=np.int32).reshape(4, len(PIECES), native.DUMP_STRIDE)
+    result = []
+    for i, (frame, score, piece, row) in enumerate(samples):
+        impossible = [p for p, child in zip(PIECES, children[i]) if child[native.WIDTH] < 0]
+        stopped_odds = sum(native.nes_odds(PIECES[row[-1]], p) for p in impossible)
+        result.append({"frame": frame, "score": score, "current_piece": piece, "board": row,
+                       "native_points": native_points[i], "spatial_points": spatial_points[i],
+                       "native_backup_points": backup[i], "no_move_probability": stopped_odds,
+                       "corrected_backup_points": backup[i] + spatial_points[i] - native_points[i],
+                       "remaining_points_in_replay": episode["result"]["score"] - score})
+    return result
+
+
 def audit(device):
     if frontier.sha(frontier.CHECKPOINT) != frontier.WEIGHTS_SHA:
         raise ValueError("Spatial checkpoint SHA-256 differs")
@@ -153,7 +190,7 @@ def audit(device):
     cpu = torch.device("cpu")
     games = []
 
-    def legacy(compact, index):
+    def legacy(compact, _index=None):
         return np.array(native.net_values(net, dump_rows(compact), line_cap=430, start_level=18))
 
     with worker(device) as evaluate:
@@ -187,6 +224,7 @@ def audit(device):
                           "max_worker_offline_discrepancy_points": float(np.max(np.abs(
                               worker_values - offline_values * offline.e55.UNIT))),
                           "opening": opening(seed, frozen, compact, worker_values, prior, net),
+                          "near_topout": near_topout(gpu[seed], frozen, net, evaluate, legacy),
                           "compact_opening_boards": compact.tolist(),
                           "native_prior_points": prior.tolist(),
                           "worker_points": worker_values.tolist(),

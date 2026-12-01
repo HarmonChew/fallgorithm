@@ -20,5 +20,10 @@ games and uses no development, held-out or comparison states.
    of suppressing only that correction on the first differing input.
    Retain the rows, values, input prefixes, and their provenance.
 
+Also score the boards at the last four piece spawns of each retained GPU
+game. Measure native backup, no-move probability on the next draw, and
+the effect of the same additive correction on the board. This looks at
+the value scale close to a known top-out.
+
 Use the audit to predeclare a single-band paired check of the next V18
 candidate. Full multi-band retraining requires gameplay evidence first.
