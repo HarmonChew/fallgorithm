@@ -114,13 +114,14 @@ def native_openings(audit: dict, stored: dict) -> list[dict]:
                 return play(*args, **(kwargs | {"frontier_guard": GUARD}))
 
             with module.patch.object(native, "late_hybrid_game", side_effect=guarded_play):
-                inputs = base64.b64decode(module.prefix(seed, lambda c, _i: evaluate(c), record))
+                inputs = module.prefix(seed, lambda c, _i: evaluate(c), record)  # raw masks
             v36 = base64.b64decode(stored[seed]["inputs"])[:module.FRAMES]
             first_points = record[0][1]
             found.append({
                 "seed": seed, "frames": len(inputs),
                 "first_difference_from_v36": module.first_difference(inputs, v36[:len(inputs)]),
-                "opening_matches_v36": inputs[:OPENING_FRAMES] == v36[:OPENING_FRAMES],
+                "opening_matches_v36": (len(inputs) >= OPENING_FRAMES and
+                                        inputs[:OPENING_FRAMES] == v36[:OPENING_FRAMES]),
                 "first_batch_boards": len(first_points),
                 "first_batch_points_match_audit":
                     np.array_equal(first_points, np.array(game["worker_points"])),
