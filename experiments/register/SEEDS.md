@@ -91,3 +91,6 @@ comparison sets. The timing pilot used six repetitions of each of the first four
 `42011`, `24811`) and their retained 20 Hz inputs. It used no fresh states.
 The prospective paired screen reserves probe A positions 5–104 in stored
 order for screening only. [057 audit](../057-v18-calibration/notes.md)
+On 2026-12-10 the guarded screen used positions 5–28, seeds `4658`
+through `38073`, as its 24-game pilot. It then stopped on its survival
+rule. Positions 29–104 remain unplayed for 057.
