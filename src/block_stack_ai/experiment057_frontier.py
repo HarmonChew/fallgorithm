@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import base64
 import gzip
-import importlib.util
+import importlib
 import json
 import multiprocessing as mp
 from pathlib import Path
@@ -95,11 +95,10 @@ def formula_check(audit: dict) -> dict:
 
 
 def load_audit_module():
-    spec = importlib.util.spec_from_file_location("experiment057_audit", OUT / "audit.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+    """The retained audit script, importable by name so its spawned worker can unpickle."""
+    if str(OUT) not in sys.path:
+        sys.path.insert(0, str(OUT))
+    return importlib.import_module("audit")
 
 
 def native_openings(audit: dict, stored: dict) -> list[dict]:
