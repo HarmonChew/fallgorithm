@@ -304,6 +304,10 @@ def load() -> Any:
     if hasattr(lib, "fn_frontier_game"):
         lib.fn_frontier_game.argtypes = lib.fn_deep3_game.argtypes + [FrontierValues]
         lib.fn_frontier_game.restype = C.c_int
+    if hasattr(lib, "fn_guarded_frontier_game"):
+        lib.fn_guarded_frontier_game.argtypes = (lib.fn_deep3_game.argtypes +
+                                                 [FrontierValues, C.c_double, C.c_double])
+        lib.fn_guarded_frontier_game.restype = C.c_int
     if hasattr(lib, "fn_lead_game"):  # Experiment 038; checked where it is called
         lib.fn_lead_game.argtypes = lib.fn_deep3_game.argtypes + [C.c_int, C.c_int, C.c_double]
         lib.fn_lead_game.restype = C.c_int
@@ -855,6 +859,7 @@ def late_hybrid_game(net: bytes, game: dict[str, Any], seed: int, *, late: bytes
                      deep3: tuple[int, int, int, int, int] | None = None,
                      lead: tuple[int, int, float] | None = None,
                      frontier: FrontierValues | None = None,
+                     frontier_guard: tuple[float, float] | None = None,
                      ) -> tuple[dict[str, Any], bytes | None]:
     """Experiment 029: :func:`deep_hybrid_game`'s game with an optional second network
     ``late`` for every decision at ``late_from_lines`` lines or more, a random placement
@@ -866,7 +871,9 @@ def late_hybrid_game(net: bytes, game: dict[str, Any], seed: int, *, late: bytes
     of NetSearcher::set_deep3 (fn_deep3_game); None is the game without it. Experiment
     038: ``lead`` is NetSearcher::set_lead_bonus's (from_lines, to_lines, beta)
     (fn_lead_game); None is the game without it. Experiment 056b: ``frontier`` optionally
-    evaluates packed V18 boards in one batch, returning their values in points."""
+    evaluates packed V18 boards in one batch, returning their values in points. Experiment
+    057: ``frontier_guard`` (limit, weight) adds weight x (value - shallow value) only where
+    the native backup is positive and the difference is at most limit points."""
     inputs = (C.c_uint8 * max(1, frame_cap))()
     out = (C.c_int64 * 11)()
     rows = (C.c_int32 * DUMP_CAPACITY)() if dump else None
@@ -880,14 +887,25 @@ def late_hybrid_game(net: bytes, game: dict[str, Any], seed: int, *, late: bytes
         limits.reaction_frames, explore, explore_from_lines, explore_to_lines, explore_seed,
         inputs,
         max(1, frame_cap), out, rows, DUMP_CAPACITY if dump else 0, C.byref(count)]
+    if frontier_guard is not None and frontier is None:
+        raise ValueError("A frontier guard needs a frontier evaluator")
     if frontier is not None:
         if lead is not None or deep3 is None:
             raise ValueError("The V18 frontier requires deep3 settings and no lead bonus")
         lib = load()
         if not hasattr(lib, "fn_frontier_game"):
             raise NativeError("the native library has no fn_frontier_game: rebuild it")
-        name = "frontier"
-        status = lib.fn_frontier_game(*arguments, (C.c_int * 5)(*deep3), frontier)
+        if frontier_guard is None:
+            name = "frontier"
+            status = lib.fn_frontier_game(*arguments, (C.c_int * 5)(*deep3), frontier)
+        else:
+            if not hasattr(lib, "fn_guarded_frontier_game"):
+                raise NativeError("the native library has no fn_guarded_frontier_game: "
+                                  "rebuild it")
+            name = "guarded_frontier"
+            status = lib.fn_guarded_frontier_game(*arguments, (C.c_int * 5)(*deep3), frontier,
+                                                  float(frontier_guard[0]),
+                                                  float(frontier_guard[1]))
     elif lead is not None:
         lib = load()
         if not hasattr(lib, "fn_lead_game"):

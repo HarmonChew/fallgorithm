@@ -1209,7 +1209,8 @@ int late_hybrid_game(const unsigned char* net, int net_size,
                                std::int32_t* rows, int row_capacity, int* row_count,
                                const int* deep3, int lead_from_lines = 0,
                                int lead_to_lines = 0, double lead_beta = 0.0,
-                               FrontierValues frontier = nullptr) {
+                               FrontierValues frontier = nullptr,
+                               const double* frontier_guard = nullptr) {
     if (lead_from_lines < 0 || lead_to_lines < lead_from_lines || !std::isfinite(lead_beta)) {
         return -1;
     }
@@ -1244,6 +1245,9 @@ int late_hybrid_game(const unsigned char* net, int net_size,
         deep.set_deep3(deep3[0], deep3[1], deep3[2], deep3[3], deep3[4]);
         deep.set_lead_bonus(lead_from_lines, lead_to_lines, lead_beta);
         deep.set_frontier(frontier);
+        if (frontier_guard) {
+            deep.set_frontier_guard(frontier_guard[0], frontier_guard[1]);
+        }
         if (late) {
             deep.set_late_net(&late_network, late_from_lines);
         }
@@ -1340,6 +1344,38 @@ FN_API int fn_frontier_game(const unsigned char* net, int net_size,
                             explore_from_lines, explore_to_lines, explore_seed, inputs,
                             capacity, out, rows, row_capacity, row_count, deep3, 0, 0, 0.0,
                             frontier);
+}
+
+// Experiment 057: fn_frontier_game with NetSearcher::set_frontier_guard(``limit``,
+// ``weight``): the correction is ``weight`` times the difference, only where the native
+// backup is positive and the difference is at most ``limit`` points.
+FN_API int fn_guarded_frontier_game(const unsigned char* net, int net_size,
+                                    const unsigned char* late, int late_size,
+                                    int late_from_lines, const unsigned char* mid, int mid_size,
+                                    int mid_from_lines, const Params* params, int commit_level,
+                                    int adjust_k, int adjust_max_level, int deep2_level,
+                                    int deep2_k, int switch_level, const char* ruleset,
+                                    const char* mode, int start_level, int height, int seed,
+                                    int line_cap, int frame_cap, int interval, int reaction,
+                                    double explore, int explore_from_lines,
+                                    int explore_to_lines, std::uint64_t explore_seed,
+                                    std::uint8_t* inputs, int capacity, std::int64_t* out,
+                                    std::int32_t* rows, int row_capacity, int* row_count,
+                                    const int* deep3, FrontierValues frontier, double limit,
+                                    double weight) {
+    if (!deep3 || !frontier || start_level != 18 || interval != 3 || reaction != 18 ||
+        line_cap != 430 || !std::isfinite(limit) || limit < 0.0 || !std::isfinite(weight) ||
+        weight < 0.0) {
+        return -1;
+    }
+    const double guard[2] = {limit, weight};
+    return late_hybrid_game(net, net_size, late, late_size, late_from_lines, mid, mid_size,
+                            mid_from_lines, params, commit_level, adjust_k, adjust_max_level,
+                            deep2_level, deep2_k, switch_level, ruleset, mode, start_level,
+                            height, seed, line_cap, frame_cap, interval, reaction, explore,
+                            explore_from_lines, explore_to_lines, explore_seed, inputs,
+                            capacity, out, rows, row_capacity, row_count, deep3, 0, 0, 0.0,
+                            frontier, guard);
 }
 
 // Experiment 038: fn_deep3_game's game with NetSearcher::set_lead_bonus(``lead_from_lines``,

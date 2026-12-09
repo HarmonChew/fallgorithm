@@ -66,11 +66,13 @@ def run_identity(exclusions: dict) -> dict:
             "exclusions": exclusions, "jobs": JOBS}
 
 
-def play_checked(seed: int, frontier=None) -> dict:
+def play_checked(seed: int, frontier=None, guard=None, agent=AGENT) -> dict:
+    """One replay-checked game; Experiment 057 passes its frontier ``guard`` and agent name."""
     tick = time.perf_counter()
     episode = e33.checked_game(e33._frozen()[0], seed,
-                               lambda: e47._game(seed, e47.BASE, frontier=frontier),
-                               agent="v36" if frontier is None else AGENT)
+                               lambda: e47._game(seed, e47.BASE, frontier=frontier,
+                                                 frontier_guard=guard),
+                               agent="v36" if frontier is None else agent)
     episode["wall_seconds"] = time.perf_counter() - tick
     return episode
 
@@ -163,7 +165,7 @@ def init_game_worker(rows, values, channels, next_slot) -> None:
     _worker_gpu = (packed[slot], scores[slot], channels[slot])
 
 
-def gpu_game(seed: int) -> dict:
+def gpu_game(seed: int, guard=None, agent=AGENT) -> dict:
     boards, scores, channel = _worker_gpu
     calls = total_boards = 0
     wait_seconds = 0.0
@@ -191,7 +193,7 @@ def gpu_game(seed: int) -> dict:
             return -1
 
     try:
-        episode = play_checked(seed, value_batch)
+        episode = play_checked(seed, value_batch, guard, agent)
     except native.NativeError:
         if error is not None:
             raise error
@@ -202,7 +204,8 @@ def gpu_game(seed: int) -> dict:
                       "frontier_wait_seconds": wait_seconds}
 
 
-def gpu_games(seeds: list[int], device: torch.device, on_game) -> dict:
+def gpu_games(seeds: list[int], device: torch.device, on_game, guard=None,
+              agent=AGENT) -> dict:
     """Stream verified games with at most one outstanding game per CPU process."""
     start = time.perf_counter()
     gpu = gpu_info(device)
@@ -225,7 +228,7 @@ def gpu_games(seeds: list[int], device: torch.device, on_game) -> dict:
         with ProcessPoolExecutor(max_workers=JOBS, mp_context=ctx, initializer=init_game_worker,
                                  initargs=(boards, values, clients, ctx.Value("i", 0))) as pool:
             todo = iter(seeds[JOBS:])
-            pending = {pool.submit(gpu_game, seed) for seed in seeds[:JOBS]}
+            pending = {pool.submit(gpu_game, seed, guard, agent) for seed in seeds[:JOBS]}
             while pending:
                 if not worker.is_alive():
                     raise RuntimeError("GPU worker exited while playing")
@@ -234,7 +237,7 @@ def gpu_games(seeds: list[int], device: torch.device, on_game) -> dict:
                     on_game(task.result())
                     seed = next(todo, None)
                     if seed is not None:
-                        pending.add(pool.submit(gpu_game, seed))
+                        pending.add(pool.submit(gpu_game, seed, guard, agent))
     finally:
         stop.set()
         worker.join(timeout=5)

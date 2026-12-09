@@ -145,10 +145,13 @@ def networks(setting: str) -> dict[str, dict[str, str]]:
             for role, path in network_paths(setting).items()}
 
 
-def _game(seed: int, setting: str, *, frontier: native.FrontierValues | None = None) -> dict[str, Any]:
+def _game(seed: int, setting: str, *, frontier: native.FrontierValues | None = None,
+          frontier_guard: tuple[float, float] | None = None) -> dict[str, Any]:
     """040's game (``experiment036._game``'s arguments) with ``setting``'s networks."""
     paths, search, (frozen, _) = network_paths(setting), search_of(setting), e33._frozen()
     options = {} if frontier is None else {"frontier": frontier}
+    if frontier_guard is not None:
+        options["frontier_guard"] = frontier_guard
     played, _ = native.late_hybrid_game(
         e36._bytes(paths["early"]), frozen["game"], seed, late=e36._bytes(paths["late"]),
         late_from_lines=e36.LATE_FROM, mid=e36._bytes(paths["mid"]),

@@ -59,6 +59,7 @@ class NetSearcher {
         Columns columns;
         int lines, drought, last;
         double prior, score;
+        double backup;  // the native one-unknown-piece backup, without the clear reward
     };
     struct FrontierGroup {
         std::size_t end;
@@ -124,6 +125,14 @@ public:
     }
 
     void set_frontier(FrontierValues evaluate) { frontier_values_ = evaluate; }
+    // Experiment 057: apply ``weight`` * (frontier value - shallow value) only where the
+    // leaf's backup is positive and the difference is at most ``limit`` points; elsewhere
+    // keep the native backed-up score. Off (056b's full correction) until set.
+    void set_frontier_guard(double limit, double weight) {
+        frontier_guarded_ = true;
+        frontier_limit_ = limit;
+        frontier_weight_ = weight;
+    }
 
     bool search(const Position& position, Choice& choice) {
         use_late_ = late_net_ != nullptr && position.lines >= late_from_lines_;
@@ -234,12 +243,13 @@ public:
             double best = minus_infinity;
             for (std::size_t i = 0; i < kept; ++i) {
                 const Deep2Child& child = children_[i];
-                const double score = child.points +
+                const double native_backup =
                     backup(child.columns, child.lines, after_drought, piece,
                            start_level, double_killscreen, interval);
+                const double score = child.points + native_backup;
                 if (frontier) {
                     add_frontier(*frontier, child.columns, child.lines, after_drought, piece,
-                                 start_level, score);
+                                 start_level, score, native_backup);
                 }
                 best = std::max(best, score);
             }
@@ -400,10 +410,10 @@ private:
     }
 
     void add_frontier(Frontier& frontier, const Columns& columns, int lines, int drought,
-                      int last, int start, double score) const {
+                      int last, int start, double score, double backup) const {
         const double prior = lines < frontier_v18_end ? value(columns, lines, drought, last, start)
                                                       : 0.0;
-        frontier.leaves.push_back({columns, lines, drought, last, prior, score});
+        frontier.leaves.push_back({columns, lines, drought, last, prior, score, backup});
     }
 
     void correct_frontier(Frontier& frontier) const {
@@ -431,7 +441,12 @@ private:
                 if (!std::isfinite(values[i])) {
                     throw std::runtime_error("nonfinite frontier value");
                 }
-                leaf.score += values[i++] - leaf.prior;
+                const double difference = values[i++] - leaf.prior;
+                if (!frontier_guarded_) {
+                    leaf.score += difference;
+                } else if (leaf.backup > 0.0 && std::abs(difference) <= frontier_limit_) {
+                    leaf.score += frontier_weight_ * difference;
+                }
             }
         }
     }
@@ -613,12 +628,13 @@ private:
             double value_of = minus_infinity;
             for (std::size_t i = ranges[r].first; i < end; ++i) {
                 const Pair& pair = pairs_[i];
-                const double score = pair.first + (pair.second +
+                const double native_backup =
                     backup(pair.columns, pair.lines, pair.drought, position.next_piece,
-                           start, position.double_killscreen, position.interval));
+                           start, position.double_killscreen, position.interval);
+                const double score = pair.first + (pair.second + native_backup);
                 if (collect) {
                     add_frontier(frontier, pair.columns, pair.lines, pair.drought,
-                                 position.next_piece, start, score);
+                                 position.next_piece, start, score, native_backup);
                 }
                 value_of = std::max(value_of, score);
             }
@@ -703,6 +719,8 @@ private:
     const ValueNetwork* net_;
     int line_cap_;
     FrontierValues frontier_values_ = nullptr;
+    bool frontier_guarded_ = false;
+    double frontier_limit_ = 0.0, frontier_weight_ = 1.0;
     const ValueNetwork* late_net_ = nullptr;  // Experiment 029
     int late_from_lines_ = 1 << 30;
     bool use_late_ = false;
