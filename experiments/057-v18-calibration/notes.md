@@ -5,6 +5,13 @@ reached 130 lines against 24 of 24 for `v36` (stop rule: trail by two).
 Two early collapses drove a −59,753 points/game paired difference; the
 other 22 pairs gained +93,498 (diagnostic, post hoc).
 
+**The [collapse trace](#collapse-trace) found no guard failure.** Both
+games turned on one guard change at a native near-tie (`v36`'s margin
+≤ 390 and ≤ 821 points), with every admitted backup above 1.15M points.
+The change moved the next spawns, so the piece sequence diverged. `v36`'s
+own rule played every remaining move and lost. The guard never admitted a
+leaf with a backup below 100,000 points in either game.
+
 **The replay audit reproduced 056b’s opening and identified a value-scale
 failure.** On a board where none of the seven possible next pieces had a
 legal move, the original correction raised the zero native backup to
@@ -119,14 +126,113 @@ Tests: 11 passed across 057, 056b frontier, spatial net and NNUE,
 including two native integration games. The guarded path with every
 value filtered replayed `v36` exactly.
 
+## Collapse trace
+
+**The guard did not admit a near-dead board in either collapse.** In
+both games it never admitted a leaf whose native backup `B` was below
+100,000 points. In the last six decisions before each top-out it admitted
+none. Each game was lost after one change at a native near-tie on a healthy
+board. That change shifted the next spawns by a few frames, so the piece
+sequence diverged within two pieces. `v36`'s own rule played every later
+move and lost.
+
+| | Seed 19431 | Seed 42641 |
+|---|---:|---:|
+| Frontier batches (decisions) | 277 | 544 |
+| Decisions the guard changed | 7, all adjusts | 9 (3 commits, 6 adjusts) |
+| First changed batch | 1 (piece 0) | 33 (piece 16) |
+| Last branch to reach 130 lines: guarded through batch, result | 236: 335 lines, 2,039,320 | 241: 317 lines, 1,804,200 |
+| Decisive batch | 237: adjust, piece 118 | 242: adjust, piece 121 |
+| Lines and stack height there | 39, 12 | 38, 14 |
+| Leaves admitted there; lowest admitted `B` | 64 of 64; 1,185,950 | 61 of 64; 1,153,576 |
+| Smallest share of the admitted correction that changes the pick | 0.104 | 0.148 |
+| Bound on `v36`'s own margin there | ≤ 390 points | ≤ 821 points |
+| Guard changes after the decisive batch | none | one commit, same outcome |
+| Pieces from the decisive batch to top-out | 31 | 176 |
+
+Batch numbers are zero-indexed and count both commit and adjust frontiers.
+"Branch after `k`" uses the guarded game through batch `k` and native
+shallow values from batch `k + 1`, which is `v36`'s rule. Each branch is one
+deterministic game. On 19431, every branch through batch 236 reached
+333–340 lines, and every branch from 237 ended exactly like the guarded
+game. On 42641, every branch through 241 reached 317–335 lines, and every
+branch from 242 ended exactly like the guarded game. The margin bound is
+the share that changes the pick times the spread of admitted corrections
+in that batch. Native root values there were about 1.2M points.
+
+**The small-`B` hypothesis is refuted for these games.** At both decisive
+decisions, suppressing corrections on admitted leaves at or below the
+10th, 25th, 50th or 75th percentile of `B` did not restore `v36`'s pick.
+Only suppressing all of them did. The first changed batch behaved the same
+way on 19431. On 42641 it reverted once the lowest quarter was suppressed,
+but that change did not decide the game.
+
+**Diverging piece sequences followed, then `v36` lost** (post hoc, from
+[collapse-sequences.json](collapse-sequences.json)). Inputs first differed
+18 frames after each decisive spawn, and the next piece types differed two
+pieces later (pieces 120 and 123).
+
+- **19431:** the guarded game drew no I piece for 17 pieces while its
+  stack rose from 12 to 17 rows; the native branch drew one four pieces in.
+- **42641:** the guarded game recovered to an 8-row stack at 47 lines, then
+  topped out 176 pieces later at 105 lines.
+
+This does not show the guard is harmless. Each changed decision re-rolls
+the rest of the game. These two games show where the rolls went, not
+whether the guard's choices leave boards more fragile on average. Only more
+games can measure that.
+`v36` ended below 130 lines in 3 of its 500 stored probe A games. At that
+rate, two or more such games among 24 happen about 1% of the time. The trace
+retains the GPU points of every batch, so its CPU stages reproduce without a
+GPU.
+
+### How the trace ran
+
+The [trace plan](trace-plan.md) was committed at `8e75f21` before any
+trace code. The [trace](collapse_trace.py) ran clean at `066dbda` with
+Block Stack `4d46782`, native library `90d2e688` (ABI 32) and 28 CPU
+workers, in 18 minutes.
+
+- On the idle `GPU-952f24f9`, the unmodified production worker reproduced
+  both pilot games input for input. Their batch and board counts matched
+  the archive: 277 / 24,136 and 544 / 46,029.
+- Seed 19431, with native shallow values on every leaf, reproduced the
+  stored `v36` game exactly (1,964,360 at 339 lines).
+- Keeping the recorded points only on leaves the trace scored as admitted
+  replayed both guarded games exactly. Its `B` and `d` therefore match the
+  native guard wherever they matter.
+- The first changed batch on 19431 is the opening adjust. That is where
+  its inputs first differ from `v36`'s, at frame 21.
+
+Retained: [collapse-trace.json.gz](collapse-trace.json.gz) (per-batch
+summaries, branches, attribution, provenance) and
+[collapse-trace-batches.npz](collapse-trace-batches.npz) (every batch's
+compact boards and GPU points).
+
+```sh
+CUDA_VISIBLE_DEVICES=GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1 \
+  .venv/bin/python experiments/057-v18-calibration/collapse_trace.py --out runs/057/trace.json
+.venv/bin/python experiments/057-v18-calibration/collapse_sequences.py \
+  --trace runs/057/trace.json --out runs/057/sequences.json
+```
+
+The trace reuses `runs/057/trace-batches.npz` when its batch counts match
+the archive. To rerun without a GPU, copy the retained batches there.
+[collapse_sequences.py](collapse_sequences.py) ran at `9ab5ea5`.
+
 ## What follows
 
-057 closes without a pass, so V18 multi-band retraining does not start.
-The cheapest informative step is to trace the two early collapses with the
-existing audit tooling. The trace should find the first commit where the
-guarded pick differs from `v36` and show whether it came from admitted
-leaves with a positive but small `B`. Any new guard needs its own
-predeclaration and fresh probe A positions (29 onward).
+057's pilot stopped without a pass, so V18 multi-band retraining does not
+start. The trace gives no reason to change the guard: neither collapse
+depended on low-`B` leaves, and no guard change affected the final 31 or
+176 pieces. A small-`B` guard would not have changed either game.
+
+The open question is how often guarded games collapse, so the lead
+decided to finish the predeclared screen. The frozen guard plays probe A
+positions 29–104 under the original final gates. All 100 games count,
+including the two collapses. This overrides the pilot stop after it
+fired; no bar moves. See the
+[continuation predeclaration](predeclared-continuation.md).
 
 ## Reproduction and checks
 

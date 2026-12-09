@@ -1,0 +1,1125 @@
+{
+ "versions": {
+  "engine": {
+   "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+   "dirty": false,
+   "kind": "committed"
+  },
+  "fallgorithm": {
+   "commit": "9ab5ea53797d0b004ef008510220ad8afeb21263",
+   "dirty": false,
+   "kind": "committed"
+  }
+ },
+ "trace_sha256": "dd01d8168e93b8fe680b636eab408e6a25d14fa5e60d774dff3edc3a69f4a844",
+ "cache_sha256": "b86d2a15215cf1625967cc7ae3f76b5d016a2d42c103e2565bbb7f086677109f",
+ "games": [
+  {
+   "seed": 19431,
+   "decisive_batch": 237,
+   "decisive_piece": 118,
+   "native_branch": {
+    "score": 2039320,
+    "lines": 335
+   },
+   "first_input_difference_frame": 6923,
+   "first_piece_difference": 120,
+   "sequence": {
+    "guarded": "LOSLOTOLOOZSZOSJSISZTSOOTOIJTJT",
+    "native": "LOJTIJTJTZJILSZSZOITSZTTITJLJZI"
+   },
+   "i_pieces_in_next_30": {
+    "guarded": 2,
+    "native": 4
+   },
+   "pieces": [
+    {
+     "piece": 118,
+     "guarded": {
+      "piece": "L",
+      "frame": 6905,
+      "lines": 39,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "L",
+      "frame": 6905,
+      "lines": 39,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 119,
+     "guarded": {
+      "piece": "O",
+      "frame": 6955,
+      "lines": 39,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "O",
+      "frame": 6952,
+      "lines": 39,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 120,
+     "guarded": {
+      "piece": "S",
+      "frame": 7005,
+      "lines": 39,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "J",
+      "frame": 6999,
+      "lines": 39,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 121,
+     "guarded": {
+      "piece": "L",
+      "frame": 7051,
+      "lines": 39,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7039,
+      "lines": 39,
+      "max_height": 14
+     }
+    },
+    {
+     "piece": 122,
+     "guarded": {
+      "piece": "O",
+      "frame": 7097,
+      "lines": 39,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7079,
+      "lines": 39,
+      "max_height": 14
+     }
+    },
+    {
+     "piece": 123,
+     "guarded": {
+      "piece": "T",
+      "frame": 7137,
+      "lines": 39,
+      "max_height": 13
+     },
+     "native": {
+      "piece": "J",
+      "frame": 7164,
+      "lines": 43,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 124,
+     "guarded": {
+      "piece": "O",
+      "frame": 7174,
+      "lines": 39,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7224,
+      "lines": 43,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 125,
+     "guarded": {
+      "piece": "L",
+      "frame": 7211,
+      "lines": 39,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "J",
+      "frame": 7271,
+      "lines": 43,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 126,
+     "guarded": {
+      "piece": "O",
+      "frame": 7254,
+      "lines": 39,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7328,
+      "lines": 43,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 127,
+     "guarded": {
+      "piece": "O",
+      "frame": 7300,
+      "lines": 39,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7371,
+      "lines": 43,
+      "max_height": 13
+     }
+    },
+    {
+     "piece": 128,
+     "guarded": {
+      "piece": "Z",
+      "frame": 7336,
+      "lines": 39,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "J",
+      "frame": 7424,
+      "lines": 43,
+      "max_height": 13
+     }
+    },
+    {
+     "piece": 129,
+     "guarded": {
+      "piece": "S",
+      "frame": 7372,
+      "lines": 39,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7477,
+      "lines": 43,
+      "max_height": 13
+     }
+    },
+    {
+     "piece": 130,
+     "guarded": {
+      "piece": "Z",
+      "frame": 7432,
+      "lines": 40,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "L",
+      "frame": 7564,
+      "lines": 47,
+      "max_height": 9
+     }
+    },
+    {
+     "piece": 131,
+     "guarded": {
+      "piece": "O",
+      "frame": 7468,
+      "lines": 40,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "S",
+      "frame": 7621,
+      "lines": 47,
+      "max_height": 9
+     }
+    },
+    {
+     "piece": 132,
+     "guarded": {
+      "piece": "S",
+      "frame": 7501,
+      "lines": 40,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7674,
+      "lines": 47,
+      "max_height": 9
+     }
+    },
+    {
+     "piece": 133,
+     "guarded": {
+      "piece": "J",
+      "frame": 7541,
+      "lines": 40,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "S",
+      "frame": 7724,
+      "lines": 47,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 134,
+     "guarded": {
+      "piece": "S",
+      "frame": 7574,
+      "lines": 40,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7771,
+      "lines": 47,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 135,
+     "guarded": {
+      "piece": "I",
+      "frame": 7610,
+      "lines": 40,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "O",
+      "frame": 7817,
+      "lines": 47,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 136,
+     "guarded": {
+      "piece": "S",
+      "frame": 7660,
+      "lines": 41,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7874,
+      "lines": 47,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 137,
+     "guarded": {
+      "piece": "Z",
+      "frame": 7693,
+      "lines": 41,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7960,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 138,
+     "guarded": {
+      "piece": "T",
+      "frame": 7744,
+      "lines": 42,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "S",
+      "frame": 8013,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 139,
+     "guarded": {
+      "piece": "S",
+      "frame": 7780,
+      "lines": 42,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 8079,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 140,
+     "guarded": {
+      "piece": "O",
+      "frame": 7813,
+      "lines": 42,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "T",
+      "frame": 8142,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 141,
+     "guarded": {
+      "piece": "O",
+      "frame": 7843,
+      "lines": 42,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "T",
+      "frame": 8205,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 142,
+     "guarded": {
+      "piece": "T",
+      "frame": 7870,
+      "lines": 42,
+      "max_height": 18
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8262,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 143,
+     "guarded": {
+      "piece": "O",
+      "frame": 7920,
+      "lines": 43,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "T",
+      "frame": 8319,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 144,
+     "guarded": {
+      "piece": "I",
+      "frame": 7947,
+      "lines": 43,
+      "max_height": 18
+     },
+     "native": {
+      "piece": "J",
+      "frame": 8376,
+      "lines": 51,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 145,
+     "guarded": {
+      "piece": "J",
+      "frame": 8000,
+      "lines": 44,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "L",
+      "frame": 8426,
+      "lines": 51,
+      "max_height": 9
+     }
+    },
+    {
+     "piece": 146,
+     "guarded": {
+      "piece": "T",
+      "frame": 8033,
+      "lines": 44,
+      "max_height": 17
+     },
+     "native": {
+      "piece": "J",
+      "frame": 8476,
+      "lines": 51,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 147,
+     "guarded": {
+      "piece": "J",
+      "frame": 8060,
+      "lines": 44,
+      "max_height": 19
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 8529,
+      "lines": 51,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 148,
+     "guarded": {
+      "piece": "T",
+      "frame": 8084,
+      "lines": 44,
+      "max_height": 20
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8600,
+      "lines": 52,
+      "max_height": 9
+     }
+    }
+   ]
+  },
+  {
+   "seed": 42641,
+   "decisive_batch": 242,
+   "decisive_piece": 121,
+   "native_branch": {
+    "score": 1804200,
+    "lines": 317
+   },
+   "first_input_difference_frame": 6947,
+   "first_piece_difference": 123,
+   "sequence": {
+    "guarded": "LTJLIZOIOLSJZOIOOIJTIOLISLILTJIZLTOJTJLT",
+    "native": "LTILTZJISILZLZSIOILTISOJIZIJTZOIOLILZSOL"
+   },
+   "i_pieces_in_next_30": {
+    "guarded": 7,
+    "native": 8
+   },
+   "pieces": [
+    {
+     "piece": 121,
+     "guarded": {
+      "piece": "L",
+      "frame": 6929,
+      "lines": 38,
+      "max_height": 14
+     },
+     "native": {
+      "piece": "L",
+      "frame": 6929,
+      "lines": 38,
+      "max_height": 14
+     }
+    },
+    {
+     "piece": 122,
+     "guarded": {
+      "piece": "T",
+      "frame": 6972,
+      "lines": 38,
+      "max_height": 14
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7000,
+      "lines": 41,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 123,
+     "guarded": {
+      "piece": "J",
+      "frame": 7009,
+      "lines": 38,
+      "max_height": 14
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7050,
+      "lines": 41,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 124,
+     "guarded": {
+      "piece": "L",
+      "frame": 7045,
+      "lines": 38,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "L",
+      "frame": 7120,
+      "lines": 42,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 125,
+     "guarded": {
+      "piece": "I",
+      "frame": 7092,
+      "lines": 38,
+      "max_height": 16
+     },
+     "native": {
+      "piece": "T",
+      "frame": 7196,
+      "lines": 45,
+      "max_height": 7
+     }
+    },
+    {
+     "piece": 126,
+     "guarded": {
+      "piece": "Z",
+      "frame": 7176,
+      "lines": 41,
+      "max_height": 13
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7252,
+      "lines": 45,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 127,
+     "guarded": {
+      "piece": "O",
+      "frame": 7213,
+      "lines": 41,
+      "max_height": 14
+     },
+     "native": {
+      "piece": "J",
+      "frame": 7309,
+      "lines": 45,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 128,
+     "guarded": {
+      "piece": "I",
+      "frame": 7260,
+      "lines": 41,
+      "max_height": 14
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7362,
+      "lines": 45,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 129,
+     "guarded": {
+      "piece": "O",
+      "frame": 7344,
+      "lines": 45,
+      "max_height": 10
+     },
+     "native": {
+      "piece": "S",
+      "frame": 7412,
+      "lines": 45,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 130,
+     "guarded": {
+      "piece": "L",
+      "frame": 7420,
+      "lines": 47,
+      "max_height": 8
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7465,
+      "lines": 45,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 131,
+     "guarded": {
+      "piece": "S",
+      "frame": 7480,
+      "lines": 47,
+      "max_height": 8
+     },
+     "native": {
+      "piece": "L",
+      "frame": 7515,
+      "lines": 45,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 132,
+     "guarded": {
+      "piece": "J",
+      "frame": 7536,
+      "lines": 47,
+      "max_height": 8
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7561,
+      "lines": 45,
+      "max_height": 12
+     }
+    },
+    {
+     "piece": 133,
+     "guarded": {
+      "piece": "Z",
+      "frame": 7592,
+      "lines": 47,
+      "max_height": 8
+     },
+     "native": {
+      "piece": "L",
+      "frame": 7636,
+      "lines": 46,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 134,
+     "guarded": {
+      "piece": "O",
+      "frame": 7648,
+      "lines": 47,
+      "max_height": 8
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 7686,
+      "lines": 46,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 135,
+     "guarded": {
+      "piece": "I",
+      "frame": 7695,
+      "lines": 47,
+      "max_height": 10
+     },
+     "native": {
+      "piece": "S",
+      "frame": 7739,
+      "lines": 46,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 136,
+     "guarded": {
+      "piece": "O",
+      "frame": 7780,
+      "lines": 51,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7789,
+      "lines": 46,
+      "max_height": 11
+     }
+    },
+    {
+     "piece": 137,
+     "guarded": {
+      "piece": "O",
+      "frame": 7840,
+      "lines": 51,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "O",
+      "frame": 7876,
+      "lines": 49,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 138,
+     "guarded": {
+      "piece": "I",
+      "frame": 7900,
+      "lines": 51,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "I",
+      "frame": 7923,
+      "lines": 49,
+      "max_height": 10
+     }
+    },
+    {
+     "piece": 139,
+     "guarded": {
+      "piece": "J",
+      "frame": 7963,
+      "lines": 51,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "L",
+      "frame": 8008,
+      "lines": 53,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 140,
+     "guarded": {
+      "piece": "T",
+      "frame": 8020,
+      "lines": 51,
+      "max_height": 7
+     },
+     "native": {
+      "piece": "T",
+      "frame": 8071,
+      "lines": 53,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 141,
+     "guarded": {
+      "piece": "I",
+      "frame": 8077,
+      "lines": 51,
+      "max_height": 7
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8156,
+      "lines": 54,
+      "max_height": 5
+     }
+    },
+    {
+     "piece": 142,
+     "guarded": {
+      "piece": "O",
+      "frame": 8160,
+      "lines": 55,
+      "max_height": 3
+     },
+     "native": {
+      "piece": "S",
+      "frame": 8222,
+      "lines": 54,
+      "max_height": 5
+     }
+    },
+    {
+     "piece": 143,
+     "guarded": {
+      "piece": "L",
+      "frame": 8226,
+      "lines": 55,
+      "max_height": 3
+     },
+     "native": {
+      "piece": "O",
+      "frame": 8288,
+      "lines": 54,
+      "max_height": 5
+     }
+    },
+    {
+     "piece": 144,
+     "guarded": {
+      "piece": "I",
+      "frame": 8292,
+      "lines": 55,
+      "max_height": 4
+     },
+     "native": {
+      "piece": "J",
+      "frame": 8351,
+      "lines": 54,
+      "max_height": 5
+     }
+    },
+    {
+     "piece": 145,
+     "guarded": {
+      "piece": "S",
+      "frame": 8355,
+      "lines": 55,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8411,
+      "lines": 54,
+      "max_height": 5
+     }
+    },
+    {
+     "piece": 146,
+     "guarded": {
+      "piece": "L",
+      "frame": 8440,
+      "lines": 56,
+      "max_height": 5
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 8474,
+      "lines": 54,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 147,
+     "guarded": {
+      "piece": "I",
+      "frame": 8524,
+      "lines": 58,
+      "max_height": 3
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8531,
+      "lines": 54,
+      "max_height": 7
+     }
+    },
+    {
+     "piece": 148,
+     "guarded": {
+      "piece": "L",
+      "frame": 8612,
+      "lines": 59,
+      "max_height": 2
+     },
+     "native": {
+      "piece": "J",
+      "frame": 8616,
+      "lines": 58,
+      "max_height": 3
+     }
+    },
+    {
+     "piece": 149,
+     "guarded": {
+      "piece": "T",
+      "frame": 8675,
+      "lines": 59,
+      "max_height": 4
+     },
+     "native": {
+      "piece": "T",
+      "frame": 8683,
+      "lines": 58,
+      "max_height": 3
+     }
+    },
+    {
+     "piece": 150,
+     "guarded": {
+      "piece": "J",
+      "frame": 8735,
+      "lines": 59,
+      "max_height": 5
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 8750,
+      "lines": 58,
+      "max_height": 3
+     }
+    },
+    {
+     "piece": 151,
+     "guarded": {
+      "piece": "I",
+      "frame": 8792,
+      "lines": 59,
+      "max_height": 6
+     },
+     "native": {
+      "piece": "O",
+      "frame": 8813,
+      "lines": 58,
+      "max_height": 4
+     }
+    },
+    {
+     "piece": 152,
+     "guarded": {
+      "piece": "Z",
+      "frame": 8848,
+      "lines": 59,
+      "max_height": 7
+     },
+     "native": {
+      "piece": "I",
+      "frame": 8879,
+      "lines": 58,
+      "max_height": 4
+     }
+    },
+    {
+     "piece": 153,
+     "guarded": {
+      "piece": "L",
+      "frame": 8915,
+      "lines": 59,
+      "max_height": 7
+     },
+     "native": {
+      "piece": "O",
+      "frame": 8942,
+      "lines": 58,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 154,
+     "guarded": {
+      "piece": "T",
+      "frame": 8975,
+      "lines": 59,
+      "max_height": 7
+     },
+     "native": {
+      "piece": "L",
+      "frame": 8999,
+      "lines": 58,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 155,
+     "guarded": {
+      "piece": "O",
+      "frame": 9028,
+      "lines": 59,
+      "max_height": 9
+     },
+     "native": {
+      "piece": "I",
+      "frame": 9059,
+      "lines": 58,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 156,
+     "guarded": {
+      "piece": "J",
+      "frame": 9074,
+      "lines": 59,
+      "max_height": 11
+     },
+     "native": {
+      "piece": "L",
+      "frame": 9122,
+      "lines": 58,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 157,
+     "guarded": {
+      "piece": "T",
+      "frame": 9144,
+      "lines": 59,
+      "max_height": 11
+     },
+     "native": {
+      "piece": "Z",
+      "frame": 9182,
+      "lines": 58,
+      "max_height": 6
+     }
+    },
+    {
+     "piece": 158,
+     "guarded": {
+      "piece": "J",
+      "frame": 9200,
+      "lines": 59,
+      "max_height": 11
+     },
+     "native": {
+      "piece": "S",
+      "frame": 9238,
+      "lines": 58,
+      "max_height": 7
+     }
+    },
+    {
+     "piece": 159,
+     "guarded": {
+      "piece": "L",
+      "frame": 9243,
+      "lines": 59,
+      "max_height": 12
+     },
+     "native": {
+      "piece": "O",
+      "frame": 9291,
+      "lines": 58,
+      "max_height": 8
+     }
+    },
+    {
+     "piece": 160,
+     "guarded": {
+      "piece": "T",
+      "frame": 9280,
+      "lines": 59,
+      "max_height": 15
+     },
+     "native": {
+      "piece": "L",
+      "frame": 9348,
+      "lines": 58,
+      "max_height": 8
+     }
+    }
+   ]
+  }
+ ]
+}
