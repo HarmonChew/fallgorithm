@@ -1,5 +1,14 @@
 # 057 · V18 replay audit and guarded frontier screen
 
+**057 closes at the score gate.** The [finished screen](#finished-screen)
+ran on 100 probe A games, paired with `v36`. It came to −18,035
+points/game (95% −97,772 to +58,621), against a +15,000 bar. Survival met
+both bars exactly: 98 games reached 230 lines and 91 reached 320, the same
+as the control. Time passed at 137.6 s/game. On the 76 games after the
+pilot the difference was −4,861 (post hoc). Within its ±5,700-point bound,
+the spatial correction comes out near neutral. V18 multi-band retraining
+does not start.
+
 **The guarded screen stopped at its pilot:** 22 of 24 guarded games
 reached 130 lines against 24 of 24 for `v36` (stop rule: trail by two).
 Two early collapses drove a −59,753 points/game paired difference; the
@@ -220,19 +229,87 @@ The trace reuses `runs/057/trace-batches.npz` when its batch counts match
 the archive. To rerun without a GPU, copy the retained batches there.
 [collapse_sequences.py](collapse_sequences.py) ran at `9ab5ea5`.
 
+### After the trace
+
+The trace gave no reason to change the guard. Neither collapse depended
+on low-`B` leaves, and no guard change affected the final 31 or 176
+pieces. A small-`B` guard would not have changed either game. The open
+question was how often guarded games collapse. The lead therefore decided
+to finish the predeclared screen, overriding the pilot stop after it had
+fired. No bar moved, and all 100 games count, including the two
+collapses ([continuation predeclaration](predeclared-continuation.md),
+committed alone at `2699130`).
+
+## Finished screen
+
+**The full screen failed its score gate and passed the rest.** The run
+continued past the fired pilot stop.
+
+| 100 paired games, probe A positions 5–104 | Guarded | `v36` | Bar | Gate |
+|---|---:|---:|---:|---|
+| Mean score | 1,920,776 | 1,938,812 | | |
+| Paired difference, points/game | −18,035 | | ≥ +15,000 | fail |
+| Paired 95% interval | −97,772 to +58,621 | | above 0 | fail |
+| Reached 230 lines | 98 | 98 | ≥ 98 | pass |
+| Reached 320 lines | 91 | 91 | ≥ 91 | pass |
+| Mean seconds/game | 137.6 | | ≤ 350 | pass |
+
+The guarded agent scored higher in 54 pairs and lower in 46. Mean lines
+were −3.16 (95% −13.95 to +6.96).
+
+All 76 continuation games reached 230 lines, against 75 of the same
+seeds for `v36`. The guarded agent's lowest was exactly 230 lines; the
+control's lowest was 89. No further collapse occurred. That fits the trace's
+reading of the two pilot losses as sequence luck after near-tie changes.
+
+Post hoc splits are diagnostic only (simple percentile bootstrap, seed
+12, so the intervals differ slightly from the gate's):
+
+| Subset | Mean difference | About 95% |
+|---|---:|---:|
+| 76 continuation games | −4,861 | −79,150 to +74,548 |
+| 98 games without the two collapses | +17,219 | −43,667 to +81,523 |
+| 24 pilot games | −59,753 | −303,347 to +132,303 |
+
+The pilot survivors' +93,498 did not hold up on new positions: on the
+continuation the guarded agent scored higher in 39 of 76 pairs. A
+correction capped at 5,700 points changes about 2% of decisions (7 of
+277 and 9 of 544 in the traced games). Each changed decision re-rolls the
+rest of the game. The screen cannot tell that apart from `v36`.
+
+### How it ran
+
+`finish` in the [057 module](../../src/block_stack_ai/experiment057_frontier.py)
+ran clean at `bd3baf8`, after check 1 passed again there with the same
+result ([check-finish.json](check-finish.json): 4 of 4 native picks,
+16 of 16 boards filtered, all 448 admitted, 28 of 28 wiring games exact).
+It used the pilot's idle `GPU-952f24f9` and 24 CPU workers, and took
+477 s for the 76 games. The library was `90d2e688` (ABI 32, byte-identical
+to the pilot's) with Block Stack `4d46782`. The [screen record](screen.json)
+and [all 100 games](games.json.gz) are retained. `verify` recomputed every
+gate from the archive and replayed all 100 games.
+
+```sh
+.venv/bin/python -m block_stack_ai.experiment057_frontier check
+CUDA_VISIBLE_DEVICES=GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1 \
+  .venv/bin/python -m block_stack_ai.experiment057_frontier finish
+.venv/bin/python -m block_stack_ai.experiment057_frontier verify
+```
+
+Tests: 12 passed across 057, 056b frontier, spatial net and NNUE,
+including two native integration games.
+
 ## What follows
 
-057's pilot stopped without a pass, so V18 multi-band retraining does not
-start. The trace gives no reason to change the guard: neither collapse
-depended on low-`B` leaves, and no guard change affected the final 31 or
-176 pieces. A small-`B` guard would not have changed either game.
+057 closes and V18 multi-band retraining does not start. The 056b
+checkpoint has three outcomes so far. Applied in full, it lost
+−1.9M points/game. Capped at ±5,700 points, it comes out about neutral.
+Its offline agreement gate (+5.75 pp over the NNUE) did not turn into
+points in play. Probe A positions 5–104 are spent for this candidate.
 
-The open question is how often guarded games collapse, so the lead
-decided to finish the predeclared screen. The frozen guard plays probe A
-positions 29–104 under the original final gates. All 100 games count,
-including the two collapses. This overrides the pilot stop after it
-fired; no bar moves. See the
-[continuation predeclaration](predeclared-continuation.md).
+This was the roadmap's last regular phase. Phase 6 (058, the tablebase)
+starts only after Phases 1–5 set new records, and none did. The next step
+is a re-plan, recorded in PLAN.md.
 
 ## Reproduction and checks
 

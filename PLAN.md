@@ -180,8 +180,26 @@ that check passes. One experiment at a time.
 | 3 | 054B selective deepening | Phase 2, Part 2B | **closed unrun 2026-11-26 on its [free look](experiments/054-selective-search/notes.md)**. Clear commits saved 1.38% / 0.56% of deep3 calls (20 / 30 Hz), against 40% | spent: 1,500 stored decisions |
 | 4 | 055 new inputs + training | Phase 3 | **closed unrun 2026-11-27 on its [offline gate](experiments/055-v2-features-and-loss/notes.md)**. V2 + HL-Gauss + ranking KL gained +1.37 pts of agreement with `d3_18` (bar +2.0, p 0.007 against 10⁻⁶) and left the risk bias at 42.5 (control 41.2, bar halved) | spent: 30,000 sibling decisions (76 min CPU) and five offline fits |
 | 5 | 056a / 056b faster or bigger networks | Phase 4 | **056b probe missed the gate.** 056a closed on its offline gate. | -1,895,993 points/game at 6.8 s/game. |
-| 6 | 057 guarded V18 frontier | Phase 5 first check | **stopped at the pilot 2026-12-10.** 22/24 reached 130 lines vs 24/24 for `v36`; paired −59,753 points/game, two early collapses; the other 22 pairs +93,498 (post hoc) | spent: probe A positions 5–28 (24 GPU games, ~3 min) |
-| 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase | prototype |
+| 6 | 057 guarded V18 frontier | Phase 5 first check | **closed at the score gate 2026-12-10.** 100 paired games: −18,035 points/game (95% −97,772 to +58,621, bar +15,000); survival 98 / 91 equal to the bars; 137.6 s/game. The pilot's two collapses traced to near-tie changes that re-rolled the piece sequence, not to the guard | spent: probe A positions 5–104 (100 GPU games, ~11 min) |
+| 7 | 058 tablebase (stretch) | Phase 6 | value-backed clean-board tablebase. **Not started:** the roadmap starts Phase 6 only after Phases 1–5 set new records, and none did | prototype |
+
+**The next-gen roadmap is used up without a record, 2026-12-10 (lead decision).** 053, 054A,
+054B and 055 closed on their cheap checks. 056a closed offline, and 056b and 057 closed in play. 058's
+own precondition (new records from Phases 1-5) is unmet, so it does not start. The next step is a
+re-plan: review what 053-057 measured and choose the next lever before any new experiment.
+`v36` (20 Hz) and `d3v18` (30 Hz) remain the records.
+
+**057 closed at the score gate, 2026-12-10.** The
+[collapse trace](experiments/057-v18-calibration/notes.md#collapse-trace) found no guard failure.
+Each pilot loss followed one guard change at a native near-tie (`v36`'s own margin ≤ 390 and
+≤ 821 points), and every admitted backup was above 1.15M points. The change shifted the next
+spawns, so the piece sequence diverged, and `v36`'s own rule played every later move and lost.
+The lead then finished the predeclared screen past the fired pilot stop
+([continuation](experiments/057-v18-calibration/predeclared-continuation.md), no bar moved).
+Over 100 games the result was −18,035 points/game (95% −97,772 to +58,621) against a +15,000 bar.
+98 games reached 230 lines and 91 reached 320, equal to the bars, at 137.6 s/game. The 76 new
+games gave −4,861 (post hoc). Capped at ±5,700 points, the spatial correction is near neutral.
+[057 notes](experiments/057-v18-calibration/notes.md)
 
 **056b offline gate passed, 2026-11-28.** The spatial V18 matched 5,228 / 6,000
 teacher moves against a 5,033 bar. It gained +5.75 pp over 056a's NNUE
@@ -208,7 +226,7 @@ only 22 games reached 130 lines against 24 for `v36`, which triggered
 the predeclared stop. Paired −59,753 points/game (95% −309,285 to
 +135,127). Two games collapsed at 44 and 105 lines. The other 22 pairs
 gained +93,498 (95% +6,527 to +190,751, post hoc). No multi-band
-retraining. Next: trace the two collapses before any revised guard.
+retraining.
 [057 notes](experiments/057-v18-calibration/notes.md)
 
 **056a closed, 2026-11-27.** The CPU NNUE cleared the 1.50 µs/board speed gate.

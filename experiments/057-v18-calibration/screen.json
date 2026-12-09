@@ -1,0 +1,275 @@
+{
+  "identity": {
+    "protocol_sha256": "65250c1d256633309c89619609d1b76958bd40d72311b3c650ed688bbb6dc737",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "bd3baf8dc0264ebe97023defae26617ee28edb84",
+        "dirty": false,
+        "kind": "committed"
+      }
+    },
+    "library": {
+      "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+      "sha256": "90d2e688c4638a1b7c37851417ddc50d5994810aad4b072c47e517a4beb65c06",
+      "abi_version": 32
+    },
+    "search": {
+      "commit_level": 18,
+      "adjust_k": 8,
+      "adjust_max_level": 28,
+      "deep2_level": 18,
+      "deep2_k": 4,
+      "deep3": [
+        29,
+        1000,
+        2,
+        2,
+        2
+      ]
+    },
+    "networks": {
+      "early": {
+        "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+        "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+      },
+      "mid": {
+        "path": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+        "sha256": "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166"
+      },
+      "late": {
+        "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+        "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+      }
+    },
+    "checkpoint_sha256": "12e64b2202aac577347a743467305eb0ba7f831b44cba01e46c6eb1a5b4d7f63",
+    "stored_v36_sha256": "a23096817be65b4ec76e08848e484c815591aab001cf461578b6f5b4f039c93b",
+    "seed_file_sha256": "cda4ebfc5e3f509b0b1dfe57d782467a754cd2221edbf48173f3edf57a903a06",
+    "exclusions": {
+      "development": {
+        "seeds": 500,
+        "overlap": 0
+      },
+      "heldout": {
+        "seeds": 1000,
+        "overlap": 0
+      },
+      "comparison": {
+        "seeds": 2000,
+        "overlap": 0
+      }
+    },
+    "jobs": 24,
+    "frontier_protocol_sha256": "91d43de8f6c8cef44e7a71357b9da2723d73c005a9c99fc1cd1d05df41a4ec1b",
+    "audit_sha256": "b4bcf1d0af034499f7d5668995075596440f75d7faae7f0d0c597455590a39a0",
+    "guard": {
+      "limit": 22800.0,
+      "weight": 0.25
+    },
+    "continuation_protocol_sha256": "08559e9f94090e50c68e78683ae1f95833264ff1ebae3a18b6f1709eed759a13"
+  },
+  "pilot_identity": {
+    "protocol_sha256": "65250c1d256633309c89619609d1b76958bd40d72311b3c650ed688bbb6dc737",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "bf6340dc60043b4c5dcb0bd59626b4c211e250c3",
+        "dirty": false,
+        "kind": "committed"
+      }
+    },
+    "library": {
+      "path": "/home/harmon-chew/projects/code/fallgorithm/.build/native/libfallgorithm_native.so",
+      "sha256": "90d2e688c4638a1b7c37851417ddc50d5994810aad4b072c47e517a4beb65c06",
+      "abi_version": 32
+    },
+    "search": {
+      "commit_level": 18,
+      "adjust_k": 8,
+      "adjust_max_level": 28,
+      "deep2_level": 18,
+      "deep2_k": 4,
+      "deep3": [
+        29,
+        1000,
+        2,
+        2,
+        2
+      ]
+    },
+    "networks": {
+      "early": {
+        "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+        "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+      },
+      "mid": {
+        "path": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+        "sha256": "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166"
+      },
+      "late": {
+        "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+        "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+      }
+    },
+    "checkpoint_sha256": "12e64b2202aac577347a743467305eb0ba7f831b44cba01e46c6eb1a5b4d7f63",
+    "stored_v36_sha256": "a23096817be65b4ec76e08848e484c815591aab001cf461578b6f5b4f039c93b",
+    "seed_file_sha256": "cda4ebfc5e3f509b0b1dfe57d782467a754cd2221edbf48173f3edf57a903a06",
+    "exclusions": {
+      "development": {
+        "seeds": 500,
+        "overlap": 0
+      },
+      "heldout": {
+        "seeds": 1000,
+        "overlap": 0
+      },
+      "comparison": {
+        "seeds": 2000,
+        "overlap": 0
+      }
+    },
+    "jobs": 24,
+    "frontier_protocol_sha256": "91d43de8f6c8cef44e7a71357b9da2723d73c005a9c99fc1cd1d05df41a4ec1b",
+    "audit_sha256": "b4bcf1d0af034499f7d5668995075596440f75d7faae7f0d0c597455590a39a0",
+    "guard": {
+      "limit": 22800.0,
+      "weight": 0.25
+    }
+  },
+  "gpu_uuid": "GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1",
+  "runtime_last_session": {
+    "gpu_before": {
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "uuid": "GPU-952f24f9-5e4e-ac09-d7cd-bb96364ad3b1",
+      "driver_version": "595.112.07",
+      "pci.bus_id": "00000000:03:00.0",
+      "utilization.gpu": "0",
+      "memory.used": "33"
+    },
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+    "cpu_threads": 32,
+    "warmup_seconds": 0.41814389603678137,
+    "torch": "2.14.0+cu130",
+    "cuda": "13.0",
+    "precision": "FP16 forward, FP32 residual expectation",
+    "wall_seconds": 477.40386276796926
+  },
+  "pilot": {
+    "games": 24,
+    "mean_seconds_per_game": 142.99984061541423,
+    "reach_130": 22,
+    "control_reach_130": 24,
+    "passed": false,
+    "games_sha256": "bc8222e9c7209bb4b4017d336a07ece807178053cb1339c36bd8977d115b6e79"
+  },
+  "games_sha256": "987d7aa137cea37c98229f754a9487a461b6741eecfe3465b7628963acb46b9b",
+  "paired": {
+    "score": {
+      "mean": -18035.4,
+      "ci95_low": -97771.8,
+      "ci95_high": 58620.6,
+      "resamples": 10000,
+      "rng_seed": 12
+    },
+    "lines": {
+      "mean": -3.16,
+      "ci95_low": -13.95,
+      "ci95_high": 6.96,
+      "resamples": 10000,
+      "rng_seed": 12
+    },
+    "wins": {
+      "higher": 54,
+      "lower": 46,
+      "equal": 0
+    },
+    "bands": {
+      "18": {
+        "mean": 4160.4,
+        "ci95_low": -13527.2,
+        "ci95_high": 21075.2,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "19-28": {
+        "mean": -5055.8,
+        "ci95_low": -29598.4,
+        "ci95_high": 19288.4,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "29-38": {
+        "mean": -18690.4,
+        "ci95_low": -70909.4,
+        "ci95_high": 32851.2,
+        "resamples": 10000,
+        "rng_seed": 12
+      },
+      "39+": {
+        "mean": 1550.4,
+        "ci95_low": -1237.6,
+        "ci95_high": 4552.4,
+        "resamples": 10000,
+        "rng_seed": 12
+      }
+    },
+    "games": 100,
+    "base_mean_same_seeds": 1938811.6,
+    "mix": {
+      "18": {
+        "tetris_share_of_lines": 0.009523000032719997,
+        "points_per_line": 48.16750791953655,
+        "base_tetris_share_of_lines": 0.8577988672891474,
+        "base_points_per_line": 5030.800551048524
+      },
+      "19-28": {
+        "tetris_share_of_lines": 0.003248690001712351,
+        "points_per_line": 21.246157656965806,
+        "base_tetris_share_of_lines": 0.8072989773410868,
+        "base_points_per_line": 6272.518548225386
+      },
+      "29-38": {
+        "tetris_share_of_lines": -0.011101733201186459,
+        "points_per_line": -88.98564479356719,
+        "base_tetris_share_of_lines": 0.5943174535355693,
+        "base_points_per_line": 6949.624011963256
+      },
+      "39+": {
+        "tetris_share_of_lines": 0.051204819277108425,
+        "points_per_line": 724.9518072289152,
+        "base_tetris_share_of_lines": 0.032128514056224904,
+        "base_points_per_line": 2105.381526104418
+      }
+    }
+  },
+  "survival": {
+    "230": {
+      "candidate": 98,
+      "control": 98,
+      "bar": 98
+    },
+    "320": {
+      "candidate": 91,
+      "control": 91,
+      "bar": 91
+    }
+  },
+  "mean_seconds_per_game": 137.60057216901913,
+  "candidate_mean_score": 1920776.2,
+  "control_mean_score": 1938811.6,
+  "gates": {
+    "score": false,
+    "interval": false,
+    "survival": true,
+    "time": true
+  },
+  "passed": false
+}
