@@ -7,6 +7,8 @@ Stages (``experiments/057-v18-calibration/predeclared.md``):
   056b's 28 wiring seeds with the guarded path at weight 0, which must equal ``v36``.
 * ``run``: the 24-game timing and survival pilot, then the rest of the 100 probe A games,
   on one idle GPU, paired with the SHA-pinned ``v36`` archive.
+* ``finish``: after the fired pilot stop, positions 29-104 with the retained pilot games
+  counted unchanged (``predeclared-continuation.md``), on the pilot's GPU.
 * ``verify``: recompute the gates from the retained archive and replay every game.
 """
 
@@ -35,6 +37,9 @@ from .pieces import PIECES
 OUT = runner.PROJECT_ROOT / "experiments" / "057-v18-calibration"
 RUNS = runner.PROJECT_ROOT / "runs" / "057"
 PROTOCOL = OUT / "predeclared.md"
+CONTINUATION = OUT / "predeclared-continuation.md"
+PILOT_ARCHIVE = OUT / "pilot-games.json.gz"
+PILOT_SHA = "bc8222e9c7209bb4b4017d336a07ece807178053cb1339c36bd8977d115b6e79"
 AUDIT = OUT / "result.json"
 AGENT = "guarded-v18-frontier"
 LIMIT, WEIGHT = 22_800.0, 0.25
@@ -265,6 +270,57 @@ def run() -> dict:
     return record
 
 
+def finish() -> dict:
+    """Positions 29-104 after the fired pilot stop, with the 24 retained pilot games
+    counted unchanged (``predeclared-continuation.md``)."""
+    chosen, base, states, exclusions = seeds()
+    checked_ids = run_identity(exclusions)
+    ids = checked_ids | {"continuation_protocol_sha256": sha(CONTINUATION)}
+    checked = read(RUNS / "check.json")
+    if checked["identity"] != checked_ids or not checked["passed"]:
+        raise ValueError("Check 1 must pass on this build and revision first")
+    if sha(f56.CHECKPOINT) != f56.WEIGHTS_SHA:
+        raise ValueError("The retained checkpoint differs from the predeclaration")
+    pilot = read(OUT / "pilot.json")
+    if sha(PILOT_ARCHIVE) != pilot["games_sha256"] or pilot["games_sha256"] != PILOT_SHA:
+        raise ValueError("The retained pilot archive differs from the predeclaration")
+    with gzip.open(PILOT_ARCHIVE, "rt", encoding="utf-8") as handle:
+        pilot_games = json.load(handle)
+    if [g["seed"] for g in pilot_games] != chosen[:PILOT]:
+        raise ValueError("The pilot games are not probe A positions 5-28 in order")
+    device = torch.device("cuda:0")
+    gpu_uuid = offline.require_idle_gpu(device)
+    if gpu_uuid != pilot["gpu_uuid"]:
+        raise ValueError("Use the pilot's GPU")
+    partial = RUNS / "continuation.jsonl"
+    partial.parent.mkdir(parents=True, exist_ok=True)
+    done = e25._resume(partial, {"identity": ids, "gpu_uuid": gpu_uuid})
+    if not done.keys() <= set(chosen[PILOT:]):
+        raise ValueError("The partial run holds seeds outside positions 29-104")
+    rest = [s for s in chosen[PILOT:] if s not in done]
+    runtime = None
+    if rest:
+        with partial.open("a", encoding="utf-8") as handle:
+            def keep(game: dict) -> None:
+                handle.write(json.dumps(game, separators=(",", ":"), allow_nan=False) + "\n")
+                handle.flush()
+                done[game["seed"]] = game
+                print(f"{PILOT + len(done)}/100: seed {game['seed']} "
+                      f"{game['result']['score']:,} points, {game['result']['lines']} lines, "
+                      f"{game['wall_seconds']:.1f} s", flush=True)
+
+            runtime = f56.gpu_games(rest, device, keep, GUARD, AGENT)
+    games = pilot_games + [done[s] for s in chosen[PILOT:]]
+    record = {"identity": ids, "pilot_identity": pilot["identity"], "gpu_uuid": gpu_uuid,
+              "runtime_last_session": runtime,
+              "pilot": {k: pilot[k] for k in ("games", "mean_seconds_per_game", "reach_130",
+                                              "control_reach_130", "passed", "games_sha256")},
+              "games_sha256": f56.save_games(RUNS / "games.json.gz", games),
+              **summarize(games, chosen, base, states)}
+    write(RUNS / "screen.json", record)
+    return record
+
+
 def verify(out: Path) -> dict:
     chosen, base, states, _ = seeds()
     found = {}
@@ -299,10 +355,11 @@ def verify(out: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("check", "run", "verify"))
+    parser.add_argument("stage", choices=("check", "run", "finish", "verify"))
     parser.add_argument("--out", type=Path, default=OUT, help="evidence directory for verify")
     args = parser.parse_args()
-    result = verify(args.out) if args.stage == "verify" else {"check": check, "run": run}[args.stage]()
+    stages = {"check": check, "run": run, "finish": finish}
+    result = verify(args.out) if args.stage == "verify" else stages[args.stage]()
     print(json.dumps(result, indent=2), flush=True)
     return 0
 

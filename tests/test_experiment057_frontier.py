@@ -60,3 +60,10 @@ def test_guarded_frontier_filters_far_values_and_replays_v36():
 def test_guard_requires_a_frontier():
     with pytest.raises(ValueError):
         e47._game(next(iter(e47.stored())), e47.BASE, frontier_guard=e57.GUARD)
+
+
+def test_continuation_positions_and_pilot_archive():
+    chosen, *_ = e57.seeds()
+    rest = chosen[e57.PILOT:]
+    assert (len(rest), rest[0], rest[-1]) == (76, 53709, 58315)
+    assert e57.sha(e57.PILOT_ARCHIVE) == e57.PILOT_SHA
