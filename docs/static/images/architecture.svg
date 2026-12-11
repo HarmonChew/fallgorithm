@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}
+      .hot{fill:#eef2ff;stroke:#6366f1;stroke-width:1.4}
+      .net{fill:#f5f3ff;stroke:#7c3aed;stroke-width:1.4}
+      .train{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.4}
+      .t{font-weight:700;font-size:14px}
+      .s{fill:#475569;font-size:12px}
+      .ln{stroke:#475569;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .dash{stroke:#16a34a;stroke-width:1.5;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+    </style>
+  </defs>
+
+  <!-- state -->
+  <rect class="box" x="20" y="40" width="190" height="200" rx="8"/>
+  <text class="t" x="34" y="66">Game state</text>
+  <text class="s" x="34" y="90">10×20 board (visible rows)</text>
+  <text class="s" x="34" y="110">current piece + flight</text>
+  <text class="s" x="34" y="130">preview: known from frame 18</text>
+  <text class="s" x="34" y="150">level, lines, I-drought</text>
+  <text class="s" x="34" y="176">limits: tap interval</text>
+  <text class="s" x="34" y="194">(3 frames = 20 Hz, 2 = 30 Hz),</text>
+  <text class="s" x="34" y="212">reaction 18 frames (300 ms)</text>
+
+  <!-- reach -->
+  <rect class="hot" x="250" y="40" width="210" height="200" rx="8"/>
+  <text class="t" x="264" y="66">Complete reachability</text>
+  <text class="s" x="264" y="90">frame-exact BFS over poses:</text>
+  <text class="s" x="264" y="110">shift / rotate timers, gravity,</text>
+  <text class="s" x="264" y="130">double gravity from level 39</text>
+  <text class="s" x="264" y="156">every legal placement plus the</text>
+  <text class="s" x="264" y="176">per-frame input masks that</text>
+  <text class="s" x="264" y="196">reach it (010-011; C++, 133×</text>
+  <text class="s" x="264" y="216">faster than Python)</text>
+
+  <!-- search -->
+  <rect class="hot" x="500" y="20" width="440" height="110" rx="8"/>
+  <text class="t" x="514" y="46">Commit at spawn (preview unknown)</text>
+  <text class="s" x="514" y="70">expectimax over unknown pieces, NES piece odds:</text>
+  <text class="s" x="514" y="90">from level 18: best 4 roots → 2 unknown pieces (deep2, k 4)</text>
+  <text class="s" x="514" y="110">from level 29: best 2 roots → 3 unknown pieces (deep3 [2, 2, 2])</text>
+
+  <rect class="hot" x="500" y="150" width="440" height="90" rx="8"/>
+  <text class="t" x="514" y="176">Adjust at the reaction frame (preview known)</text>
+  <text class="s" x="514" y="200">best 8 current × 8 preview placements, each backed up</text>
+  <text class="s" x="514" y="220">over the next unknown piece (to level 28); switch target</text>
+
+  <path class="ln" d="M210,140 L248,140"/>
+  <path class="ln" d="M460,100 L498,80"/>
+  <path class="ln" d="M460,180 L498,195"/>
+
+  <!-- networks -->
+  <rect class="net" x="250" y="290" width="690" height="110" rx="8"/>
+  <text class="t" x="264" y="316">Leaf value: three value networks by line band (each 231 → 256 → 128 → 1, float32, 370 KB, CPU)</text>
+  <rect x="270" y="332" width="205" height="54" rx="6" fill="#fff" stroke="#c4b5fd"/>
+  <text x="282" y="353" font-weight="700">V18  · below 230 lines</text>
+  <text class="s" x="282" y="373">levels 18-28</text>
+  <rect x="495" y="332" width="205" height="54" rx="6" fill="#fff" stroke="#c4b5fd"/>
+  <text x="507" y="353" font-weight="700">V29  · 230-319 lines</text>
+  <text class="s" x="507" y="373">levels 29-37</text>
+  <rect x="720" y="332" width="205" height="54" rx="6" fill="#fff" stroke="#c4b5fd"/>
+  <text x="732" y="353" font-weight="700">V39′ · 320+ lines</text>
+  <text class="s" x="732" y="373">level 38 to the 430 cap (shared)</text>
+  <path class="ln" d="M720,240 L720,288"/>
+  <text class="s" x="728" y="270">points + V(board)</text>
+
+  <!-- training -->
+  <rect class="train" x="20" y="290" width="190" height="210" rx="8"/>
+  <text class="t" x="34" y="316">Search-taught value</text>
+  <text class="s" x="34" y="340">1. play games with the</text>
+  <text class="s" x="34" y="358">    record agent</text>
+  <text class="s" x="34" y="380">2. back up each board with</text>
+  <text class="s" x="34" y="398">    its own 2-piece search</text>
+  <text class="s" x="34" y="420">3. fit the band's network</text>
+  <text class="s" x="34" y="440">4. repeat (sweeps); probe,</text>
+  <text class="s" x="34" y="458">    then development, then</text>
+  <text class="s" x="34" y="476">    012's held-out 1,000</text>
+  <path class="dash" d="M210,345 L248,345"/>
+  <path class="dash" d="M600,400 C600,470 300,500 212,470"/>
+  <text class="s" x="380" y="470" fill="#16a34a">boards and backed-up targets (TreeStrap-style)</text>
+</svg>
