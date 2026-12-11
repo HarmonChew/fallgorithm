@@ -185,9 +185,11 @@ that check passes. One experiment at a time.
 
 **The next-gen roadmap is used up without a record, 2026-12-10 (lead decision).** 053, 054A,
 054B and 055 closed on their cheap checks. 056a closed offline, and 056b and 057 closed in play. 058's
-own precondition (new records from Phases 1-5) is unmet, so it does not start. The next step is a
-re-plan: review what 053-057 measured and choose the next lever before any new experiment.
-`v36` (20 Hz) and `d3v18` (30 Hz) remain the records.
+own precondition (new records from Phases 1-5) is unmet, so it does not start. The re-plan is
+complete in [experiments/REPLAN-2026-12.md](experiments/REPLAN-2026-12.md) (2026-12-11, agreed with
+an independent Claude Fable 5.2 partner): **the joint recommendation is to stop on this route**
+(`v36` at 20 Hz and `d3v18` at 30 Hz standing as final, no `058` waiver, no frame-RNG exploitation),
+with two priced optional branches awaiting the owner's decision before any new experiment starts.
 
 **057 closed at the score gate, 2026-12-10.** The
 [collapse trace](experiments/057-v18-calibration/notes.md#collapse-trace) found no guard failure.
