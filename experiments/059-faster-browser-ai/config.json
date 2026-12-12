@@ -1,0 +1,17 @@
+{
+ "experiment": "059-faster-browser-ai",
+ "question": "Do fast maths (A) and threads (B) make the browser search fast enough to play with the clock running?",
+ "arena": {"repo": "block-stack-arena", "branch": "test/faster-live-ai", "commit": "239e81499854dafe970cd919ee541793c4494053", "emsdk": "emscripten/emsdk:4.0.15"},
+ "builds": {
+  "shipped": "AI_OUT=.test-builds/base.mjs sh wasm/build-ai.sh",
+  "a1": "AI_FLAGS=-DAI_NET_MODE=1",
+  "a2": "AI_FLAGS=-DAI_NET_MODE=2",
+  "b": "AI_FLAGS='-pthread -sPTHREAD_POOL_SIZE=8'",
+  "a2b": "AI_FLAGS='-DAI_NET_MODE=2 -pthread -sPTHREAD_POOL_SIZE=8'"
+ },
+ "timing": "node tools/ai-bench.ts BUILD.mjs BRAIN THREADS SEED on d3v18 10636 and v36 61737 (the arena's parity fixtures); native: .build/realtime/fallgorithm_realtime ... paused 1 side by side",
+ "clock_games": "python3 experiments/058-real-time/run.py runs/059/games.jsonl <arms> --games 20 --jobs 12, arms netset:running:18:f18,f19,f29,f39 (factors in notes.md)",
+ "analysis": "python3 experiments/058-real-time/analyse.py experiments/059-faster-browser-ai/games > experiments/059-faster-browser-ai/result.json",
+ "versions": {"fallgorithm": {"commit": "35fe98a", "dirty": true, "kind": "working-tree (per-band SLOW in native/realtime.cpp, committed with this record)"},
+              "engine": {"commit": "4d467820deb842bad3a1310b24fcfe9947f80292", "dirty": false}}
+}

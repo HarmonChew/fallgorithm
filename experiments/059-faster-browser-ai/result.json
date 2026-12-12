@@ -1,0 +1,476 @@
+{
+ "experiment": "058-real-time",
+ "arms": {
+  "d3v18:paused:18:0": {
+   "games": 20,
+   "mean_score": 2582094,
+   "mean_lines": 420.4,
+   "reached_cap": 7
+  },
+  "d3v18:running:18:0.94,0.81,0.46,0.48": {
+   "games": 20,
+   "mean_score": 2604788,
+   "mean_lines": 421.1,
+   "reached_cap": 12,
+   "vs_paused": {
+    "mean": 22694,
+    "ci95": [
+     -116654,
+     157094
+    ],
+    "higher": 11,
+    "lower": 9
+   },
+   "bands": {
+    "18": {
+     "pieces": 6770,
+     "search_ms_mean": 44.5,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 3.2,
+     "adjust_applied_share": 0.988,
+     "adjust_dropped_share": 0.001,
+     "preview_used_at_frame_mean": 20.0
+    },
+    "19-28": {
+     "pieces": 5084,
+     "search_ms_mean": 41.7,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.946,
+     "adjust_dropped_share": 0.003,
+     "preview_used_at_frame_mean": 19.8
+    },
+    "29-38": {
+     "pieces": 4926,
+     "search_ms_mean": 214.6,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.001,
+     "adjust_dropped_share": 0.107,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 4654,
+     "search_ms_mean": 197.4,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "d3v18:running:18:0.96,0.90,0.62,0.61": {
+   "games": 20,
+   "mean_score": 2563701,
+   "mean_lines": 416.6,
+   "reached_cap": 12,
+   "vs_paused": {
+    "mean": -18393,
+    "ci95": [
+     -153413,
+     108193
+    ],
+    "higher": 12,
+    "lower": 8
+   },
+   "bands": {
+    "18": {
+     "pieces": 6768,
+     "search_ms_mean": 44.3,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 3.2,
+     "adjust_applied_share": 0.987,
+     "adjust_dropped_share": 0.001,
+     "preview_used_at_frame_mean": 20.0
+    },
+    "19-28": {
+     "pieces": 5126,
+     "search_ms_mean": 41.9,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.937,
+     "adjust_dropped_share": 0.004,
+     "preview_used_at_frame_mean": 19.8
+    },
+    "29-38": {
+     "pieces": 4891,
+     "search_ms_mean": 212.2,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 1.0,
+     "adjust_applied_share": 0.001,
+     "adjust_dropped_share": 0.109,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 4409,
+     "search_ms_mean": 198.5,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "d3v18:running:18:1.69,1.56,0.71,0.69": {
+   "games": 20,
+   "mean_score": 2623549,
+   "mean_lines": 424.6,
+   "reached_cap": 10,
+   "vs_paused": {
+    "mean": 41455,
+    "ci95": [
+     -73107,
+     164131
+    ],
+    "higher": 9,
+    "lower": 11
+   },
+   "bands": {
+    "18": {
+     "pieces": 6754,
+     "search_ms_mean": 44.5,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 5.2,
+     "adjust_applied_share": 0.989,
+     "adjust_dropped_share": 0.004,
+     "preview_used_at_frame_mean": 21.4
+    },
+    "19-28": {
+     "pieces": 5104,
+     "search_ms_mean": 42.0,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.928,
+     "adjust_dropped_share": 0.024,
+     "preview_used_at_frame_mean": 20.8
+    },
+    "29-38": {
+     "pieces": 4907,
+     "search_ms_mean": 213.7,
+     "late_commit_share": 0.008,
+     "idle_frames_per_late_commit": 1.0,
+     "adjust_applied_share": 0.002,
+     "adjust_dropped_share": 0.106,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 4845,
+     "search_ms_mean": 197.6,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "d3v18:running:18:1.85,1.57,1.55,1.56": {
+   "games": 20,
+   "mean_score": 2249233,
+   "mean_lines": 371.1,
+   "reached_cap": 4,
+   "vs_paused": {
+    "mean": -332861,
+    "ci95": [
+     -575255,
+     -114382
+    ],
+    "higher": 4,
+    "lower": 16
+   },
+   "bands": {
+    "18": {
+     "pieces": 6781,
+     "search_ms_mean": 44.3,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 5.3,
+     "adjust_applied_share": 0.986,
+     "adjust_dropped_share": 0.005,
+     "preview_used_at_frame_mean": 21.7
+    },
+    "19-28": {
+     "pieces": 5089,
+     "search_ms_mean": 41.8,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.924,
+     "adjust_dropped_share": 0.022,
+     "preview_used_at_frame_mean": 20.8
+    },
+    "29-38": {
+     "pieces": 4142,
+     "search_ms_mean": 213.0,
+     "late_commit_share": 0.056,
+     "idle_frames_per_late_commit": 8.0,
+     "adjust_applied_share": 0.001,
+     "adjust_dropped_share": 0.103,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 3007,
+     "search_ms_mean": 191.8,
+     "late_commit_share": 0.001,
+     "idle_frames_per_late_commit": 2.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "d3v18:running:18:3.16,3.09,2.94,2.95": {
+   "games": 20,
+   "mean_score": 1287659,
+   "mean_lines": 232.1,
+   "reached_cap": 0,
+   "vs_paused": {
+    "mean": -1294435,
+    "ci95": [
+     -1392049,
+     -1179672
+    ],
+    "higher": 0,
+    "lower": 20
+   },
+   "bands": {
+    "18": {
+     "pieces": 6728,
+     "search_ms_mean": 44.1,
+     "late_commit_share": 0.004,
+     "idle_frames_per_late_commit": 7.3,
+     "adjust_applied_share": 0.975,
+     "adjust_dropped_share": 0.019,
+     "preview_used_at_frame_mean": 23.9
+    },
+    "19-28": {
+     "pieces": 5166,
+     "search_ms_mean": 42.1,
+     "late_commit_share": 0.006,
+     "idle_frames_per_late_commit": 1.3,
+     "adjust_applied_share": 0.831,
+     "adjust_dropped_share": 0.111,
+     "preview_used_at_frame_mean": 23.1
+    },
+    "29-38": {
+     "pieces": 208,
+     "search_ms_mean": 182.4,
+     "late_commit_share": 0.639,
+     "idle_frames_per_late_commit": 7.1,
+     "adjust_applied_share": 0.005,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 19.0
+    }
+   }
+  },
+  "v36:paused:18:0": {
+   "games": 20,
+   "mean_score": 1964985,
+   "mean_lines": 326.1,
+   "reached_cap": 0
+  },
+  "v36:running:18:0.98,0.95,0.52,0.48": {
+   "games": 20,
+   "mean_score": 1976699,
+   "mean_lines": 332.6,
+   "reached_cap": 0,
+   "vs_paused": {
+    "mean": 11714,
+    "ci95": [
+     -80340,
+     110939
+    ],
+    "higher": 10,
+    "lower": 9
+   },
+   "bands": {
+    "18": {
+     "pieces": 6764,
+     "search_ms_mean": 41.5,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 3.3,
+     "adjust_applied_share": 0.991,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 20.0
+    },
+    "19-28": {
+     "pieces": 5112,
+     "search_ms_mean": 39.0,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.933,
+     "adjust_dropped_share": 0.005,
+     "preview_used_at_frame_mean": 19.8
+    },
+    "29-38": {
+     "pieces": 4794,
+     "search_ms_mean": 198.8,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 1.0,
+     "adjust_applied_share": 0.002,
+     "adjust_dropped_share": 0.108,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 452,
+     "search_ms_mean": 107.7,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "v36:running:18:1.72,1.71,0.73,0.69": {
+   "games": 20,
+   "mean_score": 1898528,
+   "mean_lines": 328.9,
+   "reached_cap": 0,
+   "vs_paused": {
+    "mean": -66457,
+    "ci95": [
+     -168252,
+     56829
+    ],
+    "higher": 7,
+    "lower": 13
+   },
+   "bands": {
+    "18": {
+     "pieces": 6755,
+     "search_ms_mean": 41.7,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 5.2,
+     "adjust_applied_share": 0.986,
+     "adjust_dropped_share": 0.001,
+     "preview_used_at_frame_mean": 21.2
+    },
+    "19-28": {
+     "pieces": 5123,
+     "search_ms_mean": 39.2,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.91,
+     "adjust_dropped_share": 0.02,
+     "preview_used_at_frame_mean": 20.7
+    },
+    "29-38": {
+     "pieces": 4795,
+     "search_ms_mean": 199.7,
+     "late_commit_share": 0.01,
+     "idle_frames_per_late_commit": 1.2,
+     "adjust_applied_share": 0.001,
+     "adjust_dropped_share": 0.101,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 311,
+     "search_ms_mean": 109.6,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "v36:running:18:2.02,1.78,1.67,1.56": {
+   "games": 20,
+   "mean_score": 1680737,
+   "mean_lines": 300.8,
+   "reached_cap": 0,
+   "vs_paused": {
+    "mean": -284248,
+    "ci95": [
+     -420248,
+     -125027
+    ],
+    "higher": 2,
+    "lower": 18
+   },
+   "bands": {
+    "18": {
+     "pieces": 6762,
+     "search_ms_mean": 42.0,
+     "late_commit_share": 0.003,
+     "idle_frames_per_late_commit": 6.0,
+     "adjust_applied_share": 0.986,
+     "adjust_dropped_share": 0.002,
+     "preview_used_at_frame_mean": 21.7
+    },
+    "19-28": {
+     "pieces": 5095,
+     "search_ms_mean": 39.3,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.906,
+     "adjust_dropped_share": 0.028,
+     "preview_used_at_frame_mean": 20.9
+    },
+    "29-38": {
+     "pieces": 3467,
+     "search_ms_mean": 198.9,
+     "late_commit_share": 0.084,
+     "idle_frames_per_late_commit": 8.1,
+     "adjust_applied_share": 0.002,
+     "adjust_dropped_share": 0.089,
+     "preview_used_at_frame_mean": 19.0
+    },
+    "39+": {
+     "pieces": 198,
+     "search_ms_mean": 104.5,
+     "late_commit_share": 0.0,
+     "idle_frames_per_late_commit": 0.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.0,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  },
+  "v36:running:18:3.5,3.49,3.22,2.95": {
+   "games": 20,
+   "mean_score": 1270111,
+   "mean_lines": 232.4,
+   "reached_cap": 0,
+   "vs_paused": {
+    "mean": -694874,
+    "ci95": [
+     -771379,
+     -605846
+    ],
+    "higher": 0,
+    "lower": 20
+   },
+   "bands": {
+    "18": {
+     "pieces": 6750,
+     "search_ms_mean": 41.8,
+     "late_commit_share": 0.004,
+     "idle_frames_per_late_commit": 8.7,
+     "adjust_applied_share": 0.964,
+     "adjust_dropped_share": 0.024,
+     "preview_used_at_frame_mean": 24.0
+    },
+    "19-28": {
+     "pieces": 5134,
+     "search_ms_mean": 39.2,
+     "late_commit_share": 0.011,
+     "idle_frames_per_late_commit": 2.0,
+     "adjust_applied_share": 0.806,
+     "adjust_dropped_share": 0.128,
+     "preview_used_at_frame_mean": 23.1
+    },
+    "29-38": {
+     "pieces": 226,
+     "search_ms_mean": 137.6,
+     "late_commit_share": 0.518,
+     "idle_frames_per_late_commit": 8.0,
+     "adjust_applied_share": 0.0,
+     "adjust_dropped_share": 0.013,
+     "preview_used_at_frame_mean": 0.0
+    }
+   }
+  }
+ }
+}

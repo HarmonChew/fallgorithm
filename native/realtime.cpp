@@ -24,7 +24,8 @@
 // lets the adjust use the preview from the spawn: the reaction is then the thinking time.
 //
 // Usage: realtime NETDIR NETSET SEED INTERVAL REACTION DEPTH CLOCK SLOW
-//   NETSET v36|d3v18, CLOCK paused|running, SLOW a factor on measured time (1 = native).
+//   NETSET v36|d3v18, CLOCK paused|running, SLOW a factor on measured time (1 = native),
+//   or four per level band joined by commas.
 // Prints one JSON object.
 
 #include <blocks/game.hpp>
@@ -80,10 +81,12 @@ struct Stats {
 
 class Agent {
 public:
-    Agent(const NetSearcher& searcher, int interval, int reaction, bool running, double slow,
-          Stats& stats)
+    Agent(const NetSearcher& searcher, int interval, int reaction, bool running,
+          const double* slow, Stats& stats)
         : searcher_(searcher), interval_(interval), reaction_(reaction), running_(running),
-          slow_(slow), stats_(stats) {}
+          stats_(stats) {
+        std::copy(slow, slow + 4, slow_);
+    }
 
     bool act(const blocks::Game& game, long long now, std::uint8_t& mask) {
         const blocks::State& state = game.state();
@@ -181,7 +184,7 @@ private:
     enum Pending { none, commit, adjust };
 
     long long frames(double ms) const {
-        return std::max(1LL, static_cast<long long>(std::ceil(ms * slow_ * fps / 1000.0)));
+        return std::max(1LL, static_cast<long long>(std::ceil(ms * slow_[band_] * fps / 1000.0)));
     }
 
     Position position(const blocks::Game& game, bool preview_known) const {
@@ -238,7 +241,7 @@ private:
     Choice choice_;
     int interval_, reaction_;
     bool running_;
-    double slow_;
+    double slow_[4];  // per band (18, 19-28, 29-38, 39+)
     Stats& stats_;
     long long piece_count_ = -1;
     int frame_ = 0, base_ = 0, shift_wait_ = 0, rotate_wait_ = 0;
@@ -268,7 +271,18 @@ int main(int argc, char** argv) {
     const std::string dir = argv[1], netset = argv[2], clock = argv[7];
     const int seed = std::atoi(argv[3]), interval = std::atoi(argv[4]),
               reaction = std::atoi(argv[5]), depth = std::atoi(argv[6]);
-    const double slow = std::atof(argv[8]);
+    // SLOW: one factor, or four (per band 18, 19-28, 29-38, 39+) joined by commas
+    // (Experiment 059).
+    double slow[4];
+    {
+        const std::string text = argv[8];
+        int count = std::sscanf(text.c_str(), "%lf,%lf,%lf,%lf", &slow[0], &slow[1], &slow[2], &slow[3]);
+        if (count == 1) slow[1] = slow[2] = slow[3] = slow[0];
+        else if (count != 4) {
+            std::fprintf(stderr, "SLOW must be one number or four joined by commas\n");
+            return 2;
+        }
+    }
     const bool v36 = netset == "v36";
     ValueNetwork early, mid, late;
     if (!load(early, dir + (v36 ? "/v36-early.bin" : "/d3v18-early.bin")) ||
@@ -320,10 +334,10 @@ int main(int argc, char** argv) {
         return sorted.empty() ? 0.0 : sorted[std::min(sorted.size() - 1, static_cast<std::size_t>(p * sorted.size()))];
     };
     std::printf("{\"seed\": %d, \"netset\": \"%s\", \"interval\": %d, \"reaction\": %d, \"depth\": %d, "
-                "\"clock\": \"%s\", \"slow\": %g, \"score\": %llu, \"lines\": %d, \"level\": %d, "
+                "\"clock\": \"%s\", \"slow\": \"%s\", \"score\": %llu, \"lines\": %d, \"level\": %d, "
                 "\"reason\": \"%s\", \"frames\": %lld, \"inputs_fnv\": \"%016llx\", \"switches\": %d, "
                 "\"cpu_seconds\": %.1f, \"ms_p50\": %.1f, \"ms_p90\": %.1f, \"ms_p99\": %.1f, \"bands\": {",
-                seed, netset.c_str(), interval, reaction, depth, clock.c_str(), slow,
+                seed, netset.c_str(), interval, reaction, depth, clock.c_str(), argv[8],
                 static_cast<unsigned long long>(state.score), state.lines, state.level, reason,
                 frames, static_cast<unsigned long long>(hash), agent.switches,
                 (cpu_ms() - started) / 1e3, pct(0.5), pct(0.9), pct(0.99));
