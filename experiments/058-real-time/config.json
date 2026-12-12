@@ -1,0 +1,27 @@
+{
+ "experiment": "058-real-time",
+ "question": "How do the record agents play when the clock keeps running while they search?",
+ "agents": {"d3v18": "Experiment 041's 30 Hz record agent (interval 2)", "v36": "Experiment 036's 20 Hz record agent (interval 3)"},
+ "search": "record depth: set_deep(18, 8, 28), set_deep2(18, 4), set_deep3(29, 1000, 2, 2, 2), mid net from 230 lines, late net from 320",
+ "networks": "block-stack-arena public/ai (sha256 pinned in its ai/VENDORED.md, the fallgorithm files of 030/031/032/036)",
+ "game": {"ruleset": "classic_ntsc_double_killscreen", "mode": "endless", "start_level": 18, "line_cap": 430, "frame_cap": 150000},
+ "seeds": "the first 20 of experiments/register/seeds.json's development set",
+ "arms": {
+  "paused:18": "the stored record games (runs/041eval/development-d3v18.jsonl, 036's games/development-v36.json.gz)",
+  "running:18:1": "benchmark information rule (preview from frame 18), clock running, native CPU time",
+  "running:0:1": "preview usable from the spawn, so the reaction is the thinking time; native CPU time",
+  "running:18:3.6": "as running:18:1 with each search charged 3.6x (the WebAssembly build's measured slowdown)",
+  "running:0:3.6": "as running:0:1 with each search charged 3.6x"
+ },
+ "timing": "per-search thread CPU time (CLOCK_THREAD_CPUTIME_ID), frames = ceil(ms * slow * 60.0988 / 1000), at least 1",
+ "driver": "native/realtime.cpp (CMake target fallgorithm_realtime, built in .build/realtime, Release)",
+ "commands": [
+  "cmake -S native -B .build/realtime -DCMAKE_BUILD_TYPE=Release -DBLOCK_STACK_ROOT=$PWD/../block-stack && cmake --build .build/realtime --target fallgorithm_realtime",
+  "python3 experiments/058-real-time/baseline.py",
+  "python3 experiments/058-real-time/run.py runs/058/games.jsonl d3v18:running:18:1 v36:running:18:1 d3v18:running:0:1 v36:running:0:1 --games 20 --jobs 10",
+  "python3 experiments/058-real-time/run.py runs/058/games-browser.jsonl d3v18:running:18:3.6 v36:running:18:3.6 d3v18:running:0:3.6 v36:running:0:3.6 --games 20 --jobs 8",
+  "python3 experiments/058-real-time/analyse.py experiments/058-real-time/games > experiments/058-real-time/result.json"
+ ],
+ "versions": {"fallgorithm": {"commit": "05703bc2e8fc6b44307681dcd782e86c4167959f", "dirty": true, "kind": "working-tree (native/realtime.cpp and the CMake target, committed with this record)"},
+              "engine": {"commit": "4d467820deb842bad3a1310b24fcfe9947f80292", "dirty": false}}
+}

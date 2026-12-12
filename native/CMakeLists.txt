@@ -37,3 +37,10 @@ if(NOT MSVC)
     # arithmetic net.cpp's original loop compiled to, so the values do not change.
     set_source_files_properties(net_layer2.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=native;-ffp-contract=off")
 endif()
+
+# Experiment 058: the record agents with the clock running (not part of the library).
+add_executable(fallgorithm_realtime EXCLUDE_FROM_ALL realtime.cpp net.cpp net_layer2.cpp)
+target_link_libraries(fallgorithm_realtime PRIVATE blocks_core)
+if(NOT MSVC)
+    target_compile_options(fallgorithm_realtime PRIVATE -Wall -Wextra -fno-fast-math -ffp-contract=off)
+endif()
