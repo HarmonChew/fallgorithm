@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Fallgorithm, please cite this release."
+type: software
+title: "Fallgorithm: How an AI Plays NES Tetris Under Tap and Reaction Limits"
+authors:
+  - family-names: Chew
+    given-names: Harmon
+version: "1.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/HarmonChew/fallgorithm"
+url: "https://harmonchew.github.io/fallgorithm/"

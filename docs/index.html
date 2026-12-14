@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Fallgorithm searches for moves it can make in NES Tetris at 20 or 30 taps per second. Explore the results, compare two games and see where the agent gained points.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fallgorithm — How an AI Plays NES&nbsp;Tetris Under Tap and Reaction Limits</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,500,600,700|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+<section class="section publication-header">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column has-text-centered is-four-fifths">
+        <h1 class="title is-2 publication-title">
+          Fallgorithm: How an AI Plays NES&nbsp;Tetris Under Tap and Reaction Limits
+        </h1>
+        <p class="subtitle is-5 publication-subtitle">
+          How much does one extra tap matter when a piece falls a row per frame?
+        </p>
+
+        <div class="is-size-5 publication-authors author-list">
+          <span class="author-block">
+            <span class="fancy_text_color">Harmon Chew</span>
+          </span>
+        </div>
+        <div class="is-size-6 publication-authors" style="margin-top: 0.35rem; color: #52514e;">
+          <span class="author-block">Technical whitepaper &middot; December 2026 &middot; <a href="Fallgorithm.pdf">PDF</a></span>
+        </div>
+
+        <div class="column has-text-centered">
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="#results" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-chart-line"></i></span>
+                <span>Results</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#watch-the-agents-play" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-play"></i></span>
+                <span>Replays</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#how-it-works" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-sitemap"></i></span>
+                <span>Method</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#reproducibility" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-code"></i></span>
+                <span>Reproduce</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://block-stack-web.harmonchew.dev/" class="button is-normal is-rounded is-dark" rel="noopener">
+                <span class="icon"><i class="fas fa-gamepad"></i></span>
+                <span>Play live</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav id="toc" class="toc" aria-label="Contents"></nav>
+<main id="content"></main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Harmon Chew · Fallgorithm v1.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/HarmonChew/fallgorithm">Source code</a><br>
+        BetaTetris v1.0.0 figures are from its published benchmark table and game histories.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="./static/js/render.js"></script>
+<script src="./static/js/charts.js"></script>
+<script type="module" src="./static/js/replay.js"></script>
+</body>
+</html>

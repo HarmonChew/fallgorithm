@@ -1,0 +1,42 @@
+{
+  "game": {
+    "ruleset": "classic_ntsc_double_killscreen",
+    "mode": "endless",
+    "start_level": 18,
+    "height": 0
+  },
+  "line_cap": 430,
+  "frame_cap": 150000,
+  "search": {
+    "commit_level": 18,
+    "adjust_k": 8,
+    "adjust_max_level": 28,
+    "deep2_level": 18,
+    "deep2_k": 4,
+    "deep3": [
+      29,
+      1000,
+      2,
+      2,
+      2
+    ]
+  },
+  "agents": {
+    "20hz": {
+      "hz": 20,
+      "weights": {
+        "early": "20hz-early.bin",
+        "mid": "20hz-mid.bin",
+        "late": "shared-late.bin"
+      }
+    },
+    "30hz": {
+      "hz": 30,
+      "weights": {
+        "early": "30hz-early.bin",
+        "mid": "30hz-mid.bin",
+        "late": "shared-late.bin"
+      }
+    }
+  }
+}

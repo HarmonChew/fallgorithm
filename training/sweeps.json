@@ -1,0 +1,323 @@
+{
+  "20hz-early": {
+    "record": "experiments/036-20hz-full-reteach/stage2/sweep2.json",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "62a5ef428819d50e9db36a2731bf90e31d5f75cd",
+        "dirty": false,
+        "kind": "committed"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "from": {
+      "path": "experiments/036-20hz-full-reteach/stage2/value_sweep1.bin",
+      "sha256": "74790606cf9648c639af01a63c400a4a4d9719a5c67740ade0ea2f40cdf2edd1"
+    },
+    "weights": {
+      "path": "experiments/036-20hz-full-reteach/stage2/value_sweep2.bin",
+      "sha256": "ee9162c2de132cf7574e4181270ae7f49c9e00ea1bfa01eaa4402b27d409d580"
+    },
+    "handover": {
+      "mid_backup2": "c2bf907cfbc41e89d9cbe99a57bfa6d85d5f7b5addae473f27a4a314bf5753af"
+    },
+    "depth": 4,
+    "lambda": 0.95,
+    "settings": {
+      "batch": 4096,
+      "epochs": 3,
+      "lr": 0.0003,
+      "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+      "torch_seed": 23
+    },
+    "torch_seed": 225,
+    "training_log": [
+      {
+        "step": 162,
+        "loss": 0.2756,
+        "seconds": 1.6
+      },
+      {
+        "step": 324,
+        "loss": 0.2253,
+        "seconds": 3.2
+      },
+      {
+        "step": 486,
+        "loss": 0.2331,
+        "seconds": 4.8
+      },
+      {
+        "step": 648,
+        "loss": 0.3817,
+        "seconds": 6.4
+      },
+      {
+        "step": 810,
+        "loss": 0.3342,
+        "seconds": 7.9
+      }
+    ]
+  },
+  "20hz-mid": {
+    "record": "experiments/036-20hz-full-reteach/stage3/sweep1.json",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "158c91b06c499911351103eb64a8021769debc30",
+        "dirty": false,
+        "kind": "committed"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "from": {
+      "path": "experiments/036-20hz-full-reteach/stage1/value_sweep7.bin",
+      "sha256": "c2bf907cfbc41e89d9cbe99a57bfa6d85d5f7b5addae473f27a4a314bf5753af"
+    },
+    "weights": {
+      "path": "experiments/036-20hz-full-reteach/stage3/value_sweep1.bin",
+      "sha256": "43dc7d40328e760b43a3e4e0d648d3f498672bd9809c7e6a797d87ea83e4d166"
+    },
+    "handover": {
+      "calibration": "e706c0df02e5de6937cca913db8ad61859b332476081abc5f4d0bfacf688ad5a",
+      "late": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+    },
+    "depth": 4,
+    "lambda": 0.95,
+    "settings": {
+      "batch": 4096,
+      "epochs": 3,
+      "lr": 0.0003,
+      "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+      "torch_seed": 23
+    },
+    "torch_seed": 324,
+    "training_log": [
+      {
+        "step": 36,
+        "loss": 0.5458,
+        "seconds": 0.5
+      },
+      {
+        "step": 72,
+        "loss": 0.4141,
+        "seconds": 0.8
+      },
+      {
+        "step": 108,
+        "loss": 0.3517,
+        "seconds": 1.1
+      },
+      {
+        "step": 144,
+        "loss": 0.4338,
+        "seconds": 1.5
+      },
+      {
+        "step": 180,
+        "loss": 0.4262,
+        "seconds": 1.8
+      }
+    ]
+  },
+  "30hz-early": {
+    "record": "experiments/032-v18-search-taught/sweep9.json",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "4d81de4620903a6a8d84179d5c563c3c2ee2ee1f",
+        "dirty": true,
+        "kind": "working-tree"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "from": {
+      "path": "experiments/032-v18-search-taught/value_sweep8.bin",
+      "sha256": "9b1060a45f8d69a36c84a8fd957498c4c288c1e64d0c7a27a837cbdded6d3992"
+    },
+    "weights": {
+      "path": "experiments/032-v18-search-taught/value_sweep9.bin",
+      "sha256": "33fc13e7ce19e9e7c0a666fff7fb2571f2df0d540d2a951b900cdb62f9ca36ef"
+    },
+    "anchor_v29": {
+      "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+      "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+    },
+    "depth": 4,
+    "lambda": 0.95,
+    "settings": {
+      "batch": 4096,
+      "epochs": 3,
+      "lr": 0.0003,
+      "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+      "torch_seed": 23
+    },
+    "training_log": [
+      {
+        "step": 271,
+        "loss": 0.4207,
+        "seconds": 0.2
+      },
+      {
+        "step": 542,
+        "loss": 0.3906,
+        "seconds": 0.4
+      },
+      {
+        "step": 813,
+        "loss": 0.3621,
+        "seconds": 0.6
+      },
+      {
+        "step": 1084,
+        "loss": 0.6311,
+        "seconds": 0.8
+      },
+      {
+        "step": 1355,
+        "loss": 0.4659,
+        "seconds": 1.0
+      }
+    ]
+  },
+  "30hz-mid": {
+    "record": "experiments/030-v29-search-taught/sweep8.json",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "54fba7585978209244a854dd9a18121302831adc",
+        "dirty": true,
+        "kind": "working-tree"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "from": {
+      "path": "experiments/030-v29-search-taught/value_sweep7.bin",
+      "sha256": "aea008dee9dd18285602fe0353d36c95a025bc4dc703f0d10b6590231c19a54e"
+    },
+    "weights": {
+      "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+      "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+    },
+    "late": {
+      "path": "experiments/029-v39-search-taught/t2/value_sweep8.bin",
+      "sha256": "4278e48fc65487f4523300ae9d4865ffe169a0b88dfb61c9bc1f48a1d9680aaa"
+    },
+    "depth": 4,
+    "lambda": 0.95,
+    "settings": {
+      "batch": 4096,
+      "epochs": 3,
+      "lr": 0.0003,
+      "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+      "torch_seed": 23
+    },
+    "training_log": [
+      {
+        "step": 101,
+        "loss": 0.8533,
+        "seconds": 0.1
+      },
+      {
+        "step": 202,
+        "loss": 0.7942,
+        "seconds": 0.2
+      },
+      {
+        "step": 303,
+        "loss": 0.8084,
+        "seconds": 0.2
+      },
+      {
+        "step": 404,
+        "loss": 0.7321,
+        "seconds": 0.3
+      },
+      {
+        "step": 505,
+        "loss": 0.8473,
+        "seconds": 0.4
+      }
+    ]
+  },
+  "shared-late": {
+    "record": "experiments/031-v39-retuned-cap/sweep5.json",
+    "versions": {
+      "engine": {
+        "commit": "4d467820deb842bad3a1310b24fcfe9947f80292",
+        "dirty": false,
+        "kind": "committed"
+      },
+      "fallgorithm": {
+        "commit": "457438b3bf3208f5c4eba8af8e7911dbd8b8f468",
+        "dirty": true,
+        "kind": "working-tree"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "from": {
+      "path": "experiments/031-v39-retuned-cap/value_sweep4.bin",
+      "sha256": "7c6c00f872e4749af26338f16d7143ac509d6a33482ed0cd251b155a65d81bf3"
+    },
+    "weights": {
+      "path": "experiments/031-v39-retuned-cap/value_sweep5.bin",
+      "sha256": "7c18dacf375b7e9d0541cf03b2d043c7e0d6112b19c20dbcada82271661599f5"
+    },
+    "mid": {
+      "path": "experiments/030-v29-search-taught/value_sweep8.bin",
+      "sha256": "6d6883a4f2e6db8bc65f98e6fab4ab84b4fb389425bedf3010b35f94eb523239"
+    },
+    "depth": 4,
+    "lambda": 0.95,
+    "settings": {
+      "batch": 4096,
+      "epochs": 3,
+      "lr": 0.0003,
+      "lr_note": "Adam, one-cycle schedule peaking at lr; warm-started from the last sweep's V",
+      "torch_seed": 23
+    },
+    "training_log": [
+      {
+        "step": 97,
+        "loss": 0.9611,
+        "seconds": 0.1
+      },
+      {
+        "step": 194,
+        "loss": 1.0883,
+        "seconds": 0.1
+      },
+      {
+        "step": 291,
+        "loss": 1.1312,
+        "seconds": 0.2
+      },
+      {
+        "step": 388,
+        "loss": 0.9743,
+        "seconds": 0.3
+      },
+      {
+        "step": 485,
+        "loss": 0.8828,
+        "seconds": 0.3
+      }
+    ]
+  }
+}

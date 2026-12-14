@@ -1,0 +1,1 @@
+docs/static/data/*.csv -text diff whitespace=cr-at-eol
